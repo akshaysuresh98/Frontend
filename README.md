@@ -113,15 +113,32 @@ It uses Playwright or Puppeteer only if one is already installed, and never inst
 
 ## Repository map
 
-- **skills/frontend-design/SKILL.md:** the entry point agents read.
-- **skills/frontend-design/references/taste-rules.md:** the reflex list and the numeric rules for type, color, spacing, layout, copy, imagery, and motion, with examples.
-- **skills/frontend-design/references/landing-pages.md:** the first-screen test and section anatomy for product pages.
-- **skills/frontend-design/references/visual-qa.md:** hard stops, render protocol, the rubric, the fresh-critic brief, and review levels.
-- **skills/frontend-design/references/design-methodology.md:** the full brief-to-build process.
-- **skills/frontend-design/scripts/:** the two optional scripts above.
-- **tests/:** scanner tests and fixtures. Run them with `node --test tests/*.test.mjs`.
-- **docs/research/:** source and license audit, the research behind each change, and notes on using reference sites.
-- **CONTRIBUTING.md:** rules for extending the skill.
+```
+Frontend/
+├── README.md                          this file
+├── CONTRIBUTING.md                    rules for extending the skill
+├── LICENSE                            GNU GPL v3.0
+├── skills/
+│   └── frontend-design/
+│       ├── SKILL.md                   entry point agents read: calibration and the nine steps
+│       ├── references/
+│       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
+│       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
+│       │   ├── visual-qa.md           hard stops, render protocol, rubric, fresh-critic brief, review levels
+│       │   └── design-methodology.md  full brief-to-build process
+│       └── scripts/
+│           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
+│           └── render.mjs             screenshots at three widths plus measurements (uses an installed browser library)
+├── tests/
+│   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
+│   └── fixtures/
+│       ├── reflex.html                page full of reflex patterns the scanner must catch
+│       └── clean.html                 page that must pass, including a design-reason waiver
+└── docs/
+    └── research/
+        ├── landscape.md               source and license audit, and the research behind each change
+        └── reference-sites.md         product sites to study for structure, not to copy
+```
 
 ## Principles
 
