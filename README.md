@@ -137,7 +137,7 @@ Frontend/
 └── docs/
     └── research/
         ├── landscape.md               source and license audit, and the research behind each change
-        └── reference-sites.md         product sites to study for structure, not to copy
+        └── reference-sites.md         where to find references (sites, galleries, design systems, libraries, repos) and how to use them
 ```
 
 ## Principles

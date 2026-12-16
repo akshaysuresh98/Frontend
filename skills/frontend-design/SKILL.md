@@ -31,7 +31,7 @@ Record the current content, routes, links, form fields, event handlers, keyboard
 
 ### 3. Study three references
 
-Find three strong, current sites or products in the same category or with the same job (for example, two direct competitors and one admired product from a neighbouring field). Look at them rendered, with screenshots where a browser is available. For each, write one line on what it does well structurally: how the first screen proves the claim, how dense the type is, where the color goes. Never copy names, copy, colors, assets, or composition; take the principle only. See docs/research/reference-sites.md for how to use references.
+Find three strong, current sites or products in the same category or with the same job (for example, two direct competitors and one admired product from a neighbouring field). Look at them rendered, with screenshots where a browser is available. For each, write one line on what it does well structurally: how the first screen proves the claim, how dense the type is, where the color goes. Never copy names, copy, colors, assets, or composition; take the principle only. See docs/research/reference-sites.md for where to find references (product sites, galleries, design systems, component libraries, type and color resources, open-source repos) and how to use them.
 
 When no browser is available, say so and work from the category's known conventions, noting that references were not viewed.
 
