@@ -1,50 +1,127 @@
 # Frontend
 
-An LLM-agnostic design intelligence toolkit for coding agents. It helps agents make deliberate visual choices, build usable interfaces, and inspect the rendered result before calling the work done.
+A design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
 
-The project starts with one universal methodology packaged as an [Agent Skill](https://agentskills.io/specification). It is plain Markdown, keeps its core instructions short, and loads the detailed references only when the task needs them. There are no model APIs, package installs, frameworks, or build steps in the core.
+It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with two optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
 
-## The method
+## Why it exists
 
-1. Understand the product, audience, primary task, existing implementation, and constraints.
-2. Calibrate against the current generated-page defaults, and study three real references.
-3. Write a design plan (three directions, one chosen, tokens, wireframe, one bold move) and attack it for defaults.
-4. Write the content, then build the first screen alone in the project's existing stack.
-5. Render, look, score, and fix: a required loop at three widths, up to three rounds, with a fresh critic where possible.
-6. Build the rest, repeat the loop, and report scores, screenshots, and what was checked.
+Agent-built pages usually fail in one of two ways, and the skill is built against both.
 
-The toolkit covers design intelligence, art direction, design engineering, diagrams and illustrations, interaction design, and visual quality review. Its quality checks distinguish hard usability and accessibility failures from aesthetic judgments. A gradient, card, serif, or animation can be right when the product gives it a reason.
+1. **Defaulting.** Left to its habits, a model produces the same few looks for every brief: warm cream paper, a serif headline with one italic word, small all-caps monospace labels, "A · B · C" meta lines, an arrow on every button. Asking for "something distinctive" does not stop this. A named list of these defaults, plus a written reason for any one you keep, does.
+2. **Designing blind.** Code that was never rendered and looked at is a guess. Spacing, hierarchy, line breaks, and weight only show on screen.
+
+So the skill pairs **calibration** (a list of reflex patterns and concrete numbers for type, color, spacing, and copy) with a **required render loop** (screenshots at three widths, a scored rubric, and fixes, repeated until the page passes).
+
+## Quick start
+
+Install it with the community skills installer:
+
+```
+npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
+```
+
+Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
+
+Then ask for design work as you normally would, for example:
+
+```
+Use the frontend-design skill to redesign the pricing page in src/pages/pricing.tsx.
+```
+
+The agent reads the brief and the code, writes a short design plan, builds the first screen, renders and scores it, fixes it, then finishes the rest and reports what it checked.
+
+## How it works
+
+The skill runs nine steps. The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
+
+1. **Read the brief and the project.** Goal, audience, key task, constraints, existing design system.
+2. **Audit before changing anything.** Record current routes, content, forms, and behavior so a redesign keeps them, and screenshot the current state if possible.
+3. **Study three references.** Strong sites with the same job, viewed rendered. Take the principle, never the copy, colors, or layout.
+4. **Write the design plan, then attack it.** One idea, three directions narrowed to one, tokens (4 to 6 colors, one or two typefaces, a type scale, a spacing scale, two or three radii), a wireframe of the first screen, one bold move, and a reflex check against the calibration list.
+5. **Write the content first.** Real product words, within the copy budgets.
+6. **Build the first screen alone.** Navigation and hero only, so a weak start is cheap to fix.
+7. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px, score with the rubric, fix the three biggest problems, repeat.
+8. **Review and refine.** Behavior and accessibility first, then content and hierarchy, layout, type, and surface details.
+9. **Hand off clearly.** Direction, tokens, final scores, screenshots, what was checked at which widths, and any reflex pattern kept with its reason.
+
+## The checks
+
+**Three tiers of finding.**
+
+- **Floor:** blocks delivery. Unreadable or low-contrast text, broken or inaccessible controls, severe overflow, or a redesign that drops required content or behavior.
+- **Reflex:** a generated-page default. Allowed only with a written `design-reason`.
+- **Craft:** system drift, such as too many font sizes, radius values, or off-scale spacing.
+
+**Numbers instead of mood words.** From [taste-rules.md](skills/frontend-design/references/taste-rules.md):
+
+- Type scale ratio 1.2 to 1.333, with 6 to 8 sizes per page.
+- Body text 17 to 20 px on marketing pages, 14 to 16 px in product UI, never under 12 px.
+- Line length 45 to 75 characters; line height 1.45 to 1.65 for body, 0.95 to 1.1 for display.
+- One spacing scale on a 4 px base; two or three radius values.
+- 4 to 6 named colors and one accent; body contrast at least 4.5:1, aiming for 7:1.
+- Headline about 4 to 10 words, subhead 25 words or fewer, landing pages around 5 to 7 sections.
+- Three quick tests: name swap (would a competitor's name fit?), squint (does the hierarchy survive a blur?), and five seconds (does a stranger know what it is, who it is for, and what to do?).
+
+**The rubric.** Each round scores eight axes from 1 to 5: first-screen clarity, hierarchy, distinctiveness, typography, space and alignment, color discipline, responsive composition, and finish. The page passes when there are no P0 or P1 findings and every axis scores 4 or more. Where the agent can start a sub-agent, a fresh critic sees only the brief, the plan, and the screenshots, so it judges what is on screen rather than what the code meant.
+
+**Three rounds at most.** If a fourth seems needed, the direction is wrong, and the agent goes back to the plan instead of polishing.
+
+**When nothing can render.** The agent still runs the static scan, avoids effects it cannot predict without seeing them, and hands the work off as "built, not visually checked", with the exact steps for you to check it.
+
+## The scripts
+
+Both need only Node 18 or later and are optional. The skill works without them.
+
+### slop-scan.mjs: static scan
+
+```
+node skills/frontend-design/scripts/slop-scan.mjs path/to/page.html [more paths] [--json] [--strict]
+```
+
+It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
+
+To keep a reflex pattern on purpose, write its reason in the source and the scanner marks it waived:
+
+```html
+<!-- design-reason: caps-labels: the airline-ticket direction uses printed caps codes -->
+```
+
+Example output on the test fixture (shortened):
+
+```
+floor 1 · reflex 10 · craft 1 · waived 0
+
+[floor] small-text at tests/fixtures/reflex.html:8
+  font-size: 11px
+  Text under 12px is hard to read; keep readable text at 14px or more and legal or meta text at 12px minimum.
+
+[reflex] headline-accent x1 at tests/fixtures/reflex.html:15
+  Ship work that matters.
+  One word set apart in italic, bold or color inside a headline is a default. Let the whole line carry the emphasis.
+```
+
+### render.mjs: screenshots and measurements
+
+```
+node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"]
+```
+
+For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that failed to load, low-contrast text, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
+
+It uses Playwright or Puppeteer only if one is already installed, and never installs anything. With neither, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
 
 ## Repository map
 
-- **skills/frontend-design/SKILL.md** — portable, discoverable entry point for compatible agents.
-- **skills/frontend-design/references/design-methodology.md** — full brief-to-build process.
-- **skills/frontend-design/references/taste-rules.md** — the reflex list and numeric rules for type, color, spacing, layout, copy, imagery, and motion.
-- **skills/frontend-design/references/landing-pages.md** — first-screen test and section anatomy for product pages.
-- **skills/frontend-design/references/visual-qa.md** — hard stops, render protocol, scored rubric, and the fresh-critic brief.
-- **skills/frontend-design/scripts/slop-scan.mjs** — dependency-free static scan for reflex patterns and system drift.
-- **skills/frontend-design/scripts/render.mjs** — screenshots at three widths plus measurements, using a browser library that is already installed.
-- **tests/** — fixtures and tests for the scanner (`node --test tests/*.test.mjs`).
-- **docs/research/** — source and license audit, plus product-site references.
-- **CONTRIBUTING.md** — rules for extending the methodology without importing unreviewed material.
-
-No Claude-, Codex-, Cursor-, or Gemini-specific adapter is included in this first milestone. Compatible agents can read the same skill. Setup paths differ by agent; see the official [Agent Skills specification](https://agentskills.io/specification).
-
-## Use the skill
-
-With the community skills installer, run:
-
-**npx skills@latest add akshaysuresh98/frontend --skill frontend-design**
-
-Or copy the skills/frontend-design directory into a skills directory your agent supports. You can also open SKILL.md and follow it directly without installing anything.
-
-The two scripts are optional helpers and need only Node 18 or later:
-
-**node skills/frontend-design/scripts/slop-scan.mjs path/to/page.html**
-
-**node skills/frontend-design/scripts/render.mjs path/to/page.html --out ./design-review**
-
-The render script uses Playwright or Puppeteer if one is already installed and never installs anything. Without one, use your agent's own browser or screenshot tool.
+- **skills/frontend-design/SKILL.md:** the entry point agents read.
+- **skills/frontend-design/references/taste-rules.md:** the reflex list and the numeric rules for type, color, spacing, layout, copy, imagery, and motion, with examples.
+- **skills/frontend-design/references/landing-pages.md:** the first-screen test and section anatomy for product pages.
+- **skills/frontend-design/references/visual-qa.md:** hard stops, render protocol, the rubric, the fresh-critic brief, and review levels.
+- **skills/frontend-design/references/design-methodology.md:** the full brief-to-build process.
+- **skills/frontend-design/scripts/:** the two optional scripts above.
+- **tests/:** scanner tests and fixtures. Run them with `node --test tests/*.test.mjs`.
+- **docs/research/:** source and license audit, the research behind each change, and notes on using reference sites.
+- **CONTRIBUTING.md:** rules for extending the skill.
 
 ## Principles
 
@@ -52,15 +129,22 @@ The render script uses Playwright or Puppeteer if one is already installed and n
 - Use the product's real content, data, assets, and behavior as design material.
 - Keep existing product behavior and project conventions during redesigns.
 - Prefer clear hierarchy and specific detail over decoration and repeated patterns.
-- Render and look before calling work done; when nothing can render, say the work is not visually checked.
+- Render and look before calling work done; when nothing can render, say so.
 - Reflex patterns are not banned, but each one needs a written reason before it ships.
-- Prefer concrete numbers (scale, measure, spacing, contrast) over mood words.
+- Prefer concrete numbers over mood words.
 - Never invent product claims, metrics, integrations, or customer evidence.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable and model-agnostic, keep the reflex list current and back each scanner rule with a fixture and a test, keep the scripts optional and dependency-free with no installs, and review the license of anything brought in from elsewhere.
 
 ## Status
 
-The first milestone established the universal design method and research basis. The second adds calibration against generated-page defaults, numeric taste rules, a landing-page reference, a required render-and-critique loop, and two optional scripts. Separate skills for deeper visual communication, interaction engineering, deterministic QA, agent adapters, and evaluation examples can follow without changing the core format.
+- **Milestone 1:** the universal design method and its research basis.
+- **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts. The render script's screenshot path still needs a first run on a machine with a browser installed.
+
+Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 
 ## License
 
-This repository is released under the GNU General Public License version 3.0. Third-party projects listed in the research notes remain under their own licenses; they are not bundled here.
+Released under the GNU General Public License version 3.0. Third-party projects named in the research notes keep their own licenses and are not bundled here.
