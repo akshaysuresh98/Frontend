@@ -30,6 +30,8 @@ Capture two or three commitments, for example:
 
 The example choices are not defaults. Choose commitments that belong to the product. One or two well-supported visual gestures are usually stronger than many unrelated effects.
 
+Sketch three quite different directions in a line each before settling on one; the first idea is usually the most common one. Then check the chosen direction against the reflex list in taste-rules.md and ask of each axis whether you would have produced it for any similar product. Revise what fails, and write a reason for any reflex pattern you keep.
+
 ## 3. Design the information before decorating it
 
 Map the content to the user's decision path. Decide what needs to be seen first, what supports it, and what can wait. Use concise language, informative labels, and the real units or states people work with.
@@ -46,7 +48,7 @@ For abstract ideas, choose a visual form that makes relationships legible. Use d
 
 ## 4. Translate the direction into a small design system
 
-Make decisions as a related set rather than as isolated CSS tweaks.
+Make decisions as a related set rather than as isolated CSS tweaks. Write them as tokens before building: 4 to 6 named colors, one or two typefaces with a type scale, one spacing scale, and two or three radius values. The numeric defaults for each are in taste-rules.md.
 
 ### Typography
 
@@ -84,11 +86,13 @@ Follow the project architecture and use existing components first. Introduce a n
 
 ## 6. Iterate from the rendered result
 
+Rendering is required, not a nice-to-have: build the first screen alone, render it, critique it, and only then build the rest. Follow the render protocol and rubric in visual-qa.md, for up to three rounds.
+
 A screenshot is evidence about the current build, not proof of quality. Inspect the page at realistic widths and states. Look for layout drift, clipping, hierarchy that disappears, text that wraps poorly, controls that become hard to reach, and imagery that fails to load or explain itself.
 
 Change one high-impact part at a time. Re-render after each substantial change. Check the primary action and at least one failure or alternate state. For existing interfaces, confirm that the redesign preserved the content and wiring recorded in the audit.
 
-When browser access is available, prefer screenshots and interaction checks over confident guesses from source alone. Record which viewports and paths were checked. When it is not available, say so.
+Prefer screenshots and interaction checks over confident guesses from source alone. Record which viewports and paths were checked. When no render path exists, say so, keep unpredictable effects out, and do not call the work finished.
 
 ## 7. Keep evidence with decisions
 
