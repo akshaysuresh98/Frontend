@@ -8,6 +8,8 @@ The first milestone is the universal design methodology. Keep it useful across c
 - Keep the core instructions model-agnostic and tool-optional. Mention browser, screenshot, image, or registry tools as capabilities to use when available, never as a required provider.
 - Prefer universal Markdown documentation. Add an agent-specific adapter only when it solves a real compatibility gap that the skill format cannot address.
 - Preserve the distinction between hard usability or accessibility failures and aesthetic choices.
+- Keep the reflex list current. When generated pages converge on a new default, add it to references/taste-rules.md and, where it can be detected from source, to scripts/slop-scan.mjs with a fixture and a test.
+- Scripts stay optional and dependency-free. They may use a browser library that is already installed, but must never install one, and must exit with a clear message when it is missing.
 - Treat existing project behavior, content, and design systems as constraints unless the user requests a change.
 - Do not add third-party code, images, rules, datasets, or distinctive text without reviewing the exact source, license, dependency, and attribution requirements.
 - Record upstream sources and review dates for any future research-driven guidance.

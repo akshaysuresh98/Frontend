@@ -1,0 +1,144 @@
+# Taste Rules
+
+Concrete rules for the visual system, with numbers and examples. They are defaults that a good designer follows unless the brief gives a reason not to. When you break one, write the reason down. A broken rule with a reason is a choice; without one it is drift.
+
+## 1. The reflex list
+
+Generated pages currently collapse into a few looks, whatever the subject. Each item below is legitimate for some brief, which is why none is banned. But each is a default, not a choice, so each needs a written reason before it ships (in the plan and as a `design-reason: <id>: <reason>` comment that `scripts/slop-scan.mjs` reads). If the brief itself asks for one of these looks, the brief wins.
+
+**Whole looks**
+
+- **Warm paper:** a cream or off-white ground (around #F4F1EA to #F5F1E8) with a high-contrast display serif and a warm clay, terracotta, or marigold accent. Currently the most common "tasteful" generated look. (`cream-paper`, `terracotta-accent`)
+- **Dark plus one neon:** near-black ground with one acid-green, electric-blue, or vermilion accent. (`acid-accent`)
+- **Broadsheet:** hairline rules, zero radius, dense newspaper columns, small caps everywhere.
+- **Card kit:** content cut into identical rounded cards, one radius on everything, the same faint grey shadow under each, gradient washes as decoration. (`soft-shadow-everywhere`, `purple-blue-gradient`)
+
+**Template chrome** (appears on any page, any subject)
+
+- A tracked all-caps label above every heading, often in a monospace face. (`caps-labels`, `mono-labels`)
+- Meta strings joined with middle dots: "Seed stage · Remote · 2 roles". (`middle-dot-meta`)
+- Labels built as "WORD — fragment". (`em-dash-label`)
+- One word in a headline set apart in italic, bold, or color: "Hiring, *reimagined.*" (`headline-accent`)
+- Numbered markers (01, 02, 03) on content that is not a sequence. (`numbered-markers`)
+- An arrow appended to every link and button. (`arrow-cta`)
+- Near-black (#0B0B0B, #111, #17150F) standing in for black to look designed. (`tinted-black`)
+- Struck-through text as a rhetorical device ("~~old way~~").
+- A sign-up form as the closing section of every page.
+
+**Reflex typefaces** (`reflex-fonts`): Inter, Geist, Instrument Serif, Fraunces, Playfair Display, Space Grotesk, DM Sans, Bricolage Grotesque, Manrope, Plus Jakarta Sans, and monospace faces used for labels (IBM Plex Mono, JetBrains Mono, Geist Mono, Space Mono). Good faces, chosen so often that they no longer say anything about the product. Choose type from the subject's world; if one of these still fits best, say why.
+
+**Reflex layouts**
+
+- A centered headline with two buttons under it, then a row of logos, then three identical feature cards.
+- Alternating image-left, image-right sections for the whole page.
+- A bento grid used because it looks current rather than because the content has unequal parts.
+- Two competing demos in the first screen. One proof, shown well, beats two shown small.
+- A dark band alternating with a light band for rhythm alone.
+
+How to use this list: run the scan, read every reflex finding, and for each one either remove it or write a reason that a sceptical art director would accept. "It looks premium" is not a reason. "The product prints boarding passes, so the page borrows the pass's caps codes" is.
+
+## 2. Typography
+
+Type carries most of the page's personality. Treat it as the main design material, not a delivery vehicle.
+
+**Choosing faces**
+
+- One family is often enough. Two only when they differ clearly in structure (for example a grotesque with a slab, or a serif text face with a geometric display), never two near-identical sans faces.
+- Start from the subject. Ask what type the product's world already uses: government forms, train timetables, lab reports, packaging, street signage, school notebooks, banking apps. Pick a face that echoes that world, then check it has the weights, scripts (for example Devanagari or Malayalam where the audience needs them), and numerals you need.
+- Monospace only when the product is about code, terminals, or tabular data, and then for that content, not for decorative labels.
+
+**Scale**
+
+- Pick one ratio and stick to it. Dense product UI: 1.2 to 1.25. Marketing pages: 1.25 to 1.333, with the display size allowed to jump further.
+- A page needs about 6 to 8 sizes in total. Count them; 12 or more means there is no scale. Example marketing scale at a 1.25 ratio from 18 px: 14, 18, 22, 28, 36, 45, 56, with one display size (72 to 96) if the first screen needs it.
+- Body text on marketing pages: 17 to 20 px. Product UI body: 14 to 16 px. Nothing a person must read below 14 px; legal and meta text never below 12 px.
+
+**Measure and leading**
+
+- Line length 45 to 75 characters, about 65 ideal. Set it in `ch` (`max-width: 65ch`), not by container width.
+- Line height: body 1.45 to 1.65 (serif body at the higher end); subheads 1.2 to 1.3; display 1.0 to 1.1; very large display (over 64 px) 0.95 to 1.05.
+- Letter spacing: tighten display type slightly (-0.01 to -0.03 em above about 40 px); leave body at 0; if you must set caps, open them by 0.04 to 0.08 em.
+
+**Hierarchy**
+
+- Change one or two properties per level, not all of them. Size plus weight, or size plus color, is enough. A heading that is bigger, bolder, a different face, a different color, and all caps is shouting.
+- De-emphasize secondary text (lighter color, smaller size) instead of emphasizing primary text more.
+- Use two or three weights per family (for example 400, 500 or 600, and 700). More weights blur hierarchy.
+- Headlines: emphasis comes from the whole line (size, weight, the face itself, line breaks), not from one word in italic.
+- Numbers in tables, prices, and stats: tabular figures (`font-variant-numeric: tabular-nums`).
+
+**Before and after**
+
+- Before: a mono, tracked, all-caps eyebrow "SCHEDULING · FOR CLINICS" over a 96 px serif headline with one italic phrase, a 20 px body in a geometric sans, and 14 more sizes below.
+- After: no eyebrow (the headline says what it is); a 64 px headline in the one family, set tight at 1.02 line height; body at 19 px with 1.55 leading at 60ch; seven sizes on a 1.25 scale.
+
+## 3. Color
+
+- Start from the subject's material world (a fabric, a uniform, a ledger, a city's transit map, a product's packaging), not from a mood word. Name 4 to 6 colors by job: ground, text, muted text, line, accent, status.
+- One accent. It marks the primary action and, at most, one highlight per screen. As a rough guide, the accent covers under 10 percent of any screen.
+- Neutrals: build a ramp of 8 to 10 steps and tint it slightly toward the brand hue so greys feel related. Plain white and true black are fine; a near-black is a choice that needs a reason.
+- Contrast: body text at least 4.5:1, aim for 7:1; text at 24 px and above (or 18.7 px bold) at least 3:1; borders and icons that carry meaning at least 3:1. Check grey text on any colored ground; it is the most common failure.
+- Color never carries meaning alone. Pair it with a label, icon, or position.
+- Inverted (dark) sections: at most one or two per page, each with a job (for example the one moment the page shows its product working). Not as rhythm.
+- Gradients only when the subject has one (light, heat, depth, a real product surface). Not as wash.
+- Test: view the page in greyscale. If hierarchy disappears, it was relying on color.
+
+## 4. Spacing and layout
+
+**Spacing**
+
+- One spacing scale on a 4 px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160. No values off the scale.
+- Proximity: space inside a group is clearly smaller than space between groups, about half or less. If a heading sits as close to the paragraph above as to its own paragraph, the grouping breaks.
+- Section spacing on desktop: 96 to 160 px between major sections; 48 to 64 px between related blocks. On phones, roughly 60 percent of those.
+- Generous space around the one important thing; denser space where people compare or scan.
+
+**Grid and alignment**
+
+- Use a grid and say which: a 12-column grid with a 1120 to 1280 px container is the common case; a narrower editorial column for long reading.
+- Pick one alignment logic per page (usually a strong left edge) and hold it. Centered text only for short, single-purpose blocks.
+- Asymmetry is a tool: a 7/5 or 8/4 split is often more interesting and more readable than 6/6.
+- Every screenful has one focal point: one element clearly larger or higher in contrast than everything else. If two things compete, shrink one.
+
+**Shape and surface**
+
+- Two or three radius values tied to element size (for example 6 px for controls, 12 px for panels), or 0 on purpose. Nested corners: inner radius equals outer radius minus the padding between them.
+- At most two elevation levels. Shadows only on things that float (menus, dialogs, a held card), tinted with the ground's hue rather than pure grey.
+- Borders or space, rarely both. A card with a border, a shadow, a tinted fill, and a radius is four signals for one idea.
+
+**Responsive**
+
+- Recompose, do not just shrink. On phones, decide what the first screen shows (usually headline, one line of support, the primary action, and the top of the proof).
+- Touch targets at least 44 by 44 px. No horizontal scrolling. Text stays at least 16 px for body on phones.
+
+## 5. Copy budgets
+
+Words are design material. Long copy flattens every layout.
+
+- Headline: one glance, about 4 to 10 words. It says what the product does, for whom, or the outcome, in plain words. Clever lines need a plain subhead.
+- Subhead: one sentence, 25 words at most.
+- Primary action: a verb and an object that say what happens ("Book a demo", "Create your profile"). One primary action per screen; a second is quieter.
+- Section: one job. If a section needs more than about 60 words of body text, split it or turn it into a list or a visual.
+- Concept and early-stage landing pages: about 5 to 7 sections. Cut the rest.
+- Never invent numbers, logos, testimonials, or integrations. If proof does not exist yet, show the product's core moment instead.
+
+Before: "Our platform reads every booking request, matches it to the right clinician, and explains each match. It only confirms after the patient agrees, and their details stay private until then." (31 words, three ideas.)
+After: "Patients pick a time; we match them to the right clinician and confirm only when they agree." (17 words, one idea, the consent kept.)
+
+## 6. Imagery and proof
+
+- Real product UI beats illustration. If the product does not exist yet, design an honest mock of its single most important moment, large enough to read, and label it as an example.
+- One proof in the first screen, shown well. A demo, a screenshot, a real record, a chart with a stated takeaway.
+- Illustrations and icons follow one style, one stroke weight, one corner treatment. No icon tile above every heading.
+- Stock photos only when they show the real setting or people the product serves, and never as filler.
+
+## 7. Motion
+
+- One orchestrated moment per page at most (a first-load sequence or one reveal that shows how the product works). Not fade-and-rise on every section.
+- Motion that answers an action (open, expand, confirm, drag) is welcome: 150 to 250 ms, ease-out for entering, ease-in for leaving, interruptible.
+- Respect `prefers-reduced-motion`: keep state changes, drop the travel.
+
+## 8. Three tests before calling a direction done
+
+- **Name-swap test:** replace the product name with a competitor's. If the page still works unchanged, it is generic. Change the parts that survived the swap.
+- **Squint test:** blur the screenshot (or step back). You should still see one focal point per screen and clear groups.
+- **Five-second test:** someone sees the first screen for five seconds. Can they say what it is, who it is for, and what to do next? If not, fix the first screen before anything else.

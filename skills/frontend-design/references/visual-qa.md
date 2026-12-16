@@ -1,6 +1,6 @@
 # Visual Quality Review
 
-A review should help decide what to fix next. It should separate release-blocking usability issues from choices that are matters of taste.
+A review should help decide what to fix next. It separates release-blocking usability issues from craft and from matters of taste, and it is done on the rendered page, not the code.
 
 ## Hard stops
 
@@ -9,51 +9,78 @@ Resolve these before calling the interface ready:
 - A primary action is broken, misleading, or has no meaningful outcome.
 - Content, controls, or navigation are unreachable by keyboard or hidden behind an inaccessible state.
 - Focus is missing or cannot be followed.
-- Text or important states cannot be read at common viewport sizes, zoom levels, or supported themes.
+- Text or important states cannot be read at common viewport sizes, zoom levels, or supported themes (body text below 4.5:1 contrast, readable text below 14 px).
 - A narrow layout clips, overlaps, or requires unintended horizontal scrolling.
 - A form loses user input on error or falsely reports success.
 - Motion prevents operation, ignores reduced-motion preferences, or hides essential information.
 - A redesign silently removes required content, routes, handlers, or meaningful states.
 - A visual introduces invented claims, metrics, customer names, or product capabilities.
+- A reflex pattern (references/taste-rules.md) ships without a written reason.
+- The work is described as finished without a rendered check, or without saying that no rendered check was possible.
+
+## Render protocol
+
+1. Run `node scripts/slop-scan.mjs <files>`. Fix floor findings; remove or justify reflex findings.
+2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review`; otherwise use the agent's browser or screenshot tool. Also capture the important states: the primary action's result, an error, an open menu or dialog, a filled form.
+3. Read the render report for overflow, small text, missing fonts, low contrast, and whether the heading and action fit the first screen. These are prompts, not verdicts.
+4. Look at every screenshot yourself before scoring. Check that the fonts in the screenshot are the intended ones; a silent fallback changes the whole design.
+5. For redesigns, put the before and after screenshots side by side.
+
+## Rubric
+
+Score each from 1 to 5 on the rendered screenshots. Write one sentence of evidence per score.
+
+| Axis | 5 looks like | 1 looks like |
+| --- | --- | --- |
+| First-screen clarity | In five seconds a stranger knows what it is, who it is for, and what to do. | The first screen could be any product. |
+| Hierarchy | One focal point per screen; the eye moves in the intended order; squint test passes. | Several elements compete; everything is medium. |
+| Distinctiveness | Survives the name-swap test; the direction comes from the subject. | Matches a reflex look; a competitor's name would fit. |
+| Typography | One clear scale, 6 to 8 sizes, good measure and leading, confident display. | Many sizes, labels everywhere, weak or shouting headings. |
+| Space and alignment | One spacing scale, clear groups, a strong alignment edge, varied section rhythm. | Uneven gaps, everything evenly spaced, drifting edges. |
+| Color discipline | Accent used for action and one highlight; contrast passes; works in greyscale. | Accent everywhere or nowhere; low-contrast grey text. |
+| Responsive composition | Phone layout is recomposed; first screen still holds claim, proof, action. | Desktop layout squeezed; proof unreadable on phone. |
+| Finish | Line breaks, icons, states, alignment, and loading all look intended. | Orphans, clipped text, misaligned edges, placeholder states. |
+
+Pass: no P0 or P1 findings and every axis at 4 or more. Distinctiveness and first-screen clarity at 3 or less mean the direction needs rework, not polish.
+
+## The fresh critic
+
+A designer reviewing their own work sees what they meant, not what is there. When sub-agents are available, give a fresh one:
+
+- the brief and the design plan;
+- the screenshots (paths or images), and nothing else: no code, no reasoning, no earlier scores.
+
+Ask it to score the rubric with evidence, list any hard stops it can see, name the reflex patterns it recognises, and give the three changes that would most improve the page, most important first. Treat its scores as the score of record. Without sub-agents, do the critique yourself after re-reading the brief, looking only at the screenshots.
+
+## Iteration
+
+- Fix the top three findings per round, render again, and re-score.
+- Stop after the pass condition is met or after three rounds. A fourth round means the direction is wrong; return to the design plan.
+- Change one high-impact thing at a time when the cause of a problem is unclear.
 
 ## Craft review
 
-After hard stops, review:
+After hard stops, also review:
 
 1. **Purpose:** Is the page about the real task and audience?
 2. **Recognition:** Could this direction belong to this specific product? Which evidence makes it recognizable?
 3. **Hierarchy:** Can a person find the primary information and next action quickly?
 4. **Coherence:** Do type, color, spacing, geometry, imagery, and motion support one idea?
 5. **Specificity:** Are the words, data, and visual details concrete and credible?
-6. **Restraint:** Does each effect clarify something, or is it taking attention from the work?
+6. **Restraint:** Does each effect clarify something, or is it taking attention from the work? Remove one more thing before calling it done.
 7. **Responsive fit:** Does the design adapt its composition and density rather than merely shrink?
 8. **Interaction feedback:** Does every action show a clear response and a way to recover?
 9. **Finish:** Are alignment, line breaks, icons, states, transitions, and asset loading intentional?
 
-## Challenge common defaults
-
-Look for habits that appear across unrelated products: repeated identical feature cards, a centered headline and two buttons on every hero, decorative gradient accents, arbitrary stats, generic stock imagery, tiny gray text, over-rounded surfaces, ornamental eyebrows above every heading, and motion added to every element.
-
-These are prompts to investigate, not universal prohibitions. Keep a pattern when it supports the product and improves the experience. Change it when the only reason for keeping it is that it was the easiest default.
-
 ## Review levels
 
 - **P0 — stop:** broken task path, inaccessible core operation, data loss, false confirmation, or severe overflow.
-- **P1 — fix for this delivery:** a major hierarchy, responsive, contrast, content, or state problem.
+- **P1 — fix for this delivery:** a major hierarchy, responsive, contrast, content, or state problem; a reflex pattern without a reason; a first screen that fails the five-second test.
 - **P2 — craft improvement:** an inconsistency or detail that weakens the direction but does not block use.
 - **P3 — preference:** a subjective option without clear impact on the user's task.
 
 For each finding, state where it occurs, what the user experiences, and the smallest useful correction. Do not report a preference as a defect.
 
-## Browser pass
+## When nothing can render
 
-When a browser is available:
-
-- Inspect a wide desktop view and a narrow mobile view.
-- Inspect a medium width when the layout changes substantially.
-- Exercise the primary action with keyboard and pointer when possible.
-- Check focus, loading, empty, error, and success states relevant to the page.
-- Check the console or network only when available and useful.
-- Capture before and after views for redesigns where the tool supports it.
-
-State the exact checks completed. If browser access was not available, say that code-level review was performed without a rendered visual check.
+Say so plainly. Run the static scan, review the code against references/taste-rules.md, avoid effects you cannot predict, and hand off as "built, not visually checked" with the command or steps the user can run to see it (for example `node scripts/render.mjs path/to/page.html` on a machine with Chrome and Playwright). Never report a visual check as passed when it did not happen.
