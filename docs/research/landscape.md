@@ -30,3 +30,18 @@ The entries below identify the upstream license and implementation requirements 
 - Prefer independent descriptions of shared design principles over copying distinctive phrasing, rule lists, screenshots, datasets, or code.
 - Keep optional browser, image, registry, and model tools outside the core skill unless a later milestone justifies them.
 - Recheck upstream licenses and requirements before adding an integration; repositories and dependencies change over time.
+
+## Second review: what changed the skill (2026-12-16)
+
+A landing page made with the first version of this skill scored as generic in review. A static scan of it found 8 reflex patterns (warm cream ground, tracked caps labels in a monospace face, middle-dot meta strings, one italic phrase per headline, near-black text, overused faces) and 3 system-drift problems (14 font sizes, 8 radius values, many off-scale spacing values). It had also never been rendered. The second milestone responds to both causes.
+
+| Source | What it showed | What this toolkit now does, in its own words |
+| --- | --- | --- |
+| [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (Apache-2.0) | A calibration list of the looks generated pages currently converge on, a two-pass plan-then-review process, and a "spend boldness in one place" principle. | Reflex list with written reasons required; design plan with three directions and a reflex check; one bold move. No wording copied. |
+| [Hallmark](https://github.com/nutlope/hallmark) (MIT) | Gates in tiers (floor, reflex, finish), the hero built and reviewed alone first, a fresh reviewer with the final word, checks at several widths. | Floor, reflex, and craft tiers in the scanner; first screen built and rendered alone; fresh critic with only screenshots. No code copied. |
+| [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | Deterministic detectors for generated tells, run before the agent reports done; findings ranked P0 to P3. | A small, original, dependency-free scanner run every round; P0 to P3 levels kept. |
+| [Vision-guided iterative refinement for frontend code generation](https://iclr.cc/virtual/2026/10018663) (ICLR 2026) | A vision model critiquing the rendered page and guiding revisions improved results by up to 17.8 percent over three refinement cycles. | Required render-critique-fix loop, three rounds by default. |
+| [Rubric Labs, "Can polish be automated?"](https://website-5gezgaldj-rubriclabs.vercel.app/blog/iterative-improvement) | A build and critique loop with a 1 to 5 visual rubric (hierarchy, contrast, spacing, genericness) and a stop rule when gains flatten. | Eight-axis 1 to 5 rubric with a pass bar and a three-round stop. |
+| [SaaSFrame, landing page trends 2026](https://www.saasframe.io/blog/10-saas-landing-page-trends-for-2026-with-real-examples) | Current strong product pages show the real interface or an interactive demo in the first screen, keep navigation short, and favour specific proof. | Landing-page reference with a first-screen test (claim, one proof, one action). |
+
+The numeric type rules (measure, leading, scale) follow long-standing book typography practice; contrast thresholds follow WCAG 2.x. They are stated here as defaults with reasons, not copied from any source.
