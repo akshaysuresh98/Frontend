@@ -1,63 +1,97 @@
 ---
 name: frontend-design
-description: Designs, implements, redesigns, or reviews web interfaces with a deliberate visual direction, usable interactions, and browser-based visual quality checks. Use for pages, components, product interfaces, dashboards, diagrams, illustrations, and frontend polish.
+description: Designs, implements, redesigns, or reviews web interfaces with a deliberate visual direction, concrete taste rules, usable interactions, and a required render-and-critique loop. Use for landing pages, product interfaces, components, dashboards, diagrams, illustrations, and frontend polish.
 license: GPL-3.0-only
 ---
 
 # Frontend Design
 
-Use this skill when a task includes designing or changing a web interface, interaction, diagram, or illustration. Produce a distinctive, usable result that fits the product and the existing codebase.
+Use this skill when a task includes designing or changing a web interface, interaction, diagram, or illustration. The goal is agency-grade work: a page a senior designer would sign, that could only belong to this product, and that has been looked at, not just written.
+
+Two failures matter most, and this skill is built against both:
+
+1. **Defaulting.** A model left to its habits produces the same handful of looks for every brief. Good intentions in the prompt do not stop this; explicit calibration and written reasons do.
+2. **Designing blind.** Code that was never rendered and looked at is a guess. Spacing, hierarchy, wrapping, and weight only show on screen.
+
+## Before you start: calibrate
+
+Read references/taste-rules.md once per task. It lists the current generated-page defaults (the "reflex" looks), the numbers behind good type, color, spacing, and layout, and before/after examples. Every reflex pattern you keep needs a one-line reason written into the plan and into the source as a `design-reason` comment. A reflex pattern with no written reason is a defect.
 
 ## Workflow
 
 ### 1. Read the brief and the project
 
-Inspect the relevant source files, routes, design tokens, components, assets, and project guidance before proposing changes. Identify the user's goal, audience, key task, known constraints, and the success signal. Reuse an existing design system when one is present.
+Inspect the relevant source files, routes, design tokens, components, assets, and project guidance before proposing changes. Identify the user's goal, audience, key task, constraints, and the success signal. Reuse an existing design system when one is present.
 
-If a consequential fact is missing, ask one focused question. For reversible details, make a reasonable assumption and keep it visible. Never invent product facts, data, customer proof, or functionality.
+If a consequential fact is missing, ask one focused question. For reversible details, make a reasonable assumption and keep it visible. Never invent product facts, data, customer proof, logos, or functionality.
 
 ### 2. Audit before changing an existing interface
 
-Record the current content, routes, links, form fields, event handlers, keyboard behavior, and important states. Preserve them unless the user asked to change them. Prefer repairing the existing structure over rebuilding the whole product.
+Record the current content, routes, links, form fields, event handlers, keyboard behavior, and important states. Preserve them unless the user asked to change them. Prefer repairing the existing structure over rebuilding the whole product. If you have a render path (step 7), screenshot the current state first so you can compare.
 
-### 3. Choose an art direction
+### 3. Study three references
 
-Write a short direction before implementation: the idea, what makes it specific to this product, and two or three visible design commitments. Ground it in the product's subject, audience, material, setting, or workflow. Make the direction visible through type, composition, density, color, imagery, and detail.
+Find three strong, current sites or products in the same category or with the same job (for example, two direct competitors and one admired product from a neighbouring field). Look at them rendered, with screenshots where a browser is available. For each, write one line on what it does well structurally: how the first screen proves the claim, how dense the type is, where the color goes. Never copy names, copy, colors, assets, or composition; take the principle only. See docs/research/reference-sites.md for how to use references.
 
-Do not reach for the same polished SaaS layout by habit. Question repeated card grids, centered hero copy, familiar gradient treatments, generic stock imagery, and identical section rhythms. They are not banned; use them when they serve the brief and give them a clear reason.
+When no browser is available, say so and work from the category's known conventions, noting that references were not viewed.
 
-### 4. Shape content and visual communication
+### 4. Write the design plan, then attack it
 
-Organize the page around the user's decision or task. Use real product language and meaningful labels. Make the strongest evidence easy to see. Choose a diagram, chart, illustration, screenshot, or plain text according to what will explain the idea most clearly. Give visuals useful labels, relationships, scale, and accessible text alternatives.
+Before any code, write a short plan:
 
-### 5. Engineer the design
+- **Idea:** one sentence on what makes this product's page its own, drawn from its subject, audience, material, setting, or workflow.
+- **Three directions, then one:** sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief.
+- **Tokens:** 4 to 6 named colors with hex values and jobs; one or two typefaces with roles and a type scale in px; a spacing scale; two or three radius values.
+- **Layout:** an ASCII wireframe of the first screen at desktop and phone width, and a one-line plan for each later section. State the alignment logic.
+- **The one bold move:** the single memorable thing. Everything else stays quiet.
+- **Reflex check:** go through the reflex list in references/taste-rules.md. For each pattern the plan uses, remove it or write its reason. Then ask, for each axis (type, color, layout, first screen): "Would I have produced this for any similar product?" If yes, change it and say what changed.
 
-Follow the project's stack, conventions, and dependencies. Use semantic HTML and the existing component and token systems. Create a small, coherent set of decisions for typography, color, spacing, layout, surfaces, and motion instead of styling each element independently.
+Keep the plan in the task summary, or in DESIGN.md for project-wide work.
 
-Implement meaningful states, not just the resting screenshot. Include keyboard focus, pressed and disabled behavior, loading, empty, error, success, and validation states wherever the interface needs them. Keep touch targets, zoom, reduced motion, and narrow screens in view. Every visible control should do what its label promises.
+### 5. Write the content before styling it
 
-### 6. Build and inspect in slices
+Decide the words and their order first; design follows the content. Use real product language. Keep to the copy budgets in references/taste-rules.md: a headline a person can read in one glance, one job per section, no paragraph a reader would skip. Choose a diagram, chart, illustration, product screenshot, or plain text according to what explains the idea best. For landing pages, read references/landing-pages.md.
 
-Implement the primary task path first, render it, and inspect it before expanding secondary content. Use an available browser or screenshot tool at a wide viewport, a narrow viewport, and at least one important interaction state. Compare what is rendered with the brief and your direction.
+### 6. Build the first screen alone
 
-If no browser or screenshot tool is available, inspect the code and state that visual verification was unavailable. Do not claim that a visual check passed.
+Implement the first screen (navigation and hero) only. Follow the project's stack and conventions, semantic HTML, and the token set from the plan. Every visible control does what its label promises. Then render and critique it (step 7) before building anything below it. A weak first screen is cheaper to fix alone.
 
-### 7. Review and refine
+### 7. Render, look, critique, fix (required)
 
-Fix issues in this order: broken behavior or inaccessible controls; content and hierarchy; layout and responsive behavior; typography and visual system; motion and surface details. Read the complete review sequence in references/visual-qa.md. Fix findings that matter to the task, not every stylistic preference in isolation.
+This loop is not optional. Run it after the first screen and again after the full page.
 
-For a redesign, compare the result with the initial audit and confirm that required routes, content, and behavior still exist.
+1. **Static scan:** run `node scripts/slop-scan.mjs <files>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`.
+2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. Use, in order: `node scripts/render.mjs <url-or-file>` if a browser library is installed; otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers.
+3. **Look:** open and view every screenshot. Do not judge from the code or from the measurements alone.
+4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
+5. **Fix:** make the three highest-impact fixes, then render again.
 
-### 8. Hand off clearly
+Stop when there are no P0 or P1 findings and every rubric score is 4 or more, or after three rounds. If a fourth round seems needed, the direction is wrong: go back to step 4 rather than polishing.
 
-Summarize the design direction, key implementation choices, and checks performed. Name any remaining gaps, assumptions, or unverified browser behavior. Keep the report factual and concise.
+**If nothing can render the page,** still run the static scan, keep effects whose result you cannot predict out of the design (overlaps, blend modes, absolute positioning over text), and do not call the work finished. Hand it off as "built, not visually checked", with the exact command or steps the user can run to check it.
+
+### 8. Review and refine
+
+Fix issues in this order: broken behavior or inaccessible controls; content and hierarchy; layout and responsive behavior; typography and visual system; motion and surface details. The full review sequence and hard stops are in references/visual-qa.md.
+
+For a redesign, compare the result with the audit and the before screenshots, and confirm that required routes, content, and behavior still exist.
+
+### 9. Hand off clearly
+
+Report the direction in one or two sentences, the tokens, the rubric scores from the last round, the screenshots (or where they are), and what was checked at which widths. Name remaining gaps, assumptions, reflex patterns kept with their reasons, and anything not visually verified. Keep it short and factual.
 
 ## Task-specific emphasis
 
-- **Landing pages:** make the offer, audience, evidence, and next step clear. Build the hero from the product's actual story; do not add a CTA simply to fill a template.
-- **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use realistic data only when supplied or clearly marked as illustrative.
+- **Landing pages:** make the offer, audience, proof, and next step clear in the first screen. Show the product or its core moment rather than describing it. Read references/landing-pages.md.
+- **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Use realistic data only when supplied or clearly marked as illustrative.
 - **Components:** match the surrounding system and cover the full set of interaction and error states.
 - **Diagrams and illustrations:** let the visual structure explain a real relationship or idea. Avoid decorative symbols that compete with the message.
 - **Existing products:** preserve working content and behavior unless the request explicitly changes them.
 
-For the full process, read references/design-methodology.md. For anti-slop and visual review, read references/visual-qa.md.
+## Reference files
+
+- references/taste-rules.md: the reflex list, numeric rules for type, color, spacing, layout, copy, and motion, with examples. Read every task.
+- references/landing-pages.md: anatomy of a strong product landing page and the first-screen test.
+- references/design-methodology.md: the full brief-to-build process.
+- references/visual-qa.md: hard stops, the scored rubric, the render protocol, and the critic brief.
+- scripts/slop-scan.mjs: dependency-free static scan. scripts/render.mjs: screenshots and measurements using a browser library that is already installed; it never installs anything.
