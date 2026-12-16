@@ -1,0 +1,33 @@
+# Contributing
+
+The first milestone is the universal design methodology. Keep it useful across coding agents and frameworks.
+
+## Core rules
+
+- Keep the canonical skill in the portable Agent Skills format: a folder whose name matches the required name field, with a SKILL.md using the required name and description metadata.
+- Keep the core instructions model-agnostic and tool-optional. Mention browser, screenshot, image, or registry tools as capabilities to use when available, never as a required provider.
+- Prefer universal Markdown documentation. Add an agent-specific adapter only when it solves a real compatibility gap that the skill format cannot address.
+- Preserve the distinction between hard usability or accessibility failures and aesthetic choices.
+- Treat existing project behavior, content, and design systems as constraints unless the user requests a change.
+- Do not add third-party code, images, rules, datasets, or distinctive text without reviewing the exact source, license, dependency, and attribution requirements.
+- Record upstream sources and review dates for any future research-driven guidance.
+
+## Changes to the methodology
+
+Explain the problem the change solves, its effect on an agent's workflow, and how a contributor can tell whether it helped. Prefer a small, task-focused rule over a growing list of aesthetic prohibitions.
+
+Keep examples clearly labeled as examples. Avoid turning a favored style into a universal default. When a change adds a dependency, explain why the core cannot stay dependency-free.
+
+## Future integrations
+
+Before adding an adapter or tool integration:
+
+1. Inspect the upstream source and current documentation.
+2. Check the exact license and all bundled dependencies or scripts.
+3. Identify network, account, browser, or model requirements.
+4. Keep the integration optional and provide a useful path without it.
+5. Document what data it reads or writes and when the user must be involved.
+
+## Reports and proposals
+
+File issues or pull requests with a concrete example: brief, project context, current failure, proposed change, and expected evidence. Do not submit credentials, API keys, customer data, or private screenshots.
