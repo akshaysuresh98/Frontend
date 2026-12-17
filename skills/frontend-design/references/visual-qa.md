@@ -8,10 +8,13 @@ Resolve these before calling the interface ready:
 
 - A primary action is broken, misleading, or has no meaningful outcome.
 - Content, controls, or navigation are unreachable by keyboard or hidden behind an inaccessible state.
-- Focus is missing or cannot be followed.
+- Focus is missing or cannot be followed, or keyboard focus gets trapped outside a modal.
+- A control has no accessible name, a field has no label, or essential content or an action is only reachable on hover.
+- The page blocks zoom, or at 200 percent zoom content is cut off or needs horizontal scrolling.
 - Text or important states cannot be read at common viewport sizes, zoom levels, or supported themes (body text below 4.5:1 contrast, readable text below 14 px).
 - A narrow layout clips, overlaps, or requires unintended horizontal scrolling.
-- A form loses user input on error or falsely reports success.
+- A form loses user input on error, falsely reports success, or shows an error that does not say how to fix it.
+- A loading, empty, or error state is missing, so the page shows a blank panel or a raw error.
 - Motion prevents operation, ignores reduced-motion preferences, or hides essential information.
 - A redesign silently removes required content, routes, handlers, or meaningful states.
 - A visual introduces invented claims, metrics, customer names, or product capabilities.
@@ -21,10 +24,11 @@ Resolve these before calling the interface ready:
 ## Render protocol
 
 1. Run `node scripts/slop-scan.mjs <files>`. Fix floor findings; remove or justify reflex findings.
-2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review`; otherwise use the agent's browser or screenshot tool. Also capture the important states: the primary action's result, an error, an open menu or dialog, a filled form.
-3. Read the render report for overflow, small text, missing fonts, low contrast, and whether the heading and action fit the first screen. These are prompts, not verdicts.
-4. Look at every screenshot yourself before scoring. Check that the fonts in the screenshot are the intended ones; a silent fallback changes the whole design.
-5. For redesigns, put the before and after screenshots side by side.
+2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review` (it waits for the network to go quiet and the fonts to load before each screenshot); otherwise use the agent's browser or screenshot tool, and wait for the same two things before capturing. Also capture the important states: the primary action's result, an error, an empty state, a loading state, an open menu or dialog, a filled form.
+3. Stress the page once per page type, as references/accessibility-and-states.md section 10 describes: 200 percent zoom, text 30 to 40 percent longer, a very long word, empty and very large data, and a keyboard-only pass through every control (Tab, Enter, Space, Escape). Fill it with realistic content, not lorem ipsum.
+4. Read the render report for overflow, small text, missing fonts, low contrast, and whether the heading and action fit the first screen. These are prompts, not verdicts.
+5. Look at every screenshot yourself before scoring. Check that the fonts in the screenshot are the intended ones; a silent fallback changes the whole design.
+6. For redesigns, put the before and after screenshots side by side.
 
 ## Rubric
 
@@ -50,7 +54,7 @@ A designer reviewing their own work sees what they meant, not what is there. Whe
 - the brief and the design plan;
 - the screenshots (paths or images), and nothing else: no code, no reasoning, no earlier scores.
 
-Ask it to score the rubric with evidence, list any hard stops it can see, name the reflex patterns it recognises, and give the three changes that would most improve the page, most important first. Treat its scores as the score of record. Without sub-agents, do the critique yourself after re-reading the brief, looking only at the screenshots.
+Ask it to score the rubric with evidence, list any hard stops it can see, name the reflex patterns it recognises, and give the three changes that would most improve the page, most important first. Ask it also to walk the page as five people in turn, a line each: a first-time visitor who does not know the product, an impatient expert who wants the fastest path, someone using a keyboard or screen reader, someone on a phone with one hand and half their attention, and a tester who types the longest name and the largest number they can. Treat its scores as the score of record. Without sub-agents, do the critique yourself after re-reading the brief, looking only at the screenshots.
 
 ## Iteration
 
@@ -71,6 +75,16 @@ After hard stops, also review:
 7. **Responsive fit:** Does the design adapt its composition and density rather than merely shrink?
 8. **Interaction feedback:** Does every action show a clear response and a way to recover?
 9. **Finish:** Are alignment, line breaks, icons, states, transitions, and asset loading intentional?
+
+## Polish order
+
+When the pass condition is met and there is time left, polish in this order, and stop before a later step disturbs an earlier one:
+
+1. Anything still broken, and anything that blocks keyboard, screen-reader, or zoom use.
+2. Missing states: loading, empty, error, success, disabled, overflow.
+3. Flow and hierarchy, and drift from the design system (one-off colors, sizes, spacing).
+4. Visual and motion consistency: icons, radii, shadows, timing.
+5. Code and asset cleanup: unused fonts and weights, oversized images, dead styles.
 
 ## Review levels
 

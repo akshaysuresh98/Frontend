@@ -23,6 +23,11 @@ Generated pages currently collapse into a few looks, whatever the subject. Each 
 - An arrow appended to every link and button. (`arrow-cta`)
 - Near-black (#0B0B0B, #111, #17150F) standing in for black to look designed. (`tinted-black`)
 - Struck-through text as a rhetorical device ("~~old way~~").
+- Gradient-filled headline text. (`gradient-text`)
+- A thick colored bar down one side of a rounded box to mark a callout or card. (`side-stripe`)
+- Emoji standing in for icons in lists, buttons, and headings. (`emoji-icons`)
+- Frosted-glass or blurred panels used as decoration rather than to keep something legible over a busy background.
+- Hard offset shadows (a solid block shifted down and right) outside a direction that is deliberately brutalist.
 - A sign-up form as the closing section of every page.
 
 **Reflex typefaces** (`reflex-fonts`): Inter, Geist, Instrument Serif, Fraunces, Playfair Display, Space Grotesk, DM Sans, Bricolage Grotesque, Manrope, Plus Jakarta Sans, and monospace faces used for labels (IBM Plex Mono, JetBrains Mono, Geist Mono, Space Mono). Good faces, chosen so often that they no longer say anything about the product. Choose type from the subject's world; if one of these still fits best, say why.
@@ -34,6 +39,8 @@ Generated pages currently collapse into a few looks, whatever the subject. Each 
 - A bento grid used because it looks current rather than because the content has unequal parts.
 - Two competing demos in the first screen. One proof, shown well, beats two shown small.
 - A dark band alternating with a light band for rhythm alone.
+- The hero-metric template: one giant number, a small label under it, and three supporting stats in a row, standing in for proof the product has not shown.
+- A modal for something that could happen in place (an edit, a short form, a confirmation of a reversible step).
 
 How to use this list: run the scan, read every reflex finding, and for each one either remove it or write a reason that a sceptical art director would accept. "It looks premium" is not a reason. "The product prints boarding passes, so the page borrows the pass's caps codes" is.
 
@@ -66,6 +73,16 @@ Type carries most of the page's personality. Treat it as the main design materia
 - Use two or three weights per family (for example 400, 500 or 600, and 700). More weights blur hierarchy.
 - Headlines: emphasis comes from the whole line (size, weight, the face itself, line breaks), not from one word in italic.
 - Numbers in tables, prices, and stats: tabular figures (`font-variant-numeric: tabular-nums`).
+- More space above a heading than below it, so the heading belongs to what follows.
+
+**Setting and loading**
+
+- Balance short headings across lines (`text-wrap: balance`) and avoid single-word last lines in body text (`text-wrap: pretty`).
+- Display type rarely goes above 96 px, and tracking never tighter than -0.04 em; past that, letters collide.
+- Light text on a dark ground looks thinner and tighter than the same text on light. Add about 0.05 to 0.1 to its line height, a little letter spacing, and avoid weights under 400.
+- Separate paragraphs with space or with a first-line indent, not both.
+- Load only the weights and styles the page uses. Give each web font a fallback with similar proportions (or tune it with `size-adjust`) so the layout does not jump when the font arrives.
+- Never block zoom or text resizing. Size type in `rem` so a person's browser setting still applies.
 
 **Before and after**
 
@@ -75,11 +92,17 @@ Type carries most of the page's personality. Treat it as the main design materia
 ## 3. Color
 
 - Start from the subject's material world (a fabric, a uniform, a ledger, a city's transit map, a product's packaging), not from a mood word. Name 4 to 6 colors by job: ground, text, muted text, line, accent, status.
+- Name tokens by role, not by swatch: canvas, surface (one or two raised levels), text strong and muted, border, action, focus, selection, and success, warning, error, and info. Components use roles; a theme only changes which value each role points to. A token called `blue-500` in a component is a smell.
+- Build ramps in OKLCH, where equal steps look equal. Lower the chroma as a ramp nears white or black, or the ends turn garish.
 - One accent. It marks the primary action and, at most, one highlight per screen. As a rough guide, the accent covers under 10 percent of any screen.
 - Neutrals: build a ramp of 8 to 10 steps and tint it slightly toward the brand hue so greys feel related. Plain white and true black are fine; a near-black is a choice that needs a reason.
 - Contrast: body text at least 4.5:1, aim for 7:1; text at 24 px and above (or 18.7 px bold) at least 3:1; borders and icons that carry meaning at least 3:1. Check grey text on any colored ground; it is the most common failure.
 - Color never carries meaning alone. Pair it with a label, icon, or position.
 - Inverted (dark) sections: at most one or two per page, each with a job (for example the one moment the page shows its product working). Not as rhythm.
+- On a colored ground, make secondary text a lighter or darker shade of that ground's hue, not grey. Grey on color looks dirty and often fails contrast.
+- Choose light or dark from where and when the product is used (a dashboard open all day in a bright office, an app read in bed), not from its category.
+- A dark theme is designed, not inverted: raised surfaces get lighter, accents lose some saturation, and long text is off-white on dark grey rather than pure white on pure black.
+- Style the browser's own surfaces to match: text selection, caret, form accent color, scrollbars, focus ring, and link underline offset.
 - Gradients only when the subject has one (light, heat, depth, a real product surface). Not as wash.
 - Test: view the page in greyscale. If hierarchy disappears, it was relying on color.
 
@@ -104,11 +127,15 @@ Type carries most of the page's personality. Treat it as the main design materia
 - Two or three radius values tied to element size (for example 6 px for controls, 12 px for panels), or 0 on purpose. Nested corners: inner radius equals outer radius minus the padding between them.
 - At most two elevation levels. Shadows only on things that float (menus, dialogs, a held card), tinted with the ground's hue rather than pure grey.
 - Borders or space, rarely both. A card with a border, a shadow, a tinted fill, and a radius is four signals for one idea.
+- Group by space before reaching for a box. Never put a card inside a card; use space, a rule, or a heading inside the outer one.
+- Rhythm comes from contrast between tight and generous gaps, not from the same gap everywhere.
 
 **Responsive**
 
 - Recompose, do not just shrink. On phones, decide what the first screen shows (usually headline, one line of support, the primary action, and the top of the proof).
 - Touch targets at least 44 by 44 px. No horizontal scrolling. Text stays at least 16 px for body on phones.
+- The DOM order matches the visual order at every width, so keyboard and screen-reader order follow what people see.
+- Long words and names must not break the layout: give flex and grid children that hold text `min-width: 0`, and let text wrap.
 
 ## 5. Copy budgets
 
@@ -134,10 +161,16 @@ After: "Patients pick a time; we match them to the right clinician and confirm o
 ## 7. Motion
 
 - One orchestrated moment per page at most (a first-load sequence or one reveal that shows how the product works). Not fade-and-rise on every section.
-- Motion that answers an action (open, expand, confirm, drag) is welcome: 150 to 250 ms, ease-out for entering, ease-in for leaving, interruptible.
+- Motion that answers an action (open, expand, confirm, drag) is welcome. Keep it short and in proportion to the distance moved: about 70 to 120 ms for small changes (hover, toggle, checkbox), 150 to 250 ms for menus, panels, and dialogs, and up to about 400 ms for a large expressive move. Ease out (a fast start that settles) for entering, ease in for leaving, and keep it interruptible.
+- Task motion stays quiet and quick so work is not slowed. Expressive motion is for the rare moment that should be noticed, such as a first load or a finished milestone.
+- Move what triggered the change: a menu grows from its button, a panel slides from its edge.
 - Respect `prefers-reduced-motion`: keep state changes, drop the travel.
 
-## 8. Three tests before calling a direction done
+## 8. Interaction and accessibility
+
+The interaction floor (labels, keyboard, focus, states, forms, dialogs, announcements, zoom, translation, and failure handling) is in references/accessibility-and-states.md. Read it for any page with controls and for every component.
+
+## 9. Three tests before calling a direction done
 
 - **Name-swap test:** replace the product name with a competitor's. If the page still works unchanged, it is generic. Change the parts that survived the swap.
 - **Squint test:** blur the screenshot (or step back). You should still see one focal point per screen and clear groups.

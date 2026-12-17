@@ -24,6 +24,15 @@ test('stays quiet on a plain page and honours a written reason', () => {
   assert.equal(report.counts.waived, 1);
 });
 
+test('flags accessibility floor problems and newer flourishes', () => {
+  const found = ids(scan('a11y.html'));
+  for (const id of ['zoom-blocked', 'missing-lang', 'missing-alt', 'focus-removed', 'gradient-text', 'side-stripe', 'emoji-icons']) {
+    assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  }
+  const emoji = scan('a11y.html').findings.filter((f) => f.id === 'emoji-icons');
+  assert.equal(emoji.length, 1, 'a copyright line is not an emoji icon');
+});
+
 test('strict mode fails on open reflex findings', () => {
   assert.throws(() => execFileSync('node', [script, join(here, 'fixtures', 'reflex.html'), '--strict'], { stdio: 'ignore' }), (e) => e.status === 2);
 });

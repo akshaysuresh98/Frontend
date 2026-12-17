@@ -23,6 +23,15 @@ Read references/taste-rules.md once per task. It lists the current generated-pag
 
 Inspect the relevant source files, routes, design tokens, components, assets, and project guidance before proposing changes. Identify the user's goal, audience, key task, constraints, and the success signal. Reuse an existing design system when one is present.
 
+Name the page's mode, because it sets how bold to be:
+
+- **Persuade** (landing pages, pricing, launches): one strong idea, bold where it helps the claim land.
+- **Operate** (apps, dashboards, settings, admin): precision and restraint; speed, density, and states matter more than flourish.
+- **Read** (docs, articles, help): measure, rhythm, and navigation; almost no decoration.
+- **Experience** (portfolios, campaigns, art pieces): the most room for expression, still with readable text and working controls.
+
+The brief wins. If the user or the project has pinned a look, a font, or a palette, use it even when it is on the reflex list, and say so. When asked to refine, keep the existing direction and improve it; only replace it when asked to redesign. Never spend effort polishing a direction you are about to throw away.
+
 If a consequential fact is missing, ask one focused question. For reversible details, make a reasonable assumption and keep it visible. Never invent product facts, data, customer proof, logos, or functionality.
 
 ### 2. Audit before changing an existing interface
@@ -41,6 +50,7 @@ For a tech, SaaS, developer-tool, data, or AI product site, read references/saas
 
 Before any code, write a short plan:
 
+- **Mode:** Persuade, Operate, Read, or Experience (step 1), and what that means for how bold to be.
 - **Idea:** one sentence on what makes this product's page its own, drawn from its subject, audience, material, setting, or workflow.
 - **Three directions, then one:** sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief. When the house style in references/saas-tech-style.md applies, make all three directions variations within it (for example a different hero panel, type, or accent), not departures from it.
 - **Tokens:** 4 to 6 named colors with hex values and jobs; one or two typefaces with roles and a type scale in px; a spacing scale; two or three radius values.
@@ -63,7 +73,7 @@ Implement the first screen (navigation and hero) only. Follow the project's stac
 This loop is not optional. Run it after the first screen and again after the full page.
 
 1. **Static scan:** run `node scripts/slop-scan.mjs <files>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`.
-2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. Use, in order: `node scripts/render.mjs <url-or-file>` if a browser library is installed; otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers.
+2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. After the full page, also run the stress pass in references/visual-qa.md (zoom, long text, empty and large data, keyboard only). Use, in order: `node scripts/render.mjs <url-or-file>` if a browser library is installed; otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers.
 3. **Look:** open and view every screenshot. Do not judge from the code or from the measurements alone.
 4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
 5. **Fix:** make the three highest-impact fixes, then render again.
@@ -86,8 +96,9 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 
 - **Landing pages:** make the offer, audience, proof, and next step clear in the first screen. Show the product or its core moment rather than describing it. Read references/landing-pages.md.
 - **Tech and SaaS sites:** follow references/saas-tech-style.md: a framed column, one real product window on an atmospheric panel, numbered sections only for the real sequence, and no proof that does not exist.
-- **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Use realistic data only when supplied or clearly marked as illustrative.
-- **Components:** match the surrounding system and cover the full set of interaction and error states.
+- **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Design empty, loading, and error states for every panel. Use realistic data only when supplied or clearly marked as illustrative.
+- **Forms:** visible labels, errors that say how to fix the problem, nothing lost on error. Read references/accessibility-and-states.md sections 5 and 6.
+- **Components:** match the surrounding system, follow the WAI-ARIA pattern for the widget, and cover the full set of states. Read references/accessibility-and-states.md.
 - **Diagrams and illustrations:** let the visual structure explain a real relationship or idea. Avoid decorative symbols that compete with the message.
 - **Existing products:** preserve working content and behavior unless the request explicitly changes them.
 
@@ -97,5 +108,6 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 - references/landing-pages.md: anatomy of a strong product landing page and the first-screen test.
 - references/saas-tech-style.md: the house style for tech and SaaS product sites, with its parts, tokens, ready reasons for the reflex patterns it uses, and honesty rules.
 - references/design-methodology.md: the full brief-to-build process.
-- references/visual-qa.md: hard stops, the scored rubric, the render protocol, and the critic brief.
+- references/visual-qa.md: hard stops, the scored rubric, the render protocol, the stress pass, the critic brief, and the polish order.
+- references/accessibility-and-states.md: labels, keyboard and focus, hover and touch, the full set of states, forms, dialogs, announcements, zoom, translation, and failure handling. Read for any page with controls and for every component.
 - scripts/slop-scan.mjs: dependency-free static scan. scripts/render.mjs: screenshots and measurements using a browser library that is already installed; it never installs anything.
