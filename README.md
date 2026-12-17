@@ -125,7 +125,8 @@ Frontend/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
-│       │   ├── visual-qa.md           hard stops, render protocol, rubric, fresh-critic brief, review levels
+│       │   ├── visual-qa.md           hard stops, render protocol, stress pass, rubric, fresh-critic brief, polish order
+│       │   ├── accessibility-and-states.md  labels, keyboard, focus, states, forms, dialogs, zoom, translation, failures
 │       │   └── design-methodology.md  full brief-to-build process
 │       └── scripts/
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
@@ -134,6 +135,7 @@ Frontend/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
 │   └── fixtures/
 │       ├── reflex.html                page full of reflex patterns the scanner must catch
+│       ├── a11y.html                  page with accessibility floor problems and newer flourishes the scanner must catch
 │       └── clean.html                 page that must pass, including a design-reason waiver
 └── docs/
     └── research/
@@ -160,6 +162,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 
 - **Milestone 1:** the universal design method and its research basis.
 - **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts. The render script's screenshot path still needs a first run on a machine with a browser installed.
+- **Milestone 3:** an interaction and accessibility floor drawn from the guidance in eight open-source design systems and skills (GOV.UK Frontend, IBM Carbon, GitHub Primer, React Aria, Radix, Impeccable, Anthropic's skills), page modes, a stress pass, and seven new scanner checks. See docs/research/landscape.md.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

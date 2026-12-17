@@ -101,12 +101,15 @@ const colorTests = {
 };
 
 function stripComments(text) {
-  return text.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ');
+  // Blank out comments but keep their length and line breaks, so reported line numbers stay right.
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  return text.replace(/<!--[\s\S]*?-->/g, blank).replace(/\/\*[\s\S]*?\*\//g, blank);
 }
 
 function textNodes(html) {
   // Rough visible text: drop scripts, styles and tags.
-  const noCode = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  const noCode = html.replace(/<script[\s\S]*?<\/script>/gi, blank).replace(/<style[\s\S]*?<\/style>/gi, blank);
   const out = [];
   const re = />([^<>]+)</g;
   let m;
@@ -176,7 +179,45 @@ function scanFile(file, findings, system) {
   for (const m of text.matchAll(/text-transform\s*:\s*uppercase/gi)) system.caps.push({ file: rel, index: m.index, sample: m[0] });
   for (const m of text.matchAll(/class(?:Name)?=["'][^"']*\buppercase\b[^"']*["']/g)) system.caps.push({ file: rel, index: m.index, sample: 'uppercase class' });
 
+  // Gradient-filled text.
+  for (const m of text.matchAll(/(?:-webkit-)?background-clip\s*:\s*text|\bbg-clip-text\b/gi)) {
+    add('gradient-text', 'reflex', m.index, m[0], 'Gradient-filled text is a stock flourish and often fails contrast at one end. Use one solid color; let size and weight carry emphasis.');
+  }
+
+  // A thick colored stripe down one side of a rounded box.
+  for (const m of text.matchAll(/\{[^{}]*\}/g)) {
+    const block = m[0];
+    const stripe = block.match(/border-(?:left|right|inline-start|inline-end)\s*:\s*([0-9.]+)px\s+solid/i);
+    if (stripe && parseFloat(stripe[1]) >= 3 && /border-radius\s*:\s*(?!0[;\s}])/i.test(block)) {
+      add('side-stripe', 'reflex', m.index, stripe[0], 'A thick colored bar down one side of a rounded box is a template callout. Use a heading, an icon with a label, or a tinted fill.');
+    }
+  }
+  for (const m of text.matchAll(/class(?:Name)?=["'][^"']*\bborder-[lrse]-(?:[4-8])\b[^"']*\brounded[^"']*["']|class(?:Name)?=["'][^"']*\brounded[^"']*\bborder-[lrse]-(?:[4-8])\b[^"']*["']/g)) {
+    add('side-stripe', 'reflex', m.index, 'side border on a rounded box', 'A thick colored bar down one side of a rounded box is a template callout. Use a heading, an icon with a label, or a tinted fill.');
+  }
+
+  // Focus outline removed with nothing visible in its place.
+  if (/outline\s*:\s*(?:none|0)\b/i.test(text) && !/focus-visible|focus-within|:focus\s*\{[^}]*(?:outline|box-shadow|border)/i.test(text)) {
+    const m = text.match(/outline\s*:\s*(?:none|0)\b/i);
+    add('focus-removed', 'floor', m.index, m[0], 'The focus outline is removed and no :focus-visible style replaces it. Keyboard users lose their place. Add a visible focus style of at least 3:1 contrast.');
+  }
+
   if (!isMarkup) return;
+
+  // Pinch zoom blocked.
+  for (const m of text.matchAll(/<meta[^>]+name=["']viewport["'][^>]*>/gi)) {
+    if (/user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(m[0])) {
+      add('zoom-blocked', 'floor', m.index, m[0], 'The viewport blocks zoom. People with low vision rely on it. Remove user-scalable=no and maximum-scale=1.');
+    }
+  }
+  // Document language.
+  for (const m of text.matchAll(/<html\b[^>]*>/gi)) {
+    if (!/\blang\s*=/i.test(m[0])) add('missing-lang', 'floor', m.index, m[0], 'The page has no lang attribute, so screen readers may read it in the wrong language. Set lang (and dir for right-to-left text).');
+  }
+  // Images with no alt attribute.
+  for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt\s*=/i.test(m[0])) add('missing-alt', 'floor', m.index, m[0], 'An image has no alt attribute. Describe what it shows, or use alt="" if it is decoration.');
+  }
 
   const nodes = textNodes(text);
   for (const n of nodes) {
@@ -188,6 +229,7 @@ function scanFile(file, findings, system) {
     if (/\S\s·\s\S/.test(t)) system.dots.push({ file: rel, index: n.index, sample: t });
     if (/\b[A-Z]{3,}\s+—\s+\S/.test(t)) add('em-dash-label', 'reflex', n.index, t, 'Labels built as "WORD — fragment" read as generated. Use a heading or plain sentence.');
     if (/^(0[1-9]|1[0-9])\b/.test(t) && t.length <= 24) system.numbered.push({ file: rel, index: n.index, sample: t });
+    if (/^(?![©®™])\p{Extended_Pictographic}/u.test(t) && t.length <= 40) add('emoji-icons', 'reflex', n.index, t, 'An emoji standing in for an icon renders differently on every platform and reads aloud as its name. Use one drawn icon set, or no icon.');
   }
 
   // Arrow appended to links and buttons.
