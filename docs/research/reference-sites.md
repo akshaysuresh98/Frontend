@@ -22,6 +22,16 @@ Four live product sites with useful storytelling, chosen for the first milestone
 - [LangChain](https://www.langchain.com/): frames its platform around running, improving, and governing agents, pairing the main promise with customer proof, case studies, and product paths. Study the link between a claim, a visible example, and the next step for each audience.
 - [Folk](https://www.folk.app/): explains the sales workflow through concrete records, conversations, tasks, pipeline states, and recent activity. Study how realistic information makes an interface feel purposeful.
 
+### Tech and SaaS house style
+
+Five sites behind references/saas-tech-style.md, reviewed 2026-12-16. The owner chose this look for tech and SaaS sites.
+
+- [Freckle](https://www.freckle.io/): framed column with hairline sides and a dot grid; the app window on a vivid gradient panel; gradient art panels behind UI cards; a dark gradient closing band.
+- [Unify](https://www.unifygtm.com/): a large editorial headline, a full-width atmospheric image holding a real prompt box, tabs by role.
+- [Parallel](https://parallel.ai/): monospace navigation and buttons with keyboard hints, a sky panel with a tabbed prompt card, a copy-onboarding-prompt button, with-and-without comparisons.
+- [Floqer](https://floqer.com/): plain grotesque headline, numbered product sections with bold-lead bullets, a numbered security grid, buttons for the agents it runs in.
+- [Standout](https://standout.work/): framed cards, the story told as small real UI cards, numbered steps, with-and-without tabs.
+
 ## Galleries of real sites and apps
 
 Use these to find category references quickly. Filter by industry or page type, then open the live site rather than judging from the thumbnail.
