@@ -10,7 +10,7 @@ The first screen (what shows before scrolling at about 1440 by 900 and 390 by 84
 2. **One proof,** shown rather than claimed: the product working, its core moment, a real record, or a concrete example. If the product is not built yet, an honest, labeled mock of its one most important moment.
 3. **One primary action,** visible without scrolling on desktop and phone.
 
-Pick the hero form from the subject: a headline with the product shown large, a live interactive moment, a single striking number with its meaning, an image of the real setting, or a short demo. The default (centered headline, two buttons, a gradient, a stat row) is acceptable only if the plan says why it beats the alternatives.
+For tech and SaaS products, the hero form is set by references/saas-tech-style.md: one real product window on an atmospheric panel. For other products, pick the hero form from the subject: a headline with the product shown large, a live interactive moment, a single striking number with its meaning, an image of the real setting, or a short demo. The default (centered headline, two buttons, a gradient, a stat row) is acceptable only if the plan says why it beats the alternatives.
 
 **First-screen test.** Render it. In five seconds can a stranger say what it is, who it is for, and what to do next? Is there exactly one focal point? Does the proof read at phone width? If any answer is no, fix this screen before building the rest.
 

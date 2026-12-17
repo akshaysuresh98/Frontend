@@ -35,12 +35,14 @@ Find three strong, current sites or products in the same category or with the sa
 
 When no browser is available, say so and work from the category's known conventions, noting that references were not viewed.
 
+For a tech, SaaS, developer-tool, data, or AI product site, read references/saas-tech-style.md. It is the owner's chosen house style for that category and the default direction family, unless the brief, the project's own design system, or the user says otherwise. Its five reviewed sites count toward the three references, but still look at one site from the product's own category.
+
 ### 4. Write the design plan, then attack it
 
 Before any code, write a short plan:
 
 - **Idea:** one sentence on what makes this product's page its own, drawn from its subject, audience, material, setting, or workflow.
-- **Three directions, then one:** sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief.
+- **Three directions, then one:** sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief. When the house style in references/saas-tech-style.md applies, make all three directions variations within it (for example a different hero panel, type, or accent), not departures from it.
 - **Tokens:** 4 to 6 named colors with hex values and jobs; one or two typefaces with roles and a type scale in px; a spacing scale; two or three radius values.
 - **Layout:** an ASCII wireframe of the first screen at desktop and phone width, and a one-line plan for each later section. State the alignment logic.
 - **The one bold move:** the single memorable thing. Everything else stays quiet.
@@ -83,6 +85,7 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 ## Task-specific emphasis
 
 - **Landing pages:** make the offer, audience, proof, and next step clear in the first screen. Show the product or its core moment rather than describing it. Read references/landing-pages.md.
+- **Tech and SaaS sites:** follow references/saas-tech-style.md: a framed column, one real product window on an atmospheric panel, numbered sections only for the real sequence, and no proof that does not exist.
 - **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Use realistic data only when supplied or clearly marked as illustrative.
 - **Components:** match the surrounding system and cover the full set of interaction and error states.
 - **Diagrams and illustrations:** let the visual structure explain a real relationship or idea. Avoid decorative symbols that compete with the message.
@@ -92,6 +95,7 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 
 - references/taste-rules.md: the reflex list, numeric rules for type, color, spacing, layout, copy, and motion, with examples. Read every task.
 - references/landing-pages.md: anatomy of a strong product landing page and the first-screen test.
+- references/saas-tech-style.md: the house style for tech and SaaS product sites, with its parts, tokens, ready reasons for the reflex patterns it uses, and honesty rules.
 - references/design-methodology.md: the full brief-to-build process.
 - references/visual-qa.md: hard stops, the scored rubric, the render protocol, and the critic brief.
 - scripts/slop-scan.mjs: dependency-free static scan. scripts/render.mjs: screenshots and measurements using a browser library that is already installed; it never installs anything.

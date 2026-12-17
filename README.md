@@ -124,6 +124,7 @@ Frontend/
 │       ├── references/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
+│       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
 │       │   ├── visual-qa.md           hard stops, render protocol, rubric, fresh-critic brief, review levels
 │       │   └── design-methodology.md  full brief-to-build process
 │       └── scripts/

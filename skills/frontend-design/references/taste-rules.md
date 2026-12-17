@@ -4,7 +4,7 @@ Concrete rules for the visual system, with numbers and examples. They are defaul
 
 ## 1. The reflex list
 
-Generated pages currently collapse into a few looks, whatever the subject. Each item below is legitimate for some brief, which is why none is banned. But each is a default, not a choice, so each needs a written reason before it ships (in the plan and as a `design-reason: <id>: <reason>` comment that `scripts/slop-scan.mjs` reads). If the brief itself asks for one of these looks, the brief wins.
+Generated pages currently collapse into a few looks, whatever the subject. Each item below is legitimate for some brief, which is why none is banned. But each is a default, not a choice, so each needs a written reason before it ships (in the plan and as a `design-reason: <id>: <reason>` comment that `scripts/slop-scan.mjs` reads). If the brief itself asks for one of these looks, the brief wins. A house style the user chose, such as references/saas-tech-style.md for tech and SaaS sites, counts as the brief: its ready reasons can be cited, edited to name the product, but only where they are true for the page.
 
 **Whole looks**
 
