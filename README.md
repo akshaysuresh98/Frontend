@@ -26,7 +26,7 @@ Or copy `skills/frontend-design` into any skills folder your agent reads. You ca
 Then ask for design work as you normally would, for example:
 
 ```
-Use the frontend-design skill to redesign the pricing page in src/pages/pricing.tsx.
+Use the frontend-design skill to build a personal portfolio for a GTM engineer. Read the portfolio-experience reference, use only verified work and outcomes, and make the case studies easy to inspect.
 ```
 
 The agent reads the brief and the code, writes a short design plan, builds the first screen, renders and scores it, fixes it, then finishes the rest and reports what it checked.
@@ -124,6 +124,7 @@ Frontend/
 │       ├── references/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
+│       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
 │       │   ├── visual-qa.md           hard stops, render protocol, stress pass, rubric, fresh-critic brief, polish order
 │       │   ├── accessibility-and-states.md  labels, keyboard, focus, states, forms, dialogs, zoom, translation, failures
@@ -163,6 +164,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 1:** the universal design method and its research basis.
 - **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts. The render script's screenshot path still needs a first run on a machine with a browser installed.
 - **Milestone 3:** an interaction and accessibility floor drawn from the guidance in eight open-source design systems and skills (GOV.UK Frontend, IBM Carbon, GitHub Primer, React Aria, Radix, Impeccable, Anthropic's skills), page modes, a stress pass, and seven new scanner checks. See docs/research/landscape.md.
+
+**Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 
