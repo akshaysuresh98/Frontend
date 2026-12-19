@@ -12,7 +12,8 @@
 // It uses a browser library that is already installed (playwright, playwright-core, puppeteer or
 // puppeteer-core) and never installs anything. If none is found, or it cannot start a browser, it exits
 // with code 3 and says so; the skill then falls back to the agent's own browser or screenshot tool.
-// Set CHROME_PATH to use an installed Chrome or Chromium.
+// It tries the library's own browser, then an installed Google Chrome or Microsoft Edge, then common
+// install paths on macOS, Windows and Linux. Set CHROME_PATH to pick a browser yourself.
 //
 // Measurements are prompts for review, not verdicts: horizontal overflow, the smallest rendered text,
 // distinct font sizes, fonts requested but not available, low-contrast text (any CSS color format,
@@ -54,13 +55,47 @@ function loadLibrary() {
   return null;
 }
 
-async function openBrowser(found) {
+// Chrome or Edge that is already installed, so no browser download is needed.
+const KNOWN_BROWSERS = [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/usr/bin/microsoft-edge', '/snap/bin/chromium',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+];
+if (process.env.LOCALAPPDATA) KNOWN_BROWSERS.push(join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe'));
+
+// Ways to start a browser, best first: an explicit path, the library's own browser, then installed ones.
+function launchPlans() {
   const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
+  if (chromePath) return [{ label: chromePath, opts: { executablePath: chromePath } }];
+  return [
+    { label: 'the library\'s own browser', opts: {} },
+    { label: 'installed Google Chrome', opts: { channel: 'chrome' } },
+    { label: 'installed Microsoft Edge', opts: { channel: 'msedge' } },
+    ...KNOWN_BROWSERS.filter((p) => existsSync(p)).map((p) => ({ label: p, opts: { executablePath: p } })),
+  ];
+}
+
+async function launchFirst(launch) {
+  const errors = [];
+  for (const plan of launchPlans()) {
+    try { return { browser: await launch({ headless: true, ...plan.opts }), via: plan.label }; } catch (e) { errors.push(`${plan.label}: ${String(e.message || e).split('\n')[0]}`); }
+  }
+  throw new Error(`no browser could start. Tried:\n  ${errors.join('\n  ')}`);
+}
+
+async function openBrowser(found) {
   if (found.name.startsWith('playwright')) {
-    const opts = chromePath ? { executablePath: chromePath } : {};
-    const browser = await found.lib.chromium.launch(opts);
+    const { browser, via } = await launchFirst((opts) => found.lib.chromium.launch(opts));
     return {
       browser,
+      via,
       idle: 'networkidle',
       async page(width, height) {
         const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
@@ -70,9 +105,10 @@ async function openBrowser(found) {
       },
     };
   }
-  const browser = await found.lib.launch(chromePath ? { executablePath: chromePath } : {});
+  const { browser, via } = await launchFirst((opts) => found.lib.launch(opts));
   return {
     browser,
+    via,
     idle: 'networkidle0',
     async page(width, height) {
       const p = await browser.newPage();
@@ -171,17 +207,19 @@ async function main() {
   const found = loadLibrary();
   if (!found) {
     console.error('render: no browser library found (playwright, playwright-core, puppeteer, puppeteer-core).');
+    console.error('To enable screenshots once: npm install -g playwright-core (it uses your installed Chrome or Edge; no browser download).');
     console.error('Use the agent\'s own browser or screenshot tool instead, or report that no rendered check was possible.');
     process.exit(3);
   }
   let session;
   try { session = await openBrowser(found); } catch (e) {
-    console.error(`render: ${found.name} is installed but could not start a browser: ${String(e.message || e).split('\n')[0]}`);
-    console.error('Set CHROME_PATH to an installed Chrome or Chromium, or use the agent\'s own browser tool.');
+    console.error(`render: ${found.name} is installed, but ${String(e.message || e)}`);
+    console.error('Install Google Chrome or Microsoft Edge, or set CHROME_PATH to a Chrome or Chromium executable, or use the agent\'s own browser tool.');
     process.exit(3);
   }
   mkdirSync(outDir, { recursive: true });
-  const report = { url, library: found.name, scheme, takenAt: new Date().toISOString(), widths: {} };
+  console.log(`render: using ${found.name} with ${session.via}`);
+  const report = { url, library: found.name, browser: session.via, scheme, takenAt: new Date().toISOString(), widths: {} };
   try {
     for (const w of widths) {
       const page = await session.page(w, heights[w] || heights.default);
