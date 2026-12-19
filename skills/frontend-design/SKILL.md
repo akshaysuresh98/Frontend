@@ -94,6 +94,8 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 
 ## Task-specific emphasis
 
+- **Personal portfolios and creative career sites:** read references/portfolio-experience.md before choosing a direction. Treat the page as an authored narrative and evidence system, not a résumé template. Select a visual concept from the person's actual work, point of view, and target audience; make the work easy to inspect; and make the intended next step unmistakable. Do not default to a designer's visual language when the owner works in another discipline. For GTM, growth, product, and operations portfolios, translate abstract capability into inspectable systems, artifacts, experiments, and honest outcome evidence.
+
 - **Landing pages:** make the offer, audience, proof, and next step clear in the first screen. Show the product or its core moment rather than describing it. Read references/landing-pages.md.
 - **Tech and SaaS sites:** follow references/saas-tech-style.md: a framed column, one real product window on an atmospheric panel, numbered sections only for the real sequence, and no proof that does not exist.
 - **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Design empty, loading, and error states for every panel. Use realistic data only when supplied or clearly marked as illustrative.
@@ -106,6 +108,7 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 
 - references/taste-rules.md: the reflex list, numeric rules for type, color, spacing, layout, copy, and motion, with examples. Read every task.
 - references/landing-pages.md: anatomy of a strong product landing page and the first-screen test.
+- references/portfolio-experience.md: portfolio narrative, case-study evidence, visual concepts, motion, and recruiter-oriented usability.
 - references/saas-tech-style.md: the house style for tech and SaaS product sites, with its parts, tokens, ready reasons for the reflex patterns it uses, and honesty rules.
 - references/design-methodology.md: the full brief-to-build process.
 - references/visual-qa.md: hard stops, the scored rubric, the render protocol, the stress pass, the critic brief, and the polish order.
