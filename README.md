@@ -109,7 +109,7 @@ node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./desig
 
 For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images or gradients that needs a check by eye, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
 
-It uses Playwright or Puppeteer only if one is already installed, and never installs anything. Set `CHROME_PATH` to use an installed Chrome. If no library is found or no browser can start, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
+It uses Playwright or Puppeteer only if one is already installed, and never installs anything. It starts the library's own browser if there is one, otherwise the Google Chrome or Microsoft Edge already on your computer, so no browser download is needed. To turn screenshots on once: `npm install -g playwright-core`. Set `CHROME_PATH` to pick a browser yourself. If no library is found or no browser can start, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
 
 ## Repository map
 
