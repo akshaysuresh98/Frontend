@@ -2,7 +2,7 @@
 // render.mjs: screenshot a page at three widths and measure what a reviewer should look at.
 //
 // Usage:
-//   node render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"]
+//   node render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark]
 //
 // Output, in --out:
 //   <width>-fold.png   the first screen at that width (what people see before scrolling)
@@ -10,12 +10,15 @@
 //   report.json        measurements per width
 //
 // It uses a browser library that is already installed (playwright, playwright-core, puppeteer or
-// puppeteer-core) and never installs anything. If none is found it exits with code 3 and says so;
-// the skill then falls back to the agent's own browser or screenshot tool.
+// puppeteer-core) and never installs anything. If none is found, or it cannot start a browser, it exits
+// with code 3 and says so; the skill then falls back to the agent's own browser or screenshot tool.
+// Set CHROME_PATH to use an installed Chrome or Chromium.
 //
 // Measurements are prompts for review, not verdicts: horizontal overflow, the smallest rendered text,
-// distinct font sizes, fonts requested but not loaded, low-contrast text, whether the first heading and
-// first action fit the first screen, and how many all-caps labels render.
+// distinct font sizes, fonts requested but not available, low-contrast text (any CSS color format,
+// with transparency blended), text over images or gradients that needs a manual contrast check,
+// whether the first heading and first action fit the first screen, how many all-caps labels render,
+// controls smaller than 24 px, images without a size, and console errors and failed requests.
 
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -25,15 +28,18 @@ import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
+const usage = 'Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390] [--state "#anchor"] [--scheme light|dark]';
+if (args.includes('-h') || args.includes('--help')) { console.log(usage); process.exit(0); }
 const target = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')));
 if (!target) {
-  console.log('Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390] [--state "#anchor"]');
+  console.log(usage);
   process.exit(1);
 }
 const outDir = resolve(opt('--out', './design-review'));
 const widths = opt('--widths', '1440,768,390').split(',').map((w) => parseInt(w, 10)).filter(Boolean);
 const heights = { default: 900, 768: 1024, 390: 844, 375: 812 };
 const state = opt('--state', '');
+const scheme = opt('--scheme', 'light') === 'dark' ? 'dark' : 'light';
 const url = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
 
 function loadLibrary() {
@@ -55,19 +61,24 @@ async function openBrowser(found) {
     const browser = await found.lib.chromium.launch(opts);
     return {
       browser,
+      idle: 'networkidle',
       async page(width, height) {
-        const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-        return ctx.newPage();
+        const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
+        const p = await ctx.newPage();
+        p.closeAll = () => ctx.close();
+        return p;
       },
     };
   }
   const browser = await found.lib.launch(chromePath ? { executablePath: chromePath } : {});
   return {
     browser,
+    idle: 'networkidle0',
     async page(width, height) {
       const p = await browser.newPage();
       await p.setViewport({ width, height });
-      await p.emulateMediaFeatures?.([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await p.emulateMediaFeatures?.([{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: scheme }]);
+      p.closeAll = () => p.close();
       return p;
     },
   };
@@ -76,28 +87,65 @@ async function openBrowser(found) {
 // Runs inside the page.
 function measure() {
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] }; };
-  const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-  const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0.9) return c; } return { r: 255, g: 255, b: 255, a: 1 }; };
-  const sizes = new Set(); let smallest = 99; const lowContrast = []; let caps = 0;
+  // Any CSS color (hex, rgb, hsl, oklch, lab, color(), named) to sRGB, by letting a canvas resolve it.
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const toRgb = (css) => {
+    if (!css || css === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+    ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = '#000'; ctx.fillStyle = css; ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    return { r, g, b, a: a / 255 };
+  };
+  const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+  const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const white = { r: 255, g: 255, b: 255, a: 1 };
+  const htmlBg = toRgb(getComputedStyle(document.documentElement).backgroundColor);
+  const pageBg = htmlBg.a > 0 ? over(htmlBg, white) : white;
+  // Walk up to the first solid background. An image or gradient on the way means the true contrast is unknown.
+  const bgOf = (el) => {
+    const layers = [];
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return { image: true };
+      const c = toRgb(cs.backgroundColor);
+      if (c.a > 0) { layers.push(c); if (c.a >= 0.99) break; }
+    }
+    let bg = layers.length && layers[layers.length - 1].a >= 0.99 ? layers.pop() : pageBg;
+    while (layers.length) bg = over(layers.pop(), bg);
+    return { color: bg };
+  };
+  const sizes = new Set(); let smallest = 99; const lowContrast = []; const overImage = []; let caps = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Set();
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement; const text = walker.currentNode.textContent.trim();
     if (!el || !text || seen.has(el)) continue; seen.add(el);
     const cs = getComputedStyle(el); const box = el.getBoundingClientRect();
-    if (cs.visibility === 'hidden' || cs.display === 'none' || box.width === 0 || box.height === 0) continue;
+    if (cs.visibility === 'hidden' || cs.display === 'none' || box.width === 0 || box.height === 0 || Number(cs.opacity) === 0) continue;
+    if (el.closest('[aria-hidden="true"], .sr-only, .visually-hidden')) continue;
     const size = parseFloat(cs.fontSize); sizes.add(Math.round(size)); smallest = Math.min(smallest, size);
     if (cs.textTransform === 'uppercase' || (text.length > 5 && text === text.toUpperCase() && /[A-Z]{4,}/.test(text))) caps++;
-    const fg = parse(cs.color); if (!fg) continue;
-    const l1 = lum(fg), l2 = lum(bgOf(el)); const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    const bg = bgOf(el);
+    if (bg.image) { if (overImage.length < 15) overImage.push({ text: text.slice(0, 60), size }); continue; }
+    const fg = over(toRgb(cs.color), bg.color);
+    const l1 = lum(fg), l2 = lum(bg.color); const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
     if (ratio < (large ? 3 : 4.5)) lowContrast.push({ text: text.slice(0, 60), ratio: Math.round(ratio * 100) / 100, size });
   }
   const h1 = document.querySelector('h1');
   const action = [...document.querySelectorAll('a, button')].find((e) => { const b = e.getBoundingClientRect(); return b.width > 60 && b.height > 28 && b.top > 0 && !e.closest('nav'); });
-  const requested = new Set([...document.querySelectorAll('*')].slice(0, 4000).map((e) => getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/['"]/g, '')));
-  const notLoaded = [...requested].filter((f) => f && !/^(serif|sans-serif|monospace|system-ui|ui-[a-z-]+|-apple-system|inherit)$/i.test(f) && !document.fonts.check(`16px "${f}"`));
+  // Is a requested face really available? Compare its text width with two different fallbacks.
+  const probe = 'mmmmmmmmmmlli1WQ@#';
+  const width = (font) => { ctx.font = font; return ctx.measureText(probe).width; };
+  const available = (f) => width(`72px "${f}", monospace`) !== width('72px monospace') || width(`72px "${f}", serif`) !== width('72px serif');
+  const generic = /^(serif|sans-serif|monospace|system-ui|cursive|fantasy|emoji|math|ui-[a-z-]+|-apple-system|blinkmacsystemfont|inherit)$/i;
+  const requested = new Set([...document.querySelectorAll('body, body *')].slice(0, 4000).map((e) => getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/['"]/g, '')));
+  const notLoaded = [...requested].filter((f) => f && !generic.test(f) && !available(f));
+  // Targets smaller than 24 by 24 px (WCAG 2.2 minimum), ignoring links inside running text.
+  const smallTargets = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [tabindex]:not([tabindex="-1"])')]
+    .filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || !b.height) return false; if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.parentElement && e.parentElement.textContent.trim().length > e.textContent.trim().length + 20) return false; return b.width < 24 || b.height < 24; })
+    .slice(0, 15).map((e) => ({ label: (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 40), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height) }));
+  const unsizedImages = [...document.images].filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).filter((i) => getComputedStyle(i).aspectRatio === 'auto').length;
+  const brokenImages = [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src).slice(0, 10);
   return {
     viewport: { width: vw, height: vh },
     horizontalOverflow: document.documentElement.scrollWidth > vw + 1,
@@ -108,7 +156,12 @@ function measure() {
     fontsNotLoaded: notLoaded,
     lowContrastText: lowContrast.slice(0, 15),
     lowContrastCount: lowContrast.length,
+    textOverImageOrGradient: overImage,
     allCapsTextBlocks: caps,
+    smallTargets,
+    unsizedImages,
+    brokenImages,
+    title: document.title,
     firstHeadingInFirstScreen: h1 ? h1.getBoundingClientRect().bottom <= vh : null,
     firstActionInFirstScreen: action ? action.getBoundingClientRect().bottom <= vh : null,
   };
@@ -128,18 +181,23 @@ async function main() {
     process.exit(3);
   }
   mkdirSync(outDir, { recursive: true });
-  const report = { url, library: found.name, takenAt: new Date().toISOString(), widths: {} };
+  const report = { url, library: found.name, scheme, takenAt: new Date().toISOString(), widths: {} };
   try {
     for (const w of widths) {
       const page = await session.page(w, heights[w] || heights.default);
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => page.goto(url, { waitUntil: 'load', timeout: 45000 }));
+      const consoleErrors = []; const failedRequests = [];
+      page.on('console', (m) => { if (m.type() === 'error' && consoleErrors.length < 10) consoleErrors.push(m.text().slice(0, 200)); });
+      page.on('pageerror', (e) => { if (consoleErrors.length < 10) consoleErrors.push(String(e.message || e).slice(0, 200)); });
+      page.on('requestfailed', (r) => { if (failedRequests.length < 10) failedRequests.push(r.url().slice(0, 200)); });
+      page.on('response', (r) => { if (r.status() >= 400 && failedRequests.length < 10) failedRequests.push(`${r.status()} ${r.url().slice(0, 200)}`); });
+      await page.goto(url, { waitUntil: session.idle, timeout: 45000 }).catch(() => page.goto(url, { waitUntil: 'load', timeout: 45000 }));
       await page.evaluate(async () => { if (document.fonts) await document.fonts.ready; return true; });
       if (state) await page.evaluate((s) => { const el = document.querySelector(s); if (el) el.scrollIntoView(); }, state);
       await new Promise((r) => setTimeout(r, 400));
       await page.screenshot({ path: join(outDir, `${w}-fold.png`) });
       await page.screenshot({ path: join(outDir, `${w}-full.png`), fullPage: true });
-      report.widths[w] = await page.evaluate(measure);
-      await page.close();
+      report.widths[w] = { ...(await page.evaluate(measure)), consoleErrors, failedRequests };
+      await page.closeAll();
     }
   } finally {
     await session.browser.close();
@@ -155,6 +213,13 @@ async function main() {
     if (r.firstHeadingInFirstScreen === false) flags.push('first heading below the first screen');
     if (r.firstActionInFirstScreen === false) flags.push('first action below the first screen');
     if (r.allCapsTextBlocks >= 3) flags.push(`${r.allCapsTextBlocks} all-caps blocks`);
+    if (r.textOverImageOrGradient.length) flags.push(`${r.textOverImageOrGradient.length} text blocks over an image or gradient (check contrast by eye)`);
+    if (r.smallTargets.length) flags.push(`${r.smallTargets.length} controls under 24 px`);
+    if (r.unsizedImages) flags.push(`${r.unsizedImages} images without a size`);
+    if (r.brokenImages.length) flags.push(`${r.brokenImages.length} broken images`);
+    if (r.consoleErrors.length) flags.push(`${r.consoleErrors.length} console errors`);
+    if (r.failedRequests.length) flags.push(`${r.failedRequests.length} failed requests`);
+    if (!r.title) flags.push('no page title');
     console.log(`${w}px: ${r.screens} screens tall. ${flags.length ? flags.join('; ') : 'no measured problems'}`);
   }
   console.log(`Screenshots and report.json in ${outDir}. Now look at every screenshot before judging.`);

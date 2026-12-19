@@ -48,7 +48,7 @@ The numeric type rules (measure, leading, scale) follow long-standing book typog
 
 ## Third review: guidance from open-source design systems (2026-12-17)
 
-The skill was strong on look and weak on use: it said little about labels, keyboard, states, forms, or what happens at 200 percent zoom. This review read the written guidance (design docs, decision records, accessibility criteria, and agent skill files, not every code file) in the eight repositories listed in reference-sites.md, and restated what applied.
+The skill was strong on look and weak on use: it said little about labels, keyboard, states, forms, or what happens at 200 percent zoom. This review read the written guidance (design docs, decision records, accessibility criteria, and agent skill files, not every code file) in the eight repositories listed in skills/frontend-design/references/reference-sites.md, and restated what applied.
 
 | Source | What it showed | What this toolkit now does, in its own words |
 | --- | --- | --- |
@@ -62,3 +62,23 @@ The skill was strong on look and weak on use: it said little about labels, keybo
 | [awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (Unlicense) | An index of public design systems, not guidance itself. | Kept as a place to find more references. |
 
 The scanner gained seven checks from this review: four floor checks (`focus-removed`, `zoom-blocked`, `missing-lang`, `missing-alt`) and three reflex checks (`gradient-text`, `side-stripe`, `emoji-icons`), with a new fixture and test. No text or code was copied from any of these repositories.
+
+## Fourth review: design engineering, WCAG 2.2, and a bug audit (2026-12-19)
+
+The skill covered direction, taste, and the accessibility floor, but said little about how a page feels to use: feedback timing, motion numbers, type-setting details, performance, and the details a screenshot hides. This round also audited the skill for errors.
+
+| Source | What it showed | What this toolkit now does, in its own words |
+| --- | --- | --- |
+| [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) ([repository](https://github.com/vercel-labs/web-interface-guidelines)) | A long checklist of interaction, animation, layout, content, form, performance, and visual details: loading-state delays, URL state, optimistic updates, hit areas, concentric radii, layered shadows, `color-scheme` and `theme-color`, typographic punctuation, no `transition: all`. | references/interaction-craft.md sections 1 and 3 to 7; `transition-all` and `paste-blocked` scanner checks. One rule was not taken: it allows `maximum-scale=1` to stop iOS input zoom, which conflicts with WCAG; the skill keeps inputs at 16 px instead. |
+| [Emil Kowalski, animation review standards](https://github.com/emilkowalski/skills) and [writing on interface animation](https://emilkowal.ski/ui/great-animations) | Decide whether to animate by how often a thing is seen; ease-out for entering, never ease-in for UI; duration bands; scale from about 0.95, never 0; origin at the trigger; transitions for interruptible motion; review motion slowed down. | references/interaction-craft.md section 2; motion timings in taste-rules.md aligned to it. Numbers rounded and restated. |
+| [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (current version) | Care with CSS specificity so section and element styles do not cancel; words as design material; the two-pass plan and review. | Step 6 in SKILL.md now asks for tokens in custom properties, flat selectors, and container queries. |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C Recommendation) | New criteria: focus not obscured, target size minimum (24 px), dragging movements, consistent help, redundant entry, accessible authentication. | accessibility-and-states.md sections 3, 4, and 6; new hard stops in visual-qa.md; render.mjs reports controls under 24 px. |
+| [web.dev Core Web Vitals](https://web.dev/articles/vitals) | Good thresholds at the 75th percentile: LCP 2.5 s, INP 200 ms, CLS 0.1. | Performance budgets in interaction-craft.md section 7; `img-no-size` scanner check. |
+
+Errors fixed in the same round:
+
+- references/reference-sites.md lived in `docs/research/`, outside the skill folder, so installs that copy only the skill lost it while SKILL.md and portfolio-experience.md still pointed there. Moved into the skill.
+- Script paths read as relative to the project rather than to the skill folder; SKILL.md now says so and shows full commands.
+- The reflex font lists in taste-rules.md and the scanner differed; they now match.
+- render.mjs skipped the contrast check for any color not written as rgb(), so OKLCH, lab, and color() values (which the skill recommends) passed silently. It also ignored text transparency, compared text on gradients and photos against the wrong color, used a font check that reports undeclared fonts as loaded, and passed Puppeteer a wait option it does not accept. All fixed.
+- slop-scan.mjs missed Tailwind's `outline-none`, `outline: 0px`, fonts set in CSS custom properties or loaded with next/font, and sizes inside clamp(); its zoom check matched any `maximum-scale` starting with 1 by accident of a word-boundary match and missed values below 1 (it now flags anything below 2, the zoom WCAG requires text to reach), and it could read fragment links such as `#bad` as colors. All fixed, with fixtures and tests.

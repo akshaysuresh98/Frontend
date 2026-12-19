@@ -9,7 +9,7 @@ Reviewed 2026-12-16. Step 3 of the skill asks for three strong references before
 3. Translate the principle into the current product's own content, constraints, and visual direction.
 4. Check that the result remains recognizable as its own product.
 
-Do not copy a site's name, copy, branded colors, page composition, screenshots, illustrations, or visual identity. A reference is evidence and inspiration, not permission to reproduce its assets. Before reusing any code from a library or repository, follow the license review in CONTRIBUTING.md.
+Do not copy a site's name, copy, branded colors, page composition, screenshots, illustrations, or visual identity. A reference is evidence and inspiration, not permission to reproduce its assets. Before reusing any code from a library or repository, read its license and keep whatever attribution it requires.
 
 **Galleries follow trends.** Many showcased sites share the current generated-page look. When a gallery pick matches a pattern in references/taste-rules.md, treat that as a warning, not as permission. Prefer references from the product's own category over whatever is popular this month.
 

@@ -98,4 +98,4 @@ Score each task pass/fail. Any failure in tasks 1–4 is a P1 information-archit
 
 ## 8. Reference notes
 
-See docs/research/reference-sites.md for the individual portfolio examples and discovery galleries reviewed for this guide. Study what each site does well; do not reproduce its visual identity or assets.
+See references/reference-sites.md for the individual portfolio examples and discovery galleries reviewed for this guide. Study what each site does well; do not reproduce its visual identity or assets.

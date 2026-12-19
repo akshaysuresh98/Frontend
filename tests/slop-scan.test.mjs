@@ -33,6 +33,28 @@ test('flags accessibility floor problems and newer flourishes', () => {
   assert.equal(emoji.length, 1, 'a copyright line is not an emoji icon');
 });
 
+test('flags engineering slips: viewport-only type, transition all, missing image size, blocked paste, fonts in custom properties', () => {
+  const report = scan('engineering.html');
+  const found = ids(report);
+  for (const id of ['vw-only-type', 'transition-all', 'img-no-size', 'paste-blocked', 'small-text', 'reflex-fonts']) {
+    assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  }
+  assert.ok(report.families.includes('Fraunces'), 'a face set in --font-display counts as in use');
+});
+
+test('reads Tailwind and next/font components', () => {
+  const report = scan('component.tsx');
+  const found = ids(report);
+  for (const id of ['focus-removed', 'transition-all', 'reflex-fonts', 'mono-labels']) {
+    assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  }
+  assert.ok(report.families.includes('JetBrains Mono'));
+});
+
+test('no false alarms on fragment links, fluid type with rem, zoom up to 5x and a replaced focus style', () => {
+  assert.deepEqual(ids(scan('quiet.html')), []);
+});
+
 test('strict mode fails on open reflex findings', () => {
   assert.throws(() => execFileSync('node', [script, join(here, 'fixtures', 'reflex.html'), '--strict'], { stdio: 'ignore' }), (e) => e.status === 2);
 });

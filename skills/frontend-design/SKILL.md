@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Designs, implements, redesigns, or reviews web interfaces with a deliberate visual direction, concrete taste rules, usable interactions, and a required render-and-critique loop. Use for landing pages, personal portfolios, product interfaces, components, dashboards, diagrams, illustrations, and frontend polish.
+description: Designs, builds, redesigns, or reviews web interfaces to a senior-designer standard, with a deliberate visual direction, concrete taste rules, crafted interactions, and a required render-and-critique loop. Use when asked to build or improve a website, landing page, personal portfolio, SaaS or product site, web app screen, dashboard, component, form, diagram, or illustration, or to make a page look better, more premium, or less generic.
 license: GPL-3.0-only
 ---
 
@@ -12,6 +12,10 @@ Two failures matter most, and this skill is built against both:
 
 1. **Defaulting.** A model left to its habits produces the same handful of looks for every brief. Good intentions in the prompt do not stop this; explicit calibration and written reasons do.
 2. **Designing blind.** Code that was never rendered and looked at is a guess. Spacing, hierarchy, wrapping, and weight only show on screen.
+
+## Paths in this skill
+
+Every `references/...` and `scripts/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-design/scripts/slop-scan.mjs src/` or `node path/to/frontend-design/scripts/render.mjs http://localhost:3000`. Both need Node 18 or later and nothing else.
 
 ## Before you start: calibrate
 
@@ -40,9 +44,11 @@ Record the current content, routes, links, form fields, event handlers, keyboard
 
 ### 3. Study three references
 
-Find three strong, current sites or products in the same category or with the same job (for example, two direct competitors and one admired product from a neighbouring field). Look at them rendered, with screenshots where a browser is available. For each, write one line on what it does well structurally: how the first screen proves the claim, how dense the type is, where the color goes. Never copy names, copy, colors, assets, or composition; take the principle only. See docs/research/reference-sites.md for where to find references (product sites, galleries, design systems, component libraries, type and color resources, open-source repos) and how to use them.
+Find three strong, current sites or products in the same category or with the same job (for example, two direct competitors and one admired product from a neighbouring field). Look at them rendered, with screenshots where a browser is available. For each, write one line on what it does well structurally: how the first screen proves the claim, how dense the type is, where the color goes. Never copy names, copy, colors, assets, or composition; take the principle only. See references/reference-sites.md for where to find references (product sites, galleries, design systems, component libraries, type and color resources, open-source repos) and how to use them.
 
 When no browser is available, say so and work from the category's known conventions, noting that references were not viewed.
+
+Which category reference applies: a personal portfolio or career site follows references/portfolio-experience.md, even when the owner works in tech; it may borrow parts of the house style only if the owner asks. A product's marketing site follows the category rules below. When a brief is both (for example a founder's site that sells a product), ask which job comes first.
 
 For a tech, SaaS, developer-tool, data, or AI product site, read references/saas-tech-style.md. It is the owner's chosen house style for that category and the default direction family, unless the brief, the project's own design system, or the user says otherwise. Its five reviewed sites count toward the three references, but still look at one site from the product's own category.
 
@@ -66,14 +72,16 @@ Decide the words and their order first; design follows the content. Use real pro
 
 ### 6. Build the first screen alone
 
-Implement the first screen (navigation and hero) only. Follow the project's stack and conventions, semantic HTML, and the token set from the plan. Every visible control does what its label promises. Then render and critique it (step 7) before building anything below it. A weak first screen is cheaper to fix alone.
+Implement the first screen (navigation and hero) only. Follow the project's stack and conventions, semantic HTML, and the token set from the plan. Every visible control does what its label promises.
+
+Build the system, not one-off values: put the tokens in CSS custom properties (or the project's token file) and reference them everywhere; keep selectors flat and low in specificity so section and component styles do not cancel each other (cascade layers help in plain CSS); use container queries where a component must adapt to its slot rather than the viewport. Follow references/interaction-craft.md for feedback, motion, type-setting details, and performance from the first line, not as a later polish. Then render and critique it (step 7) before building anything below it. A weak first screen is cheaper to fix alone.
 
 ### 7. Render, look, critique, fix (required)
 
 This loop is not optional. Run it after the first screen and again after the full page.
 
-1. **Static scan:** run `node scripts/slop-scan.mjs <files>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`.
-2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. After the full page, also run the stress pass in references/visual-qa.md (zoom, long text, empty and large data, keyboard only). Use, in order: `node scripts/render.mjs <url-or-file>` if a browser library is installed; otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers.
+1. **Static scan:** run `node <skill-folder>/scripts/slop-scan.mjs <files or folder>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`.
+2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. After the full page, also run the stress pass in references/visual-qa.md (zoom, long text, empty and large data, keyboard only). Use, in order: `node <skill-folder>/scripts/render.mjs <url-or-file>` if Playwright or Puppeteer and a browser are installed (set `CHROME_PATH` to point at an installed Chrome); otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers.
 3. **Look:** open and view every screenshot. Do not judge from the code or from the measurements alone.
 4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
 5. **Fix:** make the three highest-impact fixes, then render again.
@@ -84,18 +92,17 @@ Stop when there are no P0 or P1 findings and every rubric score is 4 or more, or
 
 ### 8. Review and refine
 
-Fix issues in this order: broken behavior or inaccessible controls; content and hierarchy; layout and responsive behavior; typography and visual system; motion and surface details. The full review sequence and hard stops are in references/visual-qa.md.
+Fix issues in this order: broken behavior or inaccessible controls; content and hierarchy; layout and responsive behavior; typography and visual system; motion and surface details. The full review sequence and hard stops are in references/visual-qa.md. Before hand-off, run the finish kit in references/interaction-craft.md section 8 (title, sharing image, favicon, 404, console clean).
 
 For a redesign, compare the result with the audit and the before screenshots, and confirm that required routes, content, and behavior still exist.
 
 ### 9. Hand off clearly
 
-Report the direction in one or two sentences, the tokens, the rubric scores from the last round, the screenshots (or where they are), and what was checked at which widths. Name remaining gaps, assumptions, reflex patterns kept with their reasons, and anything not visually verified. Keep it short and factual.
+Report the direction in one or two sentences, the tokens, the rubric scores from the last round, the screenshots (or where they are), and what was checked at which widths. Name remaining gaps, assumptions, reflex patterns kept with their reasons, and anything not visually verified. Keep it short and factual. For project-wide work, leave the plan and tokens in DESIGN.md so the next session keeps the same direction instead of starting over.
 
 ## Task-specific emphasis
 
 - **Personal portfolios and creative career sites:** read references/portfolio-experience.md before choosing a direction. Treat the page as an authored narrative and evidence system, not a résumé template. Select a visual concept from the person's actual work, point of view, and target audience; make the work easy to inspect; and make the intended next step unmistakable. Do not default to a designer's visual language when the owner works in another discipline. For GTM, growth, product, and operations portfolios, translate abstract capability into inspectable systems, artifacts, experiments, and honest outcome evidence.
-
 - **Landing pages:** make the offer, audience, proof, and next step clear in the first screen. Show the product or its core moment rather than describing it. Read references/landing-pages.md.
 - **Tech and SaaS sites:** follow references/saas-tech-style.md: a framed column, one real product window on an atmospheric panel, numbered sections only for the real sequence, and no proof that does not exist.
 - **Dashboards:** favor scan order, meaningful comparisons, and actions that follow from the data. Use tabular numerals. Design empty, loading, and error states for every panel. Use realistic data only when supplied or clearly marked as illustrative.
@@ -110,7 +117,9 @@ Report the direction in one or two sentences, the tokens, the rubric scores from
 - references/landing-pages.md: anatomy of a strong product landing page and the first-screen test.
 - references/portfolio-experience.md: portfolio narrative, case-study evidence, visual concepts, motion, and recruiter-oriented usability.
 - references/saas-tech-style.md: the house style for tech and SaaS product sites, with its parts, tokens, ready reasons for the reflex patterns it uses, and honesty rules.
+- references/interaction-craft.md: feedback timing, motion durations and easing, type-setting details, surfaces, theme, effortless forms, performance budgets, and the finish kit. Read while building and before hand-off.
+- references/reference-sites.md: where to find references (product sites, portfolios, galleries, design systems, component libraries, type and color resources) and how to use them without copying.
 - references/design-methodology.md: the full brief-to-build process.
 - references/visual-qa.md: hard stops, the scored rubric, the render protocol, the stress pass, the critic brief, and the polish order.
 - references/accessibility-and-states.md: labels, keyboard and focus, hover and touch, the full set of states, forms, dialogs, announcements, zoom, translation, and failure handling. Read for any page with controls and for every component.
-- scripts/slop-scan.mjs: dependency-free static scan. scripts/render.mjs: screenshots and measurements using a browser library that is already installed; it never installs anything.
+- scripts/slop-scan.mjs: dependency-free static scan of HTML, CSS, and components (JSX, TSX, Vue, Svelte, Astro), including Tailwind classes and next/font imports. scripts/render.mjs: screenshots at three widths and measurements (contrast in any color format, missing fonts, small targets, console errors) using a browser library that is already installed; it never installs anything and exits with code 3 when no browser can start.

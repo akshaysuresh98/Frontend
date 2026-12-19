@@ -1,10 +1,11 @@
 # Contributing
 
-The first milestone is the universal design methodology. Keep it useful across coding agents and frameworks.
+The skill is a universal design methodology. Keep it useful across coding agents and frameworks.
 
 ## Core rules
 
 - Keep the canonical skill in the portable Agent Skills format: a folder whose name matches the required name field, with a SKILL.md using the required name and description metadata.
+- Keep everything the skill reads inside `skills/frontend-design`. Installers copy only that folder, so a link to `docs/` or the repository root breaks after install.
 - Keep the core instructions model-agnostic and tool-optional. Mention browser, screenshot, image, or registry tools as capabilities to use when available, never as a required provider.
 - Prefer universal Markdown documentation. Add an agent-specific adapter only when it solves a real compatibility gap that the skill format cannot address.
 - Preserve the distinction between hard usability or accessibility failures and aesthetic choices.

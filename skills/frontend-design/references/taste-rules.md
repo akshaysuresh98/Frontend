@@ -30,7 +30,7 @@ Generated pages currently collapse into a few looks, whatever the subject. Each 
 - Hard offset shadows (a solid block shifted down and right) outside a direction that is deliberately brutalist.
 - A sign-up form as the closing section of every page.
 
-**Reflex typefaces** (`reflex-fonts`): Inter, Geist, Instrument Serif, Fraunces, Playfair Display, Space Grotesk, DM Sans, Bricolage Grotesque, Manrope, Plus Jakarta Sans, and monospace faces used for labels (IBM Plex Mono, JetBrains Mono, Geist Mono, Space Mono). Good faces, chosen so often that they no longer say anything about the product. Choose type from the subject's world; if one of these still fits best, say why.
+**Reflex typefaces** (`reflex-fonts`, the same list the scanner uses): Inter, Geist, Instrument Serif, Fraunces, Playfair Display, DM Serif Display, Cormorant Garamond, Newsreader, Space Grotesk, DM Sans, Bricolage Grotesque, Manrope, Plus Jakarta Sans, Outfit, Sora, Syne, and monospace faces used for labels (IBM Plex Mono, JetBrains Mono, Geist Mono, Space Mono). Good faces, chosen so often that they no longer say anything about the product. Choose type from the subject's world; if one of these still fits best, say why.
 
 **Reflex layouts**
 
@@ -82,7 +82,7 @@ Type carries most of the page's personality. Treat it as the main design materia
 - Light text on a dark ground looks thinner and tighter than the same text on light. Add about 0.05 to 0.1 to its line height, a little letter spacing, and avoid weights under 400.
 - Separate paragraphs with space or with a first-line indent, not both.
 - Load only the weights and styles the page uses. Give each web font a fallback with similar proportions (or tune it with `size-adjust`) so the layout does not jump when the font arrives.
-- Never block zoom or text resizing. Size type in `rem` so a person's browser setting still applies.
+- Never block zoom or text resizing. Size type in `rem` so a person's browser setting still applies. Fluid type mixes rem with viewport units (`clamp(2.25rem, 1.2rem + 3.5vw, 4.5rem)`); a size in `vw` alone ignores text zoom.
 
 **Before and after**
 
@@ -137,7 +137,19 @@ Type carries most of the page's personality. Treat it as the main design materia
 - The DOM order matches the visual order at every width, so keyboard and screen-reader order follow what people see.
 - Long words and names must not break the layout: give flex and grid children that hold text `min-width: 0`, and let text wrap.
 
-## 5. Copy budgets
+## 5. Composition and art direction
+
+The numbers above make a page correct. Composition makes it memorable. These are the moves senior designers use to give a page a point of view.
+
+- **Scale contrast.** The gap between the largest and the body type sets the page's voice. A ratio of about 4 to 6 times (for example a 88 px headline over 18 px body) reads confident; under 2.5 times reads timid. Spend the big size once per screen.
+- **Tension and rest.** Let one element press against an edge, cross a column line, or run off the frame, and keep everything around it calm. A layout where nothing touches anything has no energy; a layout where everything does has no focus.
+- **Cropping.** Crop product shots and photos with intent: tight enough to show the one detail that matters, never so loose that the subject floats in empty space. Show the real interface at a size where its text is readable.
+- **Density as a choice.** Decide where the page is airy (the claim, the one proof) and where it is dense (comparison, specs, logs). Uniform medium density is the generated default.
+- **A signature detail.** One small, crafted thing that belongs to this product: a custom cursor on a drawing tool, a ticket-stub edge on an events page, a live counter driven by real data. It should survive the name-swap test on its own.
+- **Image direction.** Write one line on what images show and how (light, angle, crop, color treatment) before choosing any. Mixed photographic styles on one page look assembled, not directed.
+- **Restraint check.** When the page is built, remove one decorative element. If nothing is lost, leave it out.
+
+## 6. Copy budgets
 
 Words are design material. Long copy flattens every layout.
 
@@ -151,26 +163,27 @@ Words are design material. Long copy flattens every layout.
 Before: "Our platform reads every booking request, matches it to the right clinician, and explains each match. It only confirms after the patient agrees, and their details stay private until then." (31 words, three ideas.)
 After: "Patients pick a time; we match them to the right clinician and confirm only when they agree." (17 words, one idea, the consent kept.)
 
-## 6. Imagery and proof
+## 7. Imagery and proof
 
 - Real product UI beats illustration. If the product does not exist yet, design an honest mock of its single most important moment, large enough to read, and label it as an example.
 - One proof in the first screen, shown well. A demo, a screenshot, a real record, a chart with a stated takeaway.
 - Illustrations and icons follow one style, one stroke weight, one corner treatment. No icon tile above every heading.
 - Stock photos only when they show the real setting or people the product serves, and never as filler.
 
-## 7. Motion
+## 8. Motion
 
 - One orchestrated moment per page at most (a first-load sequence or one reveal that shows how the product works). Not fade-and-rise on every section.
-- Motion that answers an action (open, expand, confirm, drag) is welcome. Keep it short and in proportion to the distance moved: about 70 to 120 ms for small changes (hover, toggle, checkbox), 150 to 250 ms for menus, panels, and dialogs, and up to about 400 ms for a large expressive move. Ease out (a fast start that settles) for entering, ease in for leaving, and keep it interruptible.
+- Motion that answers an action (open, expand, confirm, drag) is welcome. Keep it short and in proportion to the distance moved: about 100 to 160 ms for small changes (hover, toggle, checkbox), 150 to 250 ms for menus, panels, and dialogs, and up to about 400 ms for a large expressive move. Ease out (a fast start that settles) for entering, ease in for leaving, and keep it interruptible.
 - Task motion stays quiet and quick so work is not slowed. Expressive motion is for the rare moment that should be noticed, such as a first load or a finished milestone.
 - Move what triggered the change: a menu grows from its button, a panel slides from its edge.
 - Respect `prefers-reduced-motion`: keep state changes, drop the travel.
+- Easing curves, how often a thing should animate, performance rules, and how to review motion are in references/interaction-craft.md section 2.
 
-## 8. Interaction and accessibility
+## 9. Interaction and accessibility
 
-The interaction floor (labels, keyboard, focus, states, forms, dialogs, announcements, zoom, translation, and failure handling) is in references/accessibility-and-states.md. Read it for any page with controls and for every component.
+The interaction floor (labels, keyboard, focus, states, forms, dialogs, announcements, zoom, translation, and failure handling) is in references/accessibility-and-states.md. Read it for any page with controls and for every component. The craft layer above it (feedback timing, motion engineering, type-setting details, theme surfaces, performance, and the finish kit) is in references/interaction-craft.md.
 
-## 9. Three tests before calling a direction done
+## 10. Three tests before calling a direction done
 
 - **Name-swap test:** replace the product name with a competitor's. If the page still works unchanged, it is generic. Change the parts that survived the swap.
 - **Squint test:** blur the screenshot (or step back). You should still see one focal point per screen and clear groups.
