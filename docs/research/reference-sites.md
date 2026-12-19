@@ -95,3 +95,31 @@ Read these to see how mature teams build and document interfaces, and how other 
 - [adobe/react-spectrum](https://github.com/adobe/react-spectrum) (Apache-2.0): the code behind React Aria and React Spectrum.
 - [radix-ui/primitives](https://github.com/radix-ui/primitives) (MIT): the source of Radix Primitives.
 - [alexpate/awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (Unlicense): a maintained index of public design systems, for finding one close to the product's category.
+
+## Personal portfolio references and directories
+
+These sources are useful for studying personal portfolio storytelling, unusual art direction, work archives, and portfolio discovery. Open the live site when possible; a gallery thumbnail is not enough to judge interaction or responsive behavior.
+
+### Individual portfolio examples
+
+- [About Sen](https://about.senbuzy.com/): character-led introduction and a clear visual identity. Study how a human subject can become the memorable entry point; do not use a character as decoration if it has no connection to the person's story.
+- [Quang Dinh](https://quangdinh.im/): a nostalgic television-channel metaphor with scroll-driven transitions, sound, and playful navigation. Study the idea of turning browsing into a coherent experience; keep sound optional and never make navigation depend on it.
+- [Meer Mohsin](https://meermohsin.me/): cinematic portrait, bold type, visual storytelling, and a strong dark/red art direction. Study the relationship between image, typography, and pacing; preserve readability and avoid text collisions.
+- [Deji Ajetomobi](https://dejiajetomobi.com/): a disciplined editorial information grid paired with an unconventional blackletter wordmark, a navigable archive, and project filtering. Study the contrast between a strong identity and highly legible information architecture.
+- [Haoqi Design](https://haoqi.design/): concise point of view, visible current work, and a clear link between craft, AI exploration, and shipped projects. Study how a focused statement can frame a varied body of work.
+- [Sandra Creates](https://sandracreates.com/): personality-led creative studio presentation with clear service/work groupings and proof. Study how character and visual motifs support a memorable brand.
+- [Jackie Hu](https://jackiehu.design/): playful desktop-object storytelling, interactive modes, and then a comparatively calm, inspectable project archive. Study the contrast between an expressive opening and a useful work index.
+- [Clevir](https://clevir.li/): atmospheric, minimal introduction. Study restraint and pacing; ensure the visitor can still identify the person and purpose quickly.
+- [Tim Made It](https://www.timmadeit.com/selected-works): a scrapbook-like work archive with selected projects and a separate playground for experiments. Study how a portfolio can distinguish considered work from exploratory practice.
+- [Katherine Le](https://katherine-le.com/): spacious typography, a clear selected-projects section, an about statement, résumé, and contact path. Study how calm presentation can remain complete and easy to navigate.
+
+### Portfolio discovery galleries
+
+- [Bestfolios](https://bestfolios.com/portfolios): curated portfolios, résumés, and case studies across design disciplines.
+- [Wall of Portfolios](https://www.wallofportfolios.in/): portfolio discovery with role, experience, country, and style filters; useful for comparing how people at different career stages present work.
+- [Pafolios](https://pafolios.com/): a curated gallery with portfolio and case-study categories across designers, developers, studios, and other creative roles.
+- [Prettyfolio](https://prettyfolio.com/): historical visual inspiration reference from the supplied screenshots; verify the destination before relying on it because the domain currently redirects to unrelated content.
+- [Portfolio Project](https://portfolioproject.io/): a curated visual portfolio index with searchable examples.
+- [One Page Love — Portfolio](https://onepagelove.com/genre/portfolio): a large collection of single-page and personal portfolio examples, filterable by style, platform, technology, and color.
+
+**Reference review note (2026-12-19):** the individual sites above were checked through live pages, search-indexed descriptions, or both. Some pages were not fully accessible to text extraction; treat those observations as screenshot/search-backed rather than a complete interaction audit. The Prettyfolio domain redirect is a warning, not a design endorsement. Gallery directories are discovery tools, not quality standards.
