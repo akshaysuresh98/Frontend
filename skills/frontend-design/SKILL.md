@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Designs, implements, redesigns, or reviews web interfaces with a deliberate visual direction, concrete taste rules, usable interactions, and a required render-and-critique loop. Use for landing pages, product interfaces, components, dashboards, diagrams, illustrations, and frontend polish.
+description: Designs, implements, redesigns, or reviews web interfaces with a deliberate visual direction, concrete taste rules, usable interactions, and a required render-and-critique loop. Use for landing pages, personal portfolios, product interfaces, components, dashboards, diagrams, illustrations, and frontend polish.
 license: GPL-3.0-only
 ---
 
