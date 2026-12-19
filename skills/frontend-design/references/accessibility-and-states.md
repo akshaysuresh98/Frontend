@@ -24,11 +24,13 @@ A page that looks right but cannot be used by keyboard, read at 200 percent zoom
 - Focus is always visible. Show a strong ring when the person is using a keyboard (`:focus-visible`), with at least 3:1 contrast against what surrounds it. Never remove the outline without replacing it (`focus-removed` in the scan).
 - Long navigation gets a skip link to the main content. Pages use landmarks (`header`, `nav`, `main`, `footer`) and headings that nest in order, so screen-reader users can jump around.
 - No focus traps, except inside an open modal, which must trap focus until it closes.
+- A focused control is never hidden behind a sticky header, cookie banner, or chat bubble (WCAG 2.2, focus not obscured). Give the page `scroll-padding-top` equal to the sticky header's height.
 
 ## 4. Pointer, touch, and hover
 
 - Hover is a mouse-only signal. Touch screens emulate it badly: a hover style can stick after a tap. Never put essential content or the only path to an action behind hover, and make sure every tooltip's content also opens on focus and is reachable on touch.
-- Hit targets at least 44 by 44 px on touch layouts, with space between neighbours. Small visual icons can sit inside a larger hit area.
+- Hit targets at least 24 by 24 px everywhere (the WCAG 2.2 minimum), and at least 44 by 44 px on touch layouts, with space between neighbours. Small visual icons can sit inside a larger hit area.
+- Anything done by dragging (reordering, sliders, maps, swipe to dismiss) also works with a single tap or click and from the keyboard (WCAG 2.2, dragging movements).
 - A pressed state shows on press and clears if the pointer slides off before release.
 - Show distinct states for hover, focus, pressed, and disabled. Focus and hover must not look identical, because they mean different things.
 
@@ -56,6 +58,9 @@ For each component and each screen, design and render:
 - On submit with errors, show a summary at the top that links to each field, and move focus to it.
 - Never clear a form because of an error. Show server-side errors on the fields they belong to, and clear each one once the person edits that field.
 - Use the right input types and `autocomplete` values so phones show the right keyboard and browsers can fill details. Inputs on phones use at least 16 px text so iOS does not zoom in on focus.
+- Do not ask for the same information twice in one flow; fill it in or offer it to pick (WCAG 2.2, redundant entry).
+- Sign-in never depends on remembering or transcribing something: allow paste and password managers in every field, and do not use a puzzle as the only check (WCAG 2.2, accessible authentication).
+- Help (a contact link, a chat, a phone number) sits in the same place on every page that offers it (WCAG 2.2, consistent help).
 
 ## 7. Dialogs, menus, and other layers
 
@@ -96,4 +101,4 @@ Design and test with content shaped like the real thing: plausible names, real t
 
 ## Sources
 
-Read for this file, in late 2026: the GOV.UK Frontend accessibility acceptance criteria and contributing guides (alphagov/govuk-frontend, MIT); IBM Carbon's accessibility testing guides and its decision record on realistic example content (carbon-design-system/carbon, Apache-2.0); Primer React's live-region decision record and its dialog accessibility contract (primer/react, MIT); React Aria's quality, forms, and "Building a Button" interaction articles (adobe/react-spectrum, Apache-2.0); Radix Primitives' philosophy on WAI-ARIA patterns and finite named states (radix-ui/primitives, MIT); the harden and polish guidance in Impeccable (pbakaus/impeccable, Apache-2.0); and Anthropic's webapp-testing skill (anthropics/skills). Each rule here is restated, not copied.
+Read for this file, in late 2026: the GOV.UK Frontend accessibility acceptance criteria and contributing guides (alphagov/govuk-frontend, MIT); IBM Carbon's accessibility testing guides and its decision record on realistic example content (carbon-design-system/carbon, Apache-2.0); Primer React's live-region decision record and its dialog accessibility contract (primer/react, MIT); React Aria's quality, forms, and "Building a Button" interaction articles (adobe/react-spectrum, Apache-2.0); Radix Primitives' philosophy on WAI-ARIA patterns and finite named states (radix-ui/primitives, MIT); the harden and polish guidance in Impeccable (pbakaus/impeccable, Apache-2.0); and Anthropic's webapp-testing skill (anthropics/skills). The WCAG 2.2 additions (focus not obscured, target size, dragging, redundant entry, accessible authentication, consistent help) were checked against the W3C recommendation in December 2026. Each rule here is restated, not copied.

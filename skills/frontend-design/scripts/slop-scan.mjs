@@ -7,7 +7,8 @@
 // It reads HTML, CSS, JSX/TSX, Vue, Svelte and Astro files and reports three tiers:
 //   floor   - usability problems that should block delivery
 //   reflex  - defaults that generated pages fall into; keep one only with a written reason
-//   craft   - system drift (too many sizes, radii or off-scale spacing)
+//   craft   - system drift and engineering slips (too many sizes, radii or off-scale spacing,
+//             `transition: all`, images without dimensions)
 //
 // A reflex finding is waived when the source holds a reason for it, in any comment:
 //   <!-- design-reason: caps-labels: the airline-ticket direction uses printed caps codes -->
@@ -139,16 +140,36 @@ function scanFile(file, findings, system) {
     if (primary && primary === families[0]) system.families.add(primary);
     if (families.some((f) => /mono/i.test(f))) system.monoUses.push({ file: rel, index: m.index, sample: m[0] });
   }
+  // Fonts set through custom properties, for example --font-display: "Fraunces", serif;
+  for (const m of text.matchAll(/--font[a-z0-9-]*\s*:\s*([^;}\n]+)/gi)) {
+    const first = m[1].split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+    if (first && !GENERIC_FAMILIES.has(first.toLowerCase()) && !first.toLowerCase().startsWith('var(') && !/^[0-9.]/.test(first)) system.families.add(first);
+  }
+  // Fonts loaded with next/font, for example import { Inter, Geist_Mono } from 'next/font/google';
+  for (const m of text.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](?:next\/font\/google|@next\/font\/google)['"]/g)) {
+    for (const name of m[1].split(',')) {
+      const fam = name.split(/\s+as\s+/)[0].trim().replace(/_/g, ' ');
+      if (fam) { system.families.add(fam); if (/mono/i.test(fam)) system.monoUses.push({ file: rel, index: m.index, sample: fam }); }
+    }
+  }
   for (const m of text.matchAll(/fonts\.googleapis\.com\/css2?\?([^"'\s>]+)/gi)) {
     for (const fam of m[1].matchAll(/family=([^:&;]+)/g)) system.families.add(decodeURIComponent(fam[1].replace(/\+/g, ' ')));
   }
   for (const m of text.matchAll(/\bfont-mono\b/g)) system.monoUses.push({ file: rel, index: m.index, sample: 'font-mono' });
 
   // Font sizes, radii, spacing.
-  for (const m of text.matchAll(/font-size\s*:\s*([0-9.]+)(px|rem)/gi)) {
+  // Plain sizes, and the smallest value inside clamp() or min() for fluid type.
+  for (const m of text.matchAll(/font-size\s*:\s*(?:(?:clamp|min)\(\s*)?([0-9.]+)(px|rem)/gi)) {
     const px = m[2].toLowerCase() === 'rem' ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
     system.sizes.add(Math.round(px));
     if (px < 12) add('small-text', 'floor', m.index, m[0], 'Text under 12px is hard to read; keep readable text at 14px or more and legal or meta text at 12px minimum.');
+  }
+  // A size made only of viewport units does not grow when a person zooms text. Mixing in rem fixes it.
+  for (const m of text.matchAll(/font-size\s*:\s*([^;}"\n]+)/gi)) {
+    const v = m[1];
+    if (/[0-9]v(?:w|h|min|max)\b/i.test(v) && !/[0-9.](?:rem|em|px)\b/i.test(v)) {
+      add('vw-only-type', 'floor', m.index, m[0].trim(), 'Font size set only in viewport units does not grow with browser text zoom. Add a rem part, for example clamp(2rem, 1rem + 4vw, 4.5rem).');
+    }
   }
   for (const m of text.matchAll(/border-radius\s*:\s*([^;}"\n]+)/gi)) system.radii.add(m[1].trim());
   for (const m of text.matchAll(/(?:^|[;\s{"'])(?:margin|padding|gap|row-gap|column-gap)(?:-(?:top|right|bottom|left|inline|block))?\s*:\s*([^;}"\n]+)/gi)) {
@@ -170,6 +191,8 @@ function scanFile(file, findings, system) {
 
   // Colors.
   for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    // Skip fragment links and SVG references such as href="#bad" or url(#cafe), which are ids, not colors.
+    if (/(?:href\s*=\s*["']?|url\(\s*["']?|xlink:href\s*=\s*["']?)$/i.test(text.slice(Math.max(0, m.index - 16), m.index))) continue;
     const rgb = hexToRgb(m[0]);
     if (!rgb) continue;
     for (const [id, test] of Object.entries(colorTests)) if (test(rgb)) system.colors[id].push({ file: rel, index: m.index, hex: m[0] });
@@ -196,9 +219,15 @@ function scanFile(file, findings, system) {
     add('side-stripe', 'reflex', m.index, 'side border on a rounded box', 'A thick colored bar down one side of a rounded box is a template callout. Use a heading, an icon with a label, or a tinted fill.');
   }
 
-  // Focus outline removed with nothing visible in its place.
-  if (/outline\s*:\s*(?:none|0)\b/i.test(text) && !/focus-visible|focus-within|:focus\s*\{[^}]*(?:outline|box-shadow|border)/i.test(text)) {
-    const m = text.match(/outline\s*:\s*(?:none|0)\b/i);
+  // transition: all animates layout properties by accident and makes every change slow.
+  for (const m of text.matchAll(/transition(?:-property)?\s*:\s*all\b|\btransition-all\b/gi)) {
+    add('transition-all', 'craft', m.index, m[0], 'transition: all animates every property that changes, including layout ones, and makes state changes feel slow. List the properties that should move, usually transform and opacity.');
+  }
+
+  // Focus outline removed with nothing visible in its place (CSS, or Tailwind's outline-none / outline-hidden).
+  const outlineGone = /outline\s*:\s*(?:none|0(?:px)?)(?![\w.])|\boutline-(?:none|hidden)\b/i;
+  if (outlineGone.test(text) && !/focus-visible|focus-within|:focus\s*\{[^}]*(?:outline|box-shadow|border)|\bfocus:(?:ring|outline|border|shadow)/i.test(text)) {
+    const m = text.match(outlineGone);
     add('focus-removed', 'floor', m.index, m[0], 'The focus outline is removed and no :focus-visible style replaces it. Keyboard users lose their place. Add a visible focus style of at least 3:1 contrast.');
   }
 
@@ -206,17 +235,25 @@ function scanFile(file, findings, system) {
 
   // Pinch zoom blocked.
   for (const m of text.matchAll(/<meta[^>]+name=["']viewport["'][^>]*>/gi)) {
-    if (/user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(m[0])) {
-      add('zoom-blocked', 'floor', m.index, m[0], 'The viewport blocks zoom. People with low vision rely on it. Remove user-scalable=no and maximum-scale=1.');
+    const max = m[0].match(/maximum-scale\s*=\s*([0-9.]+)/i);
+    if (/user-scalable\s*=\s*(?:no|0)\b/i.test(m[0]) || (max && parseFloat(max[1]) < 2)) {
+      add('zoom-blocked', 'floor', m.index, m[0], 'The viewport blocks zoom. People with low vision rely on it. Remove user-scalable=no, and any maximum-scale below 2. Keep inputs at 16px or more so iOS does not zoom on focus.');
     }
   }
   // Document language.
   for (const m of text.matchAll(/<html\b[^>]*>/gi)) {
     if (!/\blang\s*=/i.test(m[0])) add('missing-lang', 'floor', m.index, m[0], 'The page has no lang attribute, so screen readers may read it in the wrong language. Set lang (and dir for right-to-left text).');
   }
-  // Images with no alt attribute.
+  // Images with no alt attribute, and images with no size (they shift the layout as they load).
   for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\balt\s*=/i.test(m[0])) add('missing-alt', 'floor', m.index, m[0], 'An image has no alt attribute. Describe what it shows, or use alt="" if it is decoration.');
+    if (!/\bwidth\s*=/i.test(m[0]) || !/\bheight\s*=/i.test(m[0])) {
+      if (!/\b(?:fill|layout\s*=\s*["']fill)\b/i.test(m[0])) add('img-no-size', 'craft', m.index, m[0], 'An image has no width and height, so the page jumps when it loads (layout shift). Set both, or an aspect-ratio on its box.');
+    }
+  }
+  // Paste blocked in a field. People paste passwords, codes and addresses; blocking it fails WCAG 2.2.
+  for (const m of text.matchAll(/onpaste\s*=\s*["'{][^"'}]*(?:return\s+false|preventDefault)|onPaste\s*=\s*\{[^}]*preventDefault/g)) {
+    add('paste-blocked', 'floor', m.index, m[0], 'Pasting is blocked in a field. People paste passwords, one-time codes and addresses; let them.');
   }
 
   const nodes = textNodes(text);

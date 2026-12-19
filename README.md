@@ -63,7 +63,7 @@ The skill runs nine steps. The full detail is in [SKILL.md](skills/frontend-desi
 - Headline about 4 to 10 words, subhead 25 words or fewer, landing pages around 5 to 7 sections.
 - Three quick tests: name swap (would a competitor's name fit?), squint (does the hierarchy survive a blur?), and five seconds (does a stranger know what it is, who it is for, and what to do?).
 
-**The rubric.** Each round scores eight axes from 1 to 5: first-screen clarity, hierarchy, distinctiveness, typography, space and alignment, color discipline, responsive composition, and finish. The page passes when there are no P0 or P1 findings and every axis scores 4 or more. Where the agent can start a sub-agent, a fresh critic sees only the brief, the plan, and the screenshots, so it judges what is on screen rather than what the code meant.
+**The rubric.** Each round scores nine axes from 1 to 5: first-screen clarity, hierarchy, distinctiveness, typography, space and alignment, color discipline, responsive composition, finish, and interaction feel. The page passes when there are no P0 or P1 findings and every axis scores 4 or more. Where the agent can start a sub-agent, a fresh critic sees only the brief, the plan, and the screenshots, so it judges what is on screen rather than what the code meant.
 
 **Three rounds at most.** If a fourth seems needed, the direction is wrong, and the agent goes back to the plan instead of polishing.
 
@@ -79,7 +79,7 @@ Both need only Node 18 or later and are optional. The skill works without them.
 node skills/frontend-design/scripts/slop-scan.mjs path/to/page.html [more paths] [--json] [--strict]
 ```
 
-It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
+It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files (including Tailwind classes, fonts set in CSS custom properties, and next/font imports) and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. Floor checks include blocked zoom, removed focus styles, missing `lang` or `alt`, text under 12 px, type sized only in `vw`, and blocked paste. Craft checks include too many sizes or radii, off-scale spacing, `transition: all`, and images without a size. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
 
 To keep a reflex pattern on purpose, write its reason in the source and the scanner marks it waived:
 
@@ -104,12 +104,12 @@ floor 1 · reflex 10 · craft 1 · waived 0
 ### render.mjs: screenshots and measurements
 
 ```
-node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"]
+node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark]
 ```
 
-For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that failed to load, low-contrast text, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
+For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images or gradients that needs a check by eye, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
 
-It uses Playwright or Puppeteer only if one is already installed, and never installs anything. With neither, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
+It uses Playwright or Puppeteer only if one is already installed, and never installs anything. Set `CHROME_PATH` to use an installed Chrome. If no library is found or no browser can start, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
 
 ## Repository map
 
@@ -125,6 +125,8 @@ Frontend/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
+│       │   ├── interaction-craft.md   feedback, motion durations and easing, type details, theme, forms, performance, finish kit
+│       │   ├── reference-sites.md     where to find references (sites, portfolios, galleries, design systems, repos) and how to use them
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
 │       │   ├── visual-qa.md           hard stops, render protocol, stress pass, rubric, fresh-critic brief, polish order
 │       │   ├── accessibility-and-states.md  labels, keyboard, focus, states, forms, dialogs, zoom, translation, failures
@@ -134,14 +136,17 @@ Frontend/
 │           └── render.mjs             screenshots at three widths plus measurements (uses an installed browser library)
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
+│   ├── render.test.mjs                render script: usage, and screenshots or a clean exit 3 without a browser
 │   └── fixtures/
 │       ├── reflex.html                page full of reflex patterns the scanner must catch
 │       ├── a11y.html                  page with accessibility floor problems and newer flourishes the scanner must catch
-│       └── clean.html                 page that must pass, including a design-reason waiver
+│       ├── clean.html                 page that must pass, including a design-reason waiver
+│       ├── quiet.html                 page that must pass: fragment links, fluid type with rem, replaced focus style
+│       ├── engineering.html           viewport-only type, transition all, unsized image, blocked paste, font in a custom property
+│       └── component.tsx              Tailwind outline-none and transition-all, next/font imports
 └── docs/
     └── research/
-        ├── landscape.md               source and license audit, and the research behind each change
-        └── reference-sites.md         where to find references (sites, galleries, design systems, libraries, repos) and how to use them
+        └── landscape.md               source and license audit, and the research behind each change
 ```
 
 ## Principles
@@ -162,10 +167,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 ## Status
 
 - **Milestone 1:** the universal design method and its research basis.
-- **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts. The render script's screenshot path still needs a first run on a machine with a browser installed.
+- **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts.
 - **Milestone 3:** an interaction and accessibility floor drawn from the guidance in eight open-source design systems and skills (GOV.UK Frontend, IBM Carbon, GitHub Primer, React Aria, Radix, Impeccable, Anthropic's skills), page modes, a stress pass, and seven new scanner checks. See docs/research/landscape.md.
 
-**Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
+- **Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
+- **Milestone 5:** an interaction-craft reference (feedback timing, motion durations and easing, type-setting details, theme surfaces, forms, performance budgets, finish kit), composition and art-direction rules, WCAG 2.2 additions, a ninth rubric axis for interaction feel, references moved inside the skill folder so installs keep them, and fixes to both scripts: the render check now reads any CSS color format, blends transparency, flags text on images, really detects missing fonts, and reports small targets and console errors; the scanner now reads Tailwind and next/font and has four new checks. The render script's screenshot path still needs a first run on a machine with a browser.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

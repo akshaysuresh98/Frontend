@@ -1,0 +1,32 @@
+// Run with: node --test tests/*.test.mjs
+// Without a browser the script must stop with exit code 3 and a clear message. With one, it must write
+// screenshots and a report that holds the measurements the skill reads.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const script = join(here, '..', 'skills', 'frontend-design', 'scripts', 'render.mjs');
+
+test('prints usage for --help', () => {
+  const r = spawnSync('node', [script, '--help'], { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /Usage: node render\.mjs/);
+});
+
+test('renders, or stops with code 3 and says why', { timeout: 180000 }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'render-'));
+  const r = spawnSync('node', [script, join(here, 'fixtures', 'clean.html'), '--out', out, '--widths', '390'], { encoding: 'utf8' });
+  if (r.status === 3) {
+    assert.match(r.stderr, /^render: /m);
+    return;
+  }
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, '390-fold.png')) && existsSync(join(out, '390-full.png')));
+  const width = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8')).widths['390'];
+  for (const key of ['lowContrastCount', 'textOverImageOrGradient', 'fontsNotLoaded', 'smallTargets', 'consoleErrors']) assert.ok(key in width, key);
+});

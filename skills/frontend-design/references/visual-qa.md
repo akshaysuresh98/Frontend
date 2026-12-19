@@ -10,6 +10,8 @@ Resolve these before calling the interface ready:
 - Content, controls, or navigation are unreachable by keyboard or hidden behind an inaccessible state.
 - Focus is missing or cannot be followed, or keyboard focus gets trapped outside a modal.
 - A control has no accessible name, a field has no label, or essential content or an action is only reachable on hover.
+- A focused control is hidden under a sticky header or overlay, a target is smaller than 24 by 24 px, or a drag has no single-pointer or keyboard alternative.
+- Paste is blocked in a field, or the page throws console errors or shows broken images.
 - The page blocks zoom, or at 200 percent zoom content is cut off or needs horizontal scrolling.
 - Text or important states cannot be read at common viewport sizes, zoom levels, or supported themes (body text below 4.5:1 contrast, readable text below 14 px).
 - A narrow layout clips, overlaps, or requires unintended horizontal scrolling.
@@ -23,16 +25,19 @@ Resolve these before calling the interface ready:
 
 ## Render protocol
 
+Paths below are relative to this skill's folder; from a project, run them as `node <skill-folder>/scripts/...`.
+
 1. Run `node scripts/slop-scan.mjs <files>`. Fix floor findings; remove or justify reflex findings.
 2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review` (it waits for the network to go quiet and the fonts to load before each screenshot); otherwise use the agent's browser or screenshot tool, and wait for the same two things before capturing. Also capture the important states: the primary action's result, an error, an empty state, a loading state, an open menu or dialog, a filled form.
 3. Stress the page once per page type, as references/accessibility-and-states.md section 10 describes: 200 percent zoom, text 30 to 40 percent longer, a very long word, empty and very large data, and a keyboard-only pass through every control (Tab, Enter, Space, Escape). Fill it with realistic content, not lorem ipsum.
-4. Read the render report for overflow, small text, missing fonts, low contrast, and whether the heading and action fit the first screen. These are prompts, not verdicts.
+4. Read the render report for overflow, small text, missing fonts, low contrast, text over images or gradients (check those by eye), controls under 24 px, images without a size, console errors and failed requests, and whether the heading and action fit the first screen. These are prompts, not verdicts. Render once more with `--scheme dark` when the page supports a dark theme.
 5. Look at every screenshot yourself before scoring. Check that the fonts in the screenshot are the intended ones; a silent fallback changes the whole design.
 6. For redesigns, put the before and after screenshots side by side.
+7. Check the details a screenshot hides: the finish kit in references/interaction-craft.md section 8, and motion played slowly (section 2).
 
 ## Rubric
 
-Score each from 1 to 5 on the rendered screenshots. Write one sentence of evidence per score.
+Score each from 1 to 5 on the rendered screenshots (and, for interaction feel, the captured states and the keyboard pass). Write one sentence of evidence per score.
 
 | Axis | 5 looks like | 1 looks like |
 | --- | --- | --- |
@@ -44,6 +49,7 @@ Score each from 1 to 5 on the rendered screenshots. Write one sentence of eviden
 | Color discipline | Accent used for action and one highlight; contrast passes; works in greyscale. | Accent everywhere or nowhere; low-contrast grey text. |
 | Responsive composition | Phone layout is recomposed; first screen still holds claim, proof, action. | Desktop layout squeezed; proof unreadable on phone. |
 | Finish | Line breaks, icons, states, alignment, and loading all look intended. | Orphans, clipped text, misaligned edges, placeholder states. |
+| Interaction feel | Captured states (hover, focus, pressed, loading, error, empty) look designed; feedback is immediate; motion is quick, purposeful, and respects reduced motion. | States left at browser defaults or missing; slow or decorative motion; actions with no visible answer. |
 
 Pass: no P0 or P1 findings and every axis at 4 or more. Distinctiveness and first-screen clarity at 3 or less mean the direction needs rework, not polish.
 
