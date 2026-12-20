@@ -1,6 +1,6 @@
 # Reference Sources
 
-Reviewed 2026-12-16. Step 3 of the skill asks for three strong references before any design work. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
+Reviewed 2026-12-16. Step 4 of the skill asks for three strong references before any design work. Specialist skills to learn from (posters, GSAP, interaction, three.js) are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
 
 ## How to use references
 

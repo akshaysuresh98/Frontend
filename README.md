@@ -33,17 +33,18 @@ The agent reads the brief and the code, writes a short design plan, builds the f
 
 ## How it works
 
-The skill runs nine steps. The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
+The skill runs ten steps. The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
 
 1. **Read the brief and the project.** Goal, audience, key task, constraints, existing design system.
 2. **Audit before changing anything.** Record current routes, content, forms, and behavior so a redesign keeps them, and screenshot the current state if possible.
-3. **Study three references.** Strong sites with the same job, viewed rendered. Take the principle, never the copy, colors, or layout.
-4. **Write the design plan, then attack it.** One idea, three directions narrowed to one, tokens (4 to 6 colors, one or two typefaces, a type scale, a spacing scale, two or three radii), a wireframe of the first screen, one bold move, and a reflex check against the calibration list.
-5. **Write the content first.** Real product words, within the copy budgets.
-6. **Build the first screen alone.** Navigation and hero only, so a weak start is cheap to fix.
-7. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px, score with the rubric, fix the three biggest problems, repeat.
-8. **Review and refine.** Behavior and accessibility first, then content and hierarchy, layout, type, and surface details.
-9. **Hand off clearly.** Direction, tokens, final scores, screenshots, what was checked at which widths, and any reflex pattern kept with its reason.
+3. **Pick a specialist skill, audit it, learn its method.** For posters, scroll-driven animation, component feel and prototypes, or 3D, the agent picks the best fit from an audited library (Anthropic's canvas-design, GreenSock's gsap-skills, Emil Kowalski's design-engineering skills, CloudAI-X's three.js skills), checks its license and commit, reads it, and writes down the method and any conflicts before designing.
+4. **Study three references.** Strong sites with the same job, viewed rendered. Take the principle, never the copy, colors, or layout.
+5. **Write the design plan, then attack it.** One idea, three directions narrowed to one, tokens (4 to 6 colors, one or two typefaces, a type scale, a spacing scale, two or three radii), a wireframe of the first screen, one bold move, and a reflex check against the calibration list.
+6. **Write the content first.** Real product words, within the copy budgets.
+7. **Build the first screen alone.** Navigation and hero only, so a weak start is cheap to fix.
+8. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px, score with the rubric, fix the three biggest problems, repeat.
+9. **Review and refine.** Behavior and accessibility first, then content and hierarchy, layout, type, and surface details.
+10. **Hand off clearly.** Direction, tokens, final scores, screenshots, what was checked at which widths, and any reflex pattern kept with its reason.
 
 ## The checks
 
@@ -120,12 +121,13 @@ Frontend/
 ├── LICENSE                            GNU GPL v3.0
 ├── skills/
 │   └── frontend-design/
-│       ├── SKILL.md                   entry point agents read: calibration and the nine steps
+│       ├── SKILL.md                   entry point agents read: calibration and the ten steps
 │       ├── references/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
 │       │   ├── interaction-craft.md   feedback, motion durations and easing, type details, theme, forms, performance, finish kit
+│       │   ├── skill-library.md       audited specialist skills (canvas-design, gsap-skills, emil-design-eng, threejs-skills), how to pick and audit one
 │       │   ├── reference-sites.md     where to find references (sites, portfolios, galleries, design systems, repos) and how to use them
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
 │       │   ├── visual-qa.md           hard stops, render protocol, stress pass, rubric, fresh-critic brief, polish order
@@ -136,6 +138,7 @@ Frontend/
 │           └── render.mjs             screenshots at three widths plus measurements (uses an installed browser library)
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
+│   ├── skill-structure.test.mjs       every reference and script the skill names exists inside the skill folder; frontmatter is valid
 │   ├── render.test.mjs                render script: usage, and screenshots or a clean exit 3 without a browser
 │   └── fixtures/
 │       ├── reflex.html                page full of reflex patterns the scanner must catch
@@ -172,6 +175,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 
 - **Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
 - **Milestone 5:** an interaction-craft reference (feedback timing, motion durations and easing, type-setting details, theme surfaces, forms, performance budgets, finish kit), composition and art-direction rules, WCAG 2.2 additions, a ninth rubric axis for interaction feel, references moved inside the skill folder so installs keep them, and fixes to both scripts: the render check now reads any CSS color format, blends transparency, flags text on images, really detects missing fonts, and reports small targets and console errors; the scanner now reads Tailwind and next/font and has four new checks. The render script's screenshot path still needs a first run on a machine with a browser.
+- **Milestone 6:** a specialist skill library (canvas-design, gsap-skills, emil-design-eng and its siblings, threejs-skills, plus Anthropic frontend-design and Impeccable), each audited for license, commit, method, and conflicts, and a new step 3 that picks the best fit for the brief, audits it, and learns its method before any design work. A structure test now fails if the skill links to a file outside its folder.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

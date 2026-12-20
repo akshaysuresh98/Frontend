@@ -1,6 +1,6 @@
 # Interaction Craft
 
-The details that separate a page that looks designed from one that feels made by people who care: how it answers a click, how it moves, how it loads, how its text sets, and how it behaves on a real phone. Read this while building (step 6 onward) and during the polish pass. The interaction floor (labels, keyboard, focus, states, forms) is in references/accessibility-and-states.md; this file is the layer above it.
+The details that separate a page that looks designed from one that feels made by people who care: how it answers a click, how it moves, how it loads, how its text sets, and how it behaves on a real phone. Read this while building (step 7 onward) and during the polish pass. The interaction floor (labels, keyboard, focus, states, forms) is in references/accessibility-and-states.md; this file is the layer above it.
 
 Each rule is a default. Break one when the brief gives a reason, and write the reason down.
 

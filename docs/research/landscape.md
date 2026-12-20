@@ -71,7 +71,7 @@ The skill covered direction, taste, and the accessibility floor, but said little
 | --- | --- | --- |
 | [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) ([repository](https://github.com/vercel-labs/web-interface-guidelines)) | A long checklist of interaction, animation, layout, content, form, performance, and visual details: loading-state delays, URL state, optimistic updates, hit areas, concentric radii, layered shadows, `color-scheme` and `theme-color`, typographic punctuation, no `transition: all`. | references/interaction-craft.md sections 1 and 3 to 7; `transition-all` and `paste-blocked` scanner checks. One rule was not taken: it allows `maximum-scale=1` to stop iOS input zoom, which conflicts with WCAG; the skill keeps inputs at 16 px instead. |
 | [Emil Kowalski, animation review standards](https://github.com/emilkowalski/skills) and [writing on interface animation](https://emilkowal.ski/ui/great-animations) | Decide whether to animate by how often a thing is seen; ease-out for entering, never ease-in for UI; duration bands; scale from about 0.95, never 0; origin at the trigger; transitions for interruptible motion; review motion slowed down. | references/interaction-craft.md section 2; motion timings in taste-rules.md aligned to it. Numbers rounded and restated. |
-| [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (current version) | Care with CSS specificity so section and element styles do not cancel; words as design material; the two-pass plan and review. | Step 6 in SKILL.md now asks for tokens in custom properties, flat selectors, and container queries. |
+| [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) (current version) | Care with CSS specificity so section and element styles do not cancel; words as design material; the two-pass plan and review. | Step 6 (now step 7) in SKILL.md asks for tokens in custom properties, flat selectors, and container queries. |
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C Recommendation) | New criteria: focus not obscured, target size minimum (24 px), dragging movements, consistent help, redundant entry, accessible authentication. | accessibility-and-states.md sections 3, 4, and 6; new hard stops in visual-qa.md; render.mjs reports controls under 24 px. |
 | [web.dev Core Web Vitals](https://web.dev/articles/vitals) | Good thresholds at the 75th percentile: LCP 2.5 s, INP 200 ms, CLS 0.1. | Performance budgets in interaction-craft.md section 7; `img-no-size` scanner check. |
 
@@ -82,3 +82,16 @@ Errors fixed in the same round:
 - The reflex font lists in taste-rules.md and the scanner differed; they now match.
 - render.mjs skipped the contrast check for any color not written as rgb(), so OKLCH, lab, and color() values (which the skill recommends) passed silently. It also ignored text transparency, compared text on gradients and photos against the wrong color, used a font check that reports undeclared fonts as loaded, and passed Puppeteer a wait option it does not accept. All fixed.
 - slop-scan.mjs missed Tailwind's `outline-none`, `outline: 0px`, fonts set in CSS custom properties or loaded with next/font, and sizes inside clamp(); its zoom check matched any `maximum-scale` starting with 1 by accident of a word-boundary match and missed values below 1 (it now flags anything below 2, the zoom WCAG requires text to reach), and it could read fragment links such as `#bad` as colors. All fixed, with fixtures and tests.
+
+## Fifth review: specialist skill library (2026-12-20)
+
+The owner asked for four specialist skills (shown in a design creator's Instagram post) to be added, and for the skill to pick the best one for a brief, audit it, and learn it before designing. The post said five skills; the fifth was cut off in the screenshots and was not guessed. Each source was found on GitHub directly, not through the post's links.
+
+| Skill | Source and license | Audited |
+| --- | --- | --- |
+| canvas-design | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/canvas-design), Apache-2.0; bundled fonts under the SIL Open Font License | commit c82f95b (2026-12-04) |
+| gsap-skills | [greensock/gsap-skills](https://github.com/greensock/gsap-skills), MIT | commit aed9cfd (2026-04-21) |
+| emil-design-eng and siblings | [emilkowalski/skills](https://github.com/emilkowalski/skills), MIT | commit 82d613b (2026-12-17) |
+| threejs-skills | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills), MIT | commit 0e18186 (2026-10-19) |
+
+What changed: skills/frontend-design/references/skill-library.md records each skill's method in this skill's own words, when to pick it, and where it conflicts with this skill (for example canvas-design's bundled fonts include reflex faces, and gsap-skills recommends GSAP for any animation request where this skill prefers CSS first). SKILL.md gained step 3: pick, audit, learn, then apply. No text or files from these repositories were copied or bundled.
