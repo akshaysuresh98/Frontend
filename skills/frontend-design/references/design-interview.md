@@ -4,13 +4,42 @@ When the person says **"Map my design"** (or "design with me", "start a design b
 
 Do not run it when the brief already answers these questions, or for a narrow task ("fix the spacing on this card"). Then go straight to the workflow.
 
+## The gate (read this first, every time)
+
+The interview is a gate, not a suggestion. Earlier versions let the agent fill in answers and move on; that is the failure this section prevents.
+
+1. **Ask every required question below,** unless the person has already answered it in this conversation or confirmed it in the brief. Asking is the job; guessing is not.
+2. **Wait for the reply.** Send one round, end your turn, and continue only when the person answers.
+3. **Record and mark each answer at once** in `design-brief.json`: the value in its field, and in `sources` how you got it: `user` (they said it), `confirmed` (you found it and they said it is right), or `pick-for-me` (they asked you to choose; choose, and say what you chose).
+4. **Re-read the brief and run the check** before each later step (picking, installing, drafting, designing) and whenever you resume: `node <skill-folder>/scripts/route-skills.mjs design-brief.json --check`. Exit code 4 means questions are still open; it prints them. Ask exactly those.
+5. **Never edit `sources` to get past the check,** and never mark something `user` that the person did not say.
+
+### Required questions checklist
+
+Copy this into the brief's working notes and tick items off as answers arrive. The router holds the same list; a test fails if they differ.
+
+- [ ] `deliverable` (round 1): what are we making
+- [ ] `subject` (round 1): what it is about
+- [ ] `audience` (round 1): who it is for
+- [ ] `primaryAction` (round 1): the one action
+- [ ] `proof` (round 1): what proof exists
+- [ ] `mood` (round 2): how it should feel, or references
+- [ ] `brand` (round 2): what is already fixed
+- [ ] `theme` (round 2): light, dark, both
+- [ ] `boldness` (round 2): how bold
+- [ ] `stack` (round 3): what it is built with
+- [ ] `motion` (round 3): how much motion
+- [ ] `threeD` (round 3): 3D or not
+- [ ] `staticAssets` (round 3): posters or social graphics too
+- [ ] `needs` (round 3): forms, dialogs, tables, diagram, and so on
+
 ## Rules for asking
 
-- Look first. Read the project, any URL they gave, uploaded files, and earlier briefs (`design-brief.json` or DESIGN.md). Never ask for something you can find.
+- Look first. Read the project, any URL they gave, uploaded files, and earlier briefs (`design-brief.json` or DESIGN.md). Do not make the person type what you can find: show what you found as a short statement and ask them to confirm or correct it ("Your site says you sell to dental clinics; is that the audience?"). It counts once they confirm.
 - Ask one round at a time, three to six short questions, and wait for the answers.
-- Give every question an easy way out: a short answer, "not sure", or "pick for me". "Pick for me" means you choose a default and say which.
+- Give every question an easy way out: a short answer, "not sure", or "pick for me". "Pick for me" means you choose a default and say which. Only the person can say it; you never assume it.
 - Only ask questions whose answer changes a decision. Never ask for something the skill should decide itself (the type scale, the exact colors).
-- After each round, write the answers into `design-brief.json` in the project (fields below). In chat-only hosts, keep a short summary of the answers in the conversation instead.
+- After each round, write the answers into `design-brief.json` in the project (fields below). In chat-only hosts with no files, post the checklist with what is answered so far after each round, so it stays in the conversation and nothing is forgotten.
 
 ## Round 1: what and for whom
 
@@ -37,7 +66,7 @@ Do not run it when the brief already answers these questions, or for a narrow ta
 5. Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, comparing live prototypes, shadcn components?
 6. Languages, accessibility needs, deadline, or other limits?
 
-Skip any question the earlier answers or the project already settle. Most briefs need only two rounds.
+Skip a question only when the person has already answered it, or when you found the answer and they confirmed it. Most briefs need two or three rounds.
 
 ## The brief file
 
@@ -63,6 +92,7 @@ Save the answers as `design-brief.json` in the project root (or the folder the p
   "staticAssets": false,
   "needs": ["forms", "dialogs", "data-tables", "diagram", "illustration", "mood-images", "prototype-variants", "components-shadcn", "design-system"],
   "host": "claude-code | claude-ai | codex",
+  "sources": { "deliverable": "user", "subject": "user", "audience": "confirmed", "theme": "pick-for-me" },
   "languages": "",
   "constraints": "",
   "deadline": ""
@@ -73,7 +103,7 @@ Save the answers as `design-brief.json` in the project root (or the folder the p
 
 ## Pick the skills and draft the prompt
 
-Run the router (it lives in this skill's folder; run it from the project so the brief path resolves):
+When the check passes, run the router (it lives in this skill's folder; run it from the project so the brief path resolves). It runs the same check itself and stops with exit code 4 if any answer is missing:
 
 ```
 node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md

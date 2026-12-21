@@ -1,1 +1,35 @@
-{ "deliverable": "portfolio", "subject": "A GTM engineer's portfolio", "audience": "founders hiring GTM engineers", "primaryAction": "Read a case study", "mood": ["sharp"], "stack": "react", "motion": "subtle", "threeD": "yes", "staticAssets": true, "needs": ["diagram"], "host": "claude-code" }
+{
+  "deliverable": "portfolio",
+  "subject": "A GTM engineer's portfolio",
+  "audience": "founders hiring GTM engineers",
+  "primaryAction": "Read a case study",
+  "mood": [
+    "sharp"
+  ],
+  "stack": "react",
+  "motion": "subtle",
+  "threeD": "yes",
+  "staticAssets": true,
+  "needs": [
+    "diagram"
+  ],
+  "host": "claude-code",
+  "proof": "",
+  "brand": "",
+  "sources": {
+    "deliverable": "user",
+    "subject": "user",
+    "audience": "user",
+    "primaryAction": "user",
+    "proof": "user",
+    "mood": "user",
+    "brand": "user",
+    "theme": "pick-for-me",
+    "boldness": "pick-for-me",
+    "stack": "user",
+    "motion": "user",
+    "threeD": "user",
+    "staticAssets": "user",
+    "needs": "user"
+  }
+}

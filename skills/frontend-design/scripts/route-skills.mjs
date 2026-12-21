@@ -7,6 +7,12 @@
 //                         [--prompt-out design-prompt.md] [--json]
 //
 // The brief is the JSON the interview writes (see references/design-interview.md for every field).
+//
+// Hard gate: it refuses to pick skills or draft a prompt until every required question has a real answer
+// from the person. Each required field must be marked in the brief's "sources" object as "user" (they
+// said it), "confirmed" (found in the project or a URL, and they confirmed it), or "pick-for-me" (they
+// asked the agent to choose). A value the agent filled in on its own does not count. Missing answers end
+// the run with exit code 4 and the exact questions still to ask. --check lists them without routing.
 // Output: the skills to install (at most three repositories), each with the reason it was picked and the
 // exact install steps for the host; repositories to read for patterns only (never installed); and a design
 // prompt drafted from the answers. It never installs anything itself: the agent shows the steps, asks the
@@ -19,6 +25,37 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 export const catalog = JSON.parse(readFileSync(join(here, 'skill-catalog.json'), 'utf8'));
 
+// Every question the interview must ask, in order. A test checks this list against
+// references/design-interview.md, so the two cannot drift apart.
+export const REQUIRED_QUESTIONS = [
+  { field: 'deliverable', round: 1, question: 'What are we making: a landing page, a SaaS or product site, a portfolio, a web app screen, a dashboard, a component, a poster or social graphic, a redesign, or something else?' },
+  { field: 'subject', round: 1, question: 'What is it about, in a sentence?' },
+  { field: 'audience', round: 1, question: 'Who is it for, and what do they already know?' },
+  { field: 'primaryAction', round: 1, question: 'What is the one thing a visitor should do?' },
+  { field: 'proof', round: 1, question: 'What proof exists today (customers, numbers, quotes, shipped work)? "None yet" is a fine answer.' },
+  { field: 'mood', round: 2, question: 'Three words for how it should feel, or sites and things whose feel you like?' },
+  { field: 'brand', round: 2, question: 'Is anything already fixed: a logo, colors, a typeface, a design system?' },
+  { field: 'theme', round: 2, question: 'Light, dark, both, or pick for me?' },
+  { field: 'boldness', round: 2, question: 'How bold: quiet and precise, balanced, or bold and memorable?' },
+  { field: 'stack', round: 3, question: 'What is it built with (HTML and CSS, React or Next.js, Vue, Svelte, Astro, a site builder), or pick for me?' },
+  { field: 'motion', round: 3, question: 'How much motion: none, subtle, rich, or a scroll story?' },
+  { field: 'threeD', round: 3, question: 'Should there be 3D on the page: no, maybe, or yes?' },
+  { field: 'staticAssets', round: 3, question: 'Do you also need static pieces: a poster, social graphics, or a sharing image?' },
+  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, live prototypes to compare, shadcn components? "Nothing else" is a fine answer.' },
+];
+export const ANSWER_SOURCES = new Set(['user', 'confirmed', 'pick-for-me']);
+
+// Which required questions still lack a real answer from the person.
+export function unanswered(brief) {
+  const sources = (brief && typeof brief.sources === 'object' && brief.sources) || {};
+  return REQUIRED_QUESTIONS.filter(({ field }) => {
+    const src = String(sources[field] || '').toLowerCase();
+    if (!ANSWER_SOURCES.has(src)) return true;
+    if (src === 'pick-for-me') return false;
+    return !(field in brief) || brief[field] === null || brief[field] === undefined;
+  });
+}
+
 const MAX_INSTALLS = 3;
 const PICK_THRESHOLD = 5;
 const WEB = new Set(['landing-page', 'saas-site', 'portfolio', 'web-app', 'dashboard', 'component', 'other']);
@@ -30,6 +67,7 @@ const has = (brief, need) => list(brief.needs).includes(need);
 
 export function normalize(raw) {
   const b = { ...raw };
+  for (const [k, v] of Object.entries((raw && raw.sources) || {})) if (String(v).toLowerCase() === 'pick-for-me' && !['needs', 'mood'].includes(k)) b[k] = undefined;
   b.deliverable = String(raw.deliverable || 'other').toLowerCase();
   b.stack = String(raw.stack || 'unsure').toLowerCase();
   b.motion = String(raw.motion || 'unsure').toLowerCase();
@@ -198,11 +236,22 @@ function main() {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   if (args.includes('-h') || args.includes('--help') || !args[0] || args[0].startsWith('--')) {
-    console.log('Usage: node route-skills.mjs <design-brief.json> [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]');
+    console.log('Usage: node route-skills.mjs <design-brief.json> [--check] [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]');
     process.exit(args.includes('-h') || args.includes('--help') ? 0 : 1);
   }
   let brief;
   try { brief = JSON.parse(readFileSync(args[0], 'utf8')); } catch (e) { console.error(`route-skills: cannot read ${args[0]}: ${e.message}`); process.exit(1); }
+  const missing = unanswered(brief);
+  if (missing.length || args.includes('--check')) {
+    if (args.includes('--json')) console.log(JSON.stringify({ complete: !missing.length, unanswered: missing }, null, 2));
+    else if (!missing.length) console.log('All required questions are answered. Run again without --check to pick skills.');
+    else {
+      console.log(`STOP. ${missing.length} required question(s) have no answer from the person yet. Ask them now, in this order, and wait for the replies.`);
+      console.log('Do not answer them yourself. Record each reply in the brief, and mark it in "sources" as "user", "confirmed", or "pick-for-me".\n');
+      for (const q of missing) console.log(`  Round ${q.round}, ${q.field}: ${q.question}`);
+    }
+    process.exit(missing.length ? 4 : 0);
+  }
   const result = pick(brief, { host: opt('--host'), global: args.includes('--global') });
   const prompt = draftPrompt(brief, result);
   if (opt('--prompt-out')) writeFileSync(opt('--prompt-out'), prompt);

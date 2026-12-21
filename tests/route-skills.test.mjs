@@ -2,7 +2,7 @@
 // The Map my design router: answers in, skills, install steps and a drafted prompt out.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -72,4 +72,37 @@ test('every repository in the catalog is listed in references/skill-library.md, 
   const inCatalog = new Set(catalog.entries.map((e) => e.repo.toLowerCase()));
   for (const repo of inCatalog) assert.ok(inLibrary.has(repo), `${repo} missing from skill-library.md`);
   for (const repo of inLibrary) assert.ok(inCatalog.has(repo), `${repo} missing from skill-catalog.json`);
+});
+
+// The hard gate: no skills, installs or prompt until the person has answered every required question.
+const runRaw = (brief, ...extra) => spawnSync('node', [router, join(here, 'fixtures', 'briefs', brief), ...extra], { encoding: 'utf8' });
+
+test('the gate stops with exit code 4 and the questions still to ask when rounds are missing', () => {
+  const r = runRaw('round-one-only.json');
+  assert.equal(r.status, 4);
+  assert.match(r.stdout, /STOP\. 9 required question/);
+  assert.match(r.stdout, /Round 2, mood:/);
+  assert.match(r.stdout, /Round 3, threeD:/);
+  assert.doesNotMatch(r.stdout, /Skills to install|# Design prompt/);
+});
+
+test('the gate rejects answers the agent filled in itself (no sources from the person)', () => {
+  const r = runRaw('agent-filled.json', '--json');
+  assert.equal(r.status, 4);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.complete, false);
+  assert.equal(out.unanswered.length, 14);
+});
+
+test('--check passes a complete brief, and "pick-for-me" counts as an answer', () => {
+  const r = runRaw('plain-landing.json', '--check');
+  assert.equal(r.status, 0, r.stdout);
+  assert.match(r.stdout, /All required questions are answered/);
+});
+
+test('the required questions in the router match the checklist in design-interview.md', async () => {
+  const { REQUIRED_QUESTIONS } = await import(router);
+  const doc = readFileSync(join(scripts, '..', 'references', 'design-interview.md'), 'utf8');
+  const listed = [...doc.matchAll(/^- \[ \] `([a-zA-Z]+)`/gm)].map((m) => m[1]);
+  assert.deepEqual(listed, REQUIRED_QUESTIONS.map((q) => q.field));
 });

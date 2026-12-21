@@ -37,3 +37,11 @@ test('frontmatter is valid', () => {
   assert.equal(name, 'frontend-design', 'name matches the folder');
   assert.ok(description && description.length <= 1024, 'description is present and at most 1024 characters');
 });
+
+test('SKILL.md opens with the interview gate, before the workflow', () => {
+  const text = readFileSync(join(skill, 'SKILL.md'), 'utf8');
+  const gate = text.indexOf('## Hard rule: ask, wait, never fill in the answers');
+  assert.ok(gate > 0, 'the gate section is missing from SKILL.md');
+  assert.ok(gate < text.indexOf('## Workflow'), 'the gate must come before the workflow');
+  for (const must of ['design-brief.json', 'route-skills.mjs', '--check', 'pick for me']) assert.ok(text.slice(gate, text.indexOf('## Workflow')).includes(must), must);
+});

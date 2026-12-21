@@ -13,6 +13,18 @@ Two failures matter most, and this skill is built against both:
 1. **Defaulting.** A model left to its habits produces the same handful of looks for every brief. Good intentions in the prompt do not stop this; explicit calibration and written reasons do.
 2. **Designing blind.** Code that was never rendered and looked at is a guess. Spacing, hierarchy, wrapping, and weight only show on screen.
 
+## Hard rule: ask, wait, never fill in the answers
+
+This rule comes before everything else in this skill. When the Map my design interview runs (step 0, references/design-interview.md), you **must ask** its questions and **must wait** for the person's own answers before you pick skills, install anything, draft the prompt, or design.
+
+- **Never answer a question yourself.** Not from a guess, not from "sensible defaults", not to save time. Something you found in the project or on their site counts only after you show it and the person confirms it. A default counts only when the person says "pick for me" for that question.
+- **Ask in rounds and stop.** Send one round of three to six questions, then end your turn and wait. Do not ask a round and carry on working in the same turn.
+- **Keep the checklist in the file, not in your head.** Record every answer in `design-brief.json` as soon as it arrives, and mark each one in its `sources` object as `user`, `confirmed`, or `pick-for-me`.
+- **Re-check before every step that follows.** Before picking skills, installing, drafting the prompt, or designing, and whenever you resume after a break or a new session, re-read `design-brief.json` and run `node <skill-folder>/scripts/route-skills.mjs design-brief.json --check`. If it lists unanswered questions (exit code 4), ask exactly those, and go no further until they are answered.
+- **The router enforces this.** It refuses to pick skills or draft a prompt while any required question lacks a real answer. Do not edit `sources` to get past it; only the person's reply can.
+
+If the person says to skip the interview, write that in the brief, ask the one question you cannot do without (what are we making, and for whom), and continue.
+
 ## Paths in this skill
 
 Every `references/...` and `scripts/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-design/scripts/slop-scan.mjs src/` or `node path/to/frontend-design/scripts/render.mjs http://localhost:3000`. Both need Node 18 or later and nothing else.
@@ -25,7 +37,7 @@ Read references/taste-rules.md once per task. It lists the current generated-pag
 
 ### 0. Map my design (when the brief is thin)
 
-When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to pick the best-fit specialist skills from the library and draft the design prompt, installs the picked skills after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
+When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It must follow the hard rule above: ask, wait, record, and re-check with `--check` before going on. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to pick the best-fit specialist skills from the library and draft the design prompt, installs the picked skills after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
 
 ### 1. Read the brief and the project
 

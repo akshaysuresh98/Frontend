@@ -1,1 +1,35 @@
-{ "deliverable": "landing-page", "subject": "A local bakery's preorder page", "audience": "neighbours", "primaryAction": "Preorder bread", "mood": ["friendly"], "brand": "logo and green from the shop sign", "stack": "html", "motion": "subtle", "threeD": "no", "needs": ["forms"], "host": "codex" }
+{
+  "deliverable": "landing-page",
+  "subject": "A local bakery's preorder page",
+  "audience": "neighbours",
+  "primaryAction": "Preorder bread",
+  "mood": [
+    "friendly"
+  ],
+  "brand": "logo and green from the shop sign",
+  "stack": "html",
+  "motion": "subtle",
+  "threeD": "no",
+  "needs": [
+    "forms"
+  ],
+  "host": "codex",
+  "proof": "",
+  "staticAssets": false,
+  "sources": {
+    "deliverable": "user",
+    "subject": "user",
+    "audience": "user",
+    "primaryAction": "user",
+    "proof": "user",
+    "mood": "user",
+    "brand": "user",
+    "theme": "pick-for-me",
+    "boldness": "pick-for-me",
+    "stack": "user",
+    "motion": "user",
+    "threeD": "user",
+    "staticAssets": "user",
+    "needs": "user"
+  }
+}

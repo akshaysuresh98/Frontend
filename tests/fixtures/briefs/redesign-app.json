@@ -1,1 +1,35 @@
-{ "deliverable": "redesign", "subject": "An invoicing dashboard that looks generic", "audience": "small business owners", "primaryAction": "Send an invoice", "stack": "react", "motion": "subtle", "threeD": "no", "needs": ["dialogs", "data-tables", "components-shadcn"], "host": "claude-code" }
+{
+  "deliverable": "redesign",
+  "subject": "An invoicing dashboard that looks generic",
+  "audience": "small business owners",
+  "primaryAction": "Send an invoice",
+  "stack": "react",
+  "motion": "subtle",
+  "threeD": "no",
+  "needs": [
+    "dialogs",
+    "data-tables",
+    "components-shadcn"
+  ],
+  "host": "claude-code",
+  "proof": "",
+  "mood": [],
+  "brand": "",
+  "staticAssets": false,
+  "sources": {
+    "deliverable": "user",
+    "subject": "user",
+    "audience": "user",
+    "primaryAction": "user",
+    "proof": "user",
+    "mood": "user",
+    "brand": "user",
+    "theme": "pick-for-me",
+    "boldness": "pick-for-me",
+    "stack": "user",
+    "motion": "user",
+    "threeD": "user",
+    "staticAssets": "user",
+    "needs": "user"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "deliverable": "landing-page",
+  "subject": "A yoga studio's class page",
+  "audience": "beginners nearby",
+  "primaryAction": "Book a first class",
+  "proof": "",
+  "sources": {
+    "deliverable": "user",
+    "subject": "user",
+    "audience": "user",
+    "primaryAction": "user",
+    "proof": "user"
+  }
+}

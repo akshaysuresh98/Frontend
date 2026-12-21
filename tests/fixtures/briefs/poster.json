@@ -1,1 +1,34 @@
-{ "deliverable": "poster", "subject": "A jazz night at a rooftop bar", "audience": "city locals", "primaryAction": "Buy a ticket", "mood": ["smoky", "warm"], "stack": "unsure", "motion": "none", "threeD": "no", "host": "claude-ai" }
+{
+  "deliverable": "poster",
+  "subject": "A jazz night at a rooftop bar",
+  "audience": "city locals",
+  "primaryAction": "Buy a ticket",
+  "mood": [
+    "smoky",
+    "warm"
+  ],
+  "stack": "unsure",
+  "motion": "none",
+  "threeD": "no",
+  "host": "claude-ai",
+  "proof": "",
+  "brand": "",
+  "staticAssets": false,
+  "needs": [],
+  "sources": {
+    "deliverable": "user",
+    "subject": "user",
+    "audience": "user",
+    "primaryAction": "user",
+    "proof": "user",
+    "mood": "user",
+    "brand": "user",
+    "theme": "pick-for-me",
+    "boldness": "pick-for-me",
+    "stack": "user",
+    "motion": "user",
+    "threeD": "user",
+    "staticAssets": "user",
+    "needs": "user"
+  }
+}
