@@ -1,6 +1,6 @@
 # Specialist Skill Library
 
-This skill sets the direction, the taste rules, the interaction floor, and the render loop. Some briefs need deep, current knowledge of one medium or library that a general design skill should not try to hold: a poster, a scroll-driven story, a 3D hero, a prototype with real interaction. For those, open-source specialist skills already exist, written by the people who make the tools. Step 3 of SKILL.md picks the best fit from this file, audits it, and learns its method before any design work starts.
+This skill sets the direction, the taste rules, the interaction floor, and the render loop. Some briefs need deep, current knowledge of one medium or library that a general design skill should not try to hold: a poster, a scroll-driven story, a 3D hero, a prototype with real interaction. For those, open-source specialist skills already exist, written by the people who make the tools. Step 3 of SKILL.md picks the best fit from this file, audits it, and learns its method before any design work starts. This file also holds every other GitHub repository the skill draws on (design skills, design-system code, illustration), so all of them are in one place.
 
 Each entry was audited at the commit and date given. Repositories change: check the current version before relying on an entry, and prefer the repository's own words over this summary where they differ. Everything here is restated in this skill's own words; nothing is copied.
 
@@ -17,6 +17,11 @@ Each entry was audited at the commit and date given. Repositories change: check 
 | How a component feels: press, hover, popover, tooltip, toast, drawer, gesture, timing, and the invisible polish; or building several live prototypes to compare | emil-design-eng (and its sibling skills) |
 | A real-time 3D object or scene on the page | threejs-skills |
 | Breaking the generated look on a whole page; a second opinion on distinctiveness | Anthropic frontend-design, Impeccable |
+| An existing screen that looks generic and must keep its meaning | Unslop, Impeccable |
+| A diagram that explains a system, flow, or comparison | Diagram Design |
+| An accessible form, dialog, menu, or other custom component | GOV.UK Frontend, React Aria, Radix Primitives |
+| Dense product UI, tables, and role-named tokens | IBM Carbon, Primer React |
+| A direction that starts from mood images or a reference set | Taste Skill |
 
 ## How to audit a skill before using it
 
@@ -34,7 +39,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
 
 ### canvas-design (Anthropic)
 
-- **Source:** github.com/anthropics/skills, folder `skills/canvas-design`. License: Apache-2.0 (LICENSE.txt in the folder). The bundled fonts in `canvas-fonts/` carry their own SIL Open Font License files. Audited at commit c82f95b, 2026-12-04.
+- **Source:** [anthropics/skills](https://github.com/anthropics/skills), folder `skills/canvas-design`. License: Apache-2.0 (LICENSE.txt in the folder). The bundled fonts in `canvas-fonts/` carry their own SIL Open Font License files. Audited at commit c82f95b, 2026-12-04.
 - **What it is:** a method for static visual art (posters, covers, art prints) delivered as PNG or PDF, drawn with code on a canvas.
 - **Pick when:** the deliverable is a static image or print piece, or a web hero, campaign page, or portfolio opening in Experience mode that should carry the presence of a poster.
 - **Method learned:**
@@ -47,7 +52,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
 
 ### gsap-skills (GreenSock, official)
 
-- **Source:** github.com/greensock/gsap-skills. License: MIT. Audited at commit aed9cfd, 2026-04-21. Eight skills: gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils, gsap-react, gsap-frameworks, gsap-performance.
+- **Source:** [greensock/gsap-skills](https://github.com/greensock/gsap-skills). License: MIT. Audited at commit aed9cfd, 2026-04-21. Eight skills: gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils, gsap-react, gsap-frameworks, gsap-performance.
 - **What it is:** the library maker's own guide to using GSAP correctly in vanilla JavaScript, React, Vue, and Svelte.
 - **Pick when:** the motion is a sequence (several steps in order), is tied to scroll (scrubbing, pinning, horizontal scroll), splits text, morphs SVG, or animates layout changes with Flip. For one hover or one menu, CSS is enough; do not add a library.
 - **Method learned:**
@@ -61,7 +66,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
 
 ### emil-design-eng and its siblings (Emil Kowalski)
 
-- **Source:** github.com/emilkowalski/skills. License: MIT. Audited at commit 82d613b, 2026-12-17. 23 skills, with `ask-emil` as the router.
+- **Source:** [emilkowalski/skills](https://github.com/emilkowalski/skills). License: MIT. Audited at commit 82d613b, 2026-12-17. 23 skills, with `ask-emil` as the router.
 - **What it is:** a design engineer's craft knowledge for how interfaces feel: animation decisions, component polish, gestures, prototypes, and reviews.
 - **Pick when:** the hard part is feel rather than look; the brief asks for a prototype that behaves like the real app; or the motion needs a strict review. Useful siblings: `prototype` (several genuinely different versions behind a live picker, good for comparing the three directions in step 5), `ui-research` (measure how the best products solve a UI question, which fits step 4), `animate` and `choreograph` (one animation, or several that move together), `gestures`, `break-ui` (worst-case data, which fits the stress pass), `review-animations`, `fix-layout-shift`, `mobile-native`, and `learn-taste` (turn a session's corrections into written rules, which fits the DESIGN.md hand-off).
 - **Method learned:**
@@ -74,7 +79,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
 
 ### threejs-skills (CloudAI-X)
 
-- **Source:** github.com/CloudAI-X/threejs-skills. License: MIT. Audited at commit 0e18186, 2026-10-19. Thirteen skills (fundamentals, geometry, materials, lighting, textures, animation, loaders, shaders, post-processing, interaction, performance, React Three Fiber, asset pipeline), written against three.js r186, React Three Fiber 9, and drei 10.
+- **Source:** [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills). License: MIT. Audited at commit 0e18186, 2026-10-19. Thirteen skills (fundamentals, geometry, materials, lighting, textures, animation, loaders, shaders, post-processing, interaction, performance, React Three Fiber, asset pipeline), written against three.js r186, React Three Fiber 9, and drei 10.
 - **What it is:** current, version-checked three.js knowledge, so generated code runs on the release actually installed rather than a mix of older APIs.
 - **Pick when:** a real-time 3D object or scene is the page's one bold move and carries the idea (the product as an object, a data space, an interactive brand mark). Not for decoration that a still image or CSS could do.
 - **Method learned:**
@@ -85,10 +90,38 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
 - **Conflicts and cautions:** a 3D scene is heavy. It must not delay the first screen's text or action, needs a static poster image as a fallback and for reduced motion, must pause when off screen, and must leave keyboard and screen-reader access to the same content (portfolio-experience.md section 5 and interaction-craft.md section 7 apply). Test on a phone.
 - **Install (only with the user's agreement):** `npx skills add cloudai-x/threejs-skills`, or copy its `skills/` folders into the agent's skills folder.
 
-### Also in the library (audited 2026-12-17)
+## Every other repository the skill draws on
 
-- **Anthropic frontend-design** (github.com/anthropics/skills, `skills/frontend-design`, Apache-2.0): the calibration list of generated looks and the plan-then-review pass that this skill builds on. Pick for a second opinion on whether a direction is generic.
-- **Impeccable** (github.com/pbakaus/impeccable, Apache-2.0): page modes, a long list of generated tells, and harden and polish passes. Pick when a finished page needs a strict distinctiveness or polish review.
+These are all the other GitHub repositories this skill has learned from or points to, gathered here so there is one place to look. They were reviewed (README, license, and skill or guidance files) on the date given, not re-checked since. Audit one as described above before relying on it, and check its license before reusing anything: where no license was found, read it for ideas only.
+
+### Design skills for agents
+
+- **Anthropic frontend-design** ([anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design), Apache-2.0 in the skill folder; reviewed 2026-12-19). The calibration list of generated looks and the plan-then-review pass this skill builds on. Pick for a second opinion on whether a direction is generic. The same repository holds canvas-design (above) and webapp-testing (wait for a page to settle before inspecting it).
+- **Impeccable** ([pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0; reviewed 2026-12-17). Page modes, a long list of generated tells, a deterministic detector, and harden and polish passes. Pick when a finished page needs a strict distinctiveness or polish review.
+- **Hallmark** ([nutlope/hallmark](https://github.com/nutlope/hallmark), MIT; reviewed 2026-12-16). Gates in tiers (floor, reflex, finish), the hero built and reviewed alone first, and a fresh reviewer with the final word. Pick when setting up a review gate for a redesign. Its browser checks need Puppeteer Core and Chrome.
+- **Unslop** ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0, which requires credit for any adaptation; reviewed 2026-12-16). A redline-style redesign workflow: audit the product, fix one visual layer at a time, and put richness into real content. Pick when an existing screen looks generic and must keep its meaning.
+- **Taste Skill** ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT; reviewed 2026-12-16). Art direction from references and images, with repeatable browser checks for consistency. Pick when the brief starts from mood images or a reference set. Its scripts need Node 22 and Chrome, Edge, or Chromium.
+- **Diagram Design** ([cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), MIT; reviewed 2026-12-16). Many editorial diagram types with one consistent visual grammar, output as plain HTML and SVG. Pick when the page needs a diagram that explains a system, flow, or comparison.
+- **UI UX Pro Max** ([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT; reviewed 2026-12-16). Structured style, color, type, UX, and chart recommendations across several stacks, backed by a dataset. Pick for a quick structured starting point; still run this skill's reflex check on what it suggests.
+- **21st.dev Agent Skills** ([21st-dev/skill](https://github.com/21st-dev/skill), Apache-2.0; reviewed 2026-12-16). Find, generate, and install React and shadcn components and themes. Pick only when the project uses React and shadcn and the user agrees to its CLI and service; publishing needs an API key.
+- **Vercel Agent Skills** ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), no license found; reviewed 2026-12-16) and **Vercel Web Interface Guidelines** ([vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), license not confirmed; reviewed 2026-12-19). A React best-practice skill and a concrete interface review checklist; this skill restates the useful parts in references/interaction-craft.md. Read for ideas only until a license is confirmed.
+- **Frontend Craft** ([nattergabriel/frontend-craft](https://github.com/nattergabriel/frontend-craft), no license found; reviewed 2026-12-16). New-build and redesign processes and a catalog of generic-design tells. Read for ideas only; do not reuse its text.
+
+### Design systems and component code
+
+Read these for how mature teams build accessible components, name tokens, and document decisions. Their written guidance (the sites in references/reference-sites.md) explains the why; the code shows the how.
+
+- **GOV.UK Frontend** ([alphagov/govuk-frontend](https://github.com/alphagov/govuk-frontend), MIT; reviewed 2026-12-17). Accessibility acceptance criteria per component and the plainest accessible form markup. Pick for any form or error pattern.
+- **IBM Carbon** ([carbon-design-system/carbon](https://github.com/carbon-design-system/carbon), Apache-2.0; reviewed 2026-12-17). Tokens named by role, task versus expressive motion, realistic example content. Pick for dense product UI and data tables.
+- **Primer React** ([primer/react](https://github.com/primer/react), MIT; reviewed 2026-12-17). Live regions, the dialog accessibility contract. Pick for developer tools and dialogs.
+- **React Aria and React Spectrum** ([adobe/react-spectrum](https://github.com/adobe/react-spectrum), Apache-2.0; reviewed 2026-12-17). Pointer, touch, and keyboard behavior, forms and validation, right-to-left layouts. Pick for any custom interactive component in React.
+- **Radix Primitives** ([radix-ui/primitives](https://github.com/radix-ui/primitives), MIT; reviewed 2026-12-17). WAI-ARIA patterns and finite named states. Pick for menus, popovers, tabs, and dialogs in React.
+- **Astryx** ([meta/astryx](https://github.com/meta/astryx), MIT; reviewed 2026-12-16). A brandable, agent-ready design system on React 19 and StyleX. Pick to learn how a system exposes tokens and themes to agents; respect an existing design system before inventing new parts.
+- **awesome-design-systems** ([alexpate/awesome-design-systems](https://github.com/alexpate/awesome-design-systems), Unlicense). An index of public design systems, for finding one close to the product's category.
+
+### Illustration
+
+- **Hairline** ([lucasmarkes/hairline](https://github.com/lucasmarkes/hairline), MIT; reviewed 2026-12-16). Small interactive isometric line figures for React or plain DOM. Pick to see how illustration can carry product meaning or feedback instead of filling space.
 
 ## Adding a skill to this library
 

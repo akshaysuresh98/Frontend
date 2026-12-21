@@ -1,6 +1,6 @@
 # Reference Sources
 
-Reviewed 2026-12-16. Step 4 of the skill asks for three strong references before any design work. Specialist skills to learn from (posters, GSAP, interaction, three.js) are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
+Reviewed 2026-12-16. Step 4 of the skill asks for three strong references before any design work. Specialist skills and every GitHub repository the skill draws on are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
 
 ## How to use references
 
@@ -85,16 +85,7 @@ Use these for behavior and accessibility: keyboard support, focus handling, ARIA
 
 ## Open-source repositories
 
-Read these to see how mature teams build and document interfaces, and how other agent design skills are written. Check each license before reusing anything.
-
-- [anthropics/skills](https://github.com/anthropics/skills): Anthropic's public Agent Skills, including a frontend-design skill (Apache-2.0) that informed the reflex list here.
-- [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0): a design vocabulary and review commands for coding agents.
-- [alphagov/govuk-frontend](https://github.com/alphagov/govuk-frontend) (MIT): production code behind the GOV.UK Design System; good for accessible form markup.
-- [carbon-design-system/carbon](https://github.com/carbon-design-system/carbon) (Apache-2.0): IBM's design system code, tokens, and component documentation.
-- [primer/react](https://github.com/primer/react) (MIT): GitHub's React implementation of Primer.
-- [adobe/react-spectrum](https://github.com/adobe/react-spectrum) (Apache-2.0): the code behind React Aria and React Spectrum.
-- [radix-ui/primitives](https://github.com/radix-ui/primitives) (MIT): the source of Radix Primitives.
-- [alexpate/awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (Unlicense): a maintained index of public design systems, for finding one close to the product's category.
+All GitHub repositories (agent design skills, design-system code, illustration) are kept in one place: references/skill-library.md, with each one's license, review date, and when to pick it.
 
 ## Personal portfolio references and directories
 
