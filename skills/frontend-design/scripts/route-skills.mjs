@@ -1,0 +1,227 @@
+#!/usr/bin/env node
+// route-skills.mjs: turn the "Map my design" interview answers into a skill pick, install steps and a
+// ready-to-run design prompt. Dependency-free; Node 18 or later.
+//
+// Usage:
+//   node route-skills.mjs <design-brief.json> [--host claude-code|claude-ai|codex] [--global]
+//                         [--prompt-out design-prompt.md] [--json]
+//
+// The brief is the JSON the interview writes (see references/design-interview.md for every field).
+// Output: the skills to install (at most three repositories), each with the reason it was picked and the
+// exact install steps for the host; repositories to read for patterns only (never installed); and a design
+// prompt drafted from the answers. It never installs anything itself: the agent shows the steps, asks the
+// person, and runs them only after a yes.
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+export const catalog = JSON.parse(readFileSync(join(here, 'skill-catalog.json'), 'utf8'));
+
+const MAX_INSTALLS = 3;
+const PICK_THRESHOLD = 5;
+const WEB = new Set(['landing-page', 'saas-site', 'portfolio', 'web-app', 'dashboard', 'component', 'other']);
+const REACT = new Set(['react', 'next']);
+const OTHER_FRAMEWORKS = new Set(['vue', 'nuxt', 'svelte', 'astro']);
+
+const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x).toLowerCase().trim()).filter(Boolean);
+const has = (brief, need) => list(brief.needs).includes(need);
+
+export function normalize(raw) {
+  const b = { ...raw };
+  b.deliverable = String(raw.deliverable || 'other').toLowerCase();
+  b.stack = String(raw.stack || 'unsure').toLowerCase();
+  b.motion = String(raw.motion || 'unsure').toLowerCase();
+  b.threeD = String(raw.threeD || 'no').toLowerCase();
+  b.boldness = String(raw.boldness || 'unsure').toLowerCase();
+  b.host = String(raw.host || 'claude-code').toLowerCase();
+  b.isRedesign = Boolean(raw.isRedesign) || b.deliverable === 'redesign';
+  b.staticAssets = Boolean(raw.staticAssets);
+  b.references = list(raw.references);
+  b.mood = list(raw.mood);
+  b.needs = list(raw.needs);
+  return b;
+}
+
+// Each rule adds weight and a reason in plain words. The highest-scoring installable repositories win.
+export function score(brief) {
+  const b = normalize(brief);
+  const out = new Map();
+  const add = (id, weight, reason, skills = []) => {
+    if (weight <= 0) return;
+    const e = out.get(id) || { id, score: 0, reasons: [], skills: new Set() };
+    e.score += weight; e.reasons.push(reason); skills.forEach((s) => e.skills.add(s));
+    out.set(id, e);
+  };
+  const fw = REACT.has(b.stack) ? 'gsap-react' : OTHER_FRAMEWORKS.has(b.stack) ? 'gsap-frameworks' : null;
+
+  // Static art.
+  if (['poster', 'social-graphics'].includes(b.deliverable)) add('canvas-design', 10, 'the deliverable is a static art piece', ['canvas-design']);
+  if (b.staticAssets) add('canvas-design', 6, 'the brief needs posters, sharing images or social graphics', ['canvas-design']);
+
+  // Motion.
+  if (b.motion === 'scroll-story') add('gsap-skills', 10, 'the page tells its story through scroll', ['gsap-core', 'gsap-scrolltrigger', 'gsap-timeline', fw].filter(Boolean));
+  if (b.motion === 'rich') add('gsap-skills', 7, 'the page needs sequenced animation beyond what CSS handles well', ['gsap-core', 'gsap-timeline', fw].filter(Boolean));
+  if (['rich', 'scroll-story'].includes(b.motion)) add('emil-skills', 4, 'rich motion needs a strict bar for timing and feel', ['emil-design-eng', 'review-animations']);
+  if (b.motion === 'subtle' && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 2, 'interface motion should feel instant and purposeful', ['emil-design-eng']);
+
+  // Product feel and prototypes.
+  if (['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 5, 'the work is an interface people operate, so feel and states matter most', ['emil-design-eng', 'break-ui']);
+  if (has(b, 'prototype-variants')) add('emil-skills', 8, 'the brief asks to compare live prototypes', ['emil-design-eng', 'prototype']);
+
+  // 3D.
+  if (b.threeD === 'yes') add('threejs-skills', 10, 'a real-time 3D object is part of the idea', ['threejs-fundamentals', 'threejs-materials', 'threejs-lighting', 'threejs-performance', REACT.has(b.stack) ? 'threejs-react-three-fiber' : 'threejs-interaction']);
+  if (b.threeD === 'maybe') add('threejs-skills', 4, 'a 3D element is being considered', ['threejs-fundamentals', 'threejs-performance']);
+
+  // Redesigns and review.
+  if (b.isRedesign) {
+    add('unslop', 7, 'an existing screen must lose its generic look but keep its meaning');
+    add('impeccable', 6, 'a redesign benefits from a strict distinctiveness and polish review');
+    add('hallmark', 3, 'redesign review gates');
+  }
+  if (b.boldness === 'bold' && WEB.has(b.deliverable)) {
+    add('impeccable', 2, 'a bold direction needs a second opinion on distinctiveness');
+    add('frontend-design-anthropic', 3, 'a bold direction needs a second opinion on distinctiveness', ['frontend-design']);
+  }
+
+  // Direction inputs and special content.
+  if (has(b, 'mood-images') || b.references.length >= 2) add('taste-skill', 6, 'the direction starts from mood images or a set of references');
+  if (has(b, 'diagram')) add('diagram-design', 9, 'the page needs a diagram that explains a system or flow');
+  if (!b.mood.length && !b.brand && !b.references.length && WEB.has(b.deliverable)) add('ui-ux-pro-max', 3, 'there is no brand, mood or reference yet, so a structured starting point helps');
+  if (has(b, 'components-shadcn') && REACT.has(b.stack)) add('21st-dev', 5, 'the project uses React and shadcn components (needs a 21st.dev account)');
+
+  return [...out.values()].map((e) => ({ ...e, skills: [...e.skills] })).sort((a, z) => z.score - a.score || a.id.localeCompare(z.id));
+}
+
+// Repositories to read for patterns only. Never installed.
+export function readOnly(brief) {
+  const b = normalize(brief);
+  const ids = new Set();
+  if (has(b, 'forms')) ids.add('govuk-frontend');
+  if (has(b, 'dialogs')) { ids.add('primer-react'); if (REACT.has(b.stack)) ids.add('radix-primitives'); }
+  if (['web-app', 'component'].includes(b.deliverable) && REACT.has(b.stack)) { ids.add('react-spectrum'); ids.add('radix-primitives'); }
+  if (b.deliverable === 'dashboard' || has(b, 'data-tables')) { ids.add('carbon'); ids.add('primer-react'); }
+  if (has(b, 'illustration')) ids.add('hairline');
+  if (has(b, 'design-system')) { ids.add('astryx'); ids.add('awesome-design-systems'); }
+  if (WEB.has(b.deliverable) && b.deliverable !== 'portfolio') ids.add('vercel-guidelines');
+  return [...ids].map((id) => catalog.entries.find((e) => e.id === id)).filter(Boolean);
+}
+
+export function installSteps(entry, skills, host = 'claude-code', global = false) {
+  const g = global ? ' -g' : '';
+  const url = `https://github.com/${entry.repo}`;
+  if (host === 'claude-ai') {
+    const folders = skills.length ? skills.map((s) => `${entry.skillsPath}/${s}`).join(', ') : 'the skill folder named in its README';
+    return [
+      `Download ${url} as a ZIP (Code, then Download ZIP) and unzip it.`,
+      `Zip each skill folder on its own (${folders}), with its SKILL.md at the top of the ZIP.`,
+      'In claude.ai, open Settings, find Skills (under Capabilities on most plans), and upload each ZIP. Custom skills need a plan with code execution turned on.',
+    ];
+  }
+  if (host === 'codex') {
+    const copies = skills.length ? skills.map((s) => `cp -R /tmp/${entry.id}/${entry.skillsPath}/${s} ~/.agents/skills/`) : [`# copy the skill folder named in the repository README into ~/.agents/skills/`];
+    return [`git clone --depth 1 ${url} /tmp/${entry.id}`, 'mkdir -p ~/.agents/skills', ...copies];
+  }
+  // Claude Code: the skills CLI, one skill per command so a missing name fails loudly.
+  if (!skills.length) return [`npx skills add ${entry.repo} -a claude-code${g}`, '# the CLI lists the skills in the repository; pick the one this brief needs'];
+  return skills.map((s) => `npx skills add ${entry.repo} --skill ${s} -a claude-code${g}`);
+}
+
+export function pick(brief, { host, global = false } = {}) {
+  const b = normalize(brief);
+  const h = host || b.host;
+  const ranked = score(b);
+  const installs = [];
+  for (const r of ranked) {
+    if (installs.length >= MAX_INSTALLS || r.score < PICK_THRESHOLD) break;
+    const entry = catalog.entries.find((e) => e.id === r.id);
+    if (!entry || !entry.installable) continue;
+    installs.push({ ...r, name: entry.name, repo: entry.repo, license: entry.license, audited: entry.audited, needsAccount: Boolean(entry.needsAccount), steps: installSteps(entry, r.skills, h, global) });
+  }
+  const considered = ranked.filter((r) => !installs.some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
+  return { host: h, installs, readOnly: readOnly(b), considered, houseStyle: b.deliverable === 'saas-site' };
+}
+
+export function draftPrompt(brief, result) {
+  const b = normalize(brief);
+  const line = (label, v) => (v && String(v).trim() ? `- ${label}: ${String(v).trim()}` : null);
+  const unknown = (v) => (v && String(v).trim() && !/^(unsure|not sure|unknown)$/i.test(String(v).trim()) ? v : 'not decided; propose one and say why');
+  const skills = result.installs.length
+    ? result.installs.map((i) => `- ${i.name}, from ${i.repo}: ${i.reasons[0]}. Audit it and write its method before planning.`)
+    : ['- None. This brief is covered by the frontend-design skill alone.'];
+  const reads = result.readOnly.map((r) => `- ${r.name}, from ${r.repo}: ${r.for}. Read for patterns only.`);
+  return [
+    '# Design prompt',
+    '',
+    'Use the frontend-design skill for this work, from step 1. The answers below come from the Map my design interview; treat them as the brief.',
+    '',
+    '## The brief',
+    line('Deliverable', b.deliverable + (b.isRedesign ? ' (redesign of an existing page; keep its content and behavior)' : '')),
+    line('Subject', b.subject),
+    line('Audience', b.audience),
+    line('The one action people should take', b.primaryAction),
+    line('Proof that exists', b.proof || 'none supplied; do not invent any'),
+    line('Existing site or project', b.url),
+    '',
+    '## Look and feel',
+    line('Mood', b.mood.join(', ') || unknown('')),
+    line('References they like', b.references.join(', ')),
+    line('Brand that is fixed', b.brand),
+    line('Theme', unknown(b.theme)),
+    line('How bold', unknown(b.boldness)),
+    result.houseStyle ? '- Category: tech or SaaS product site, so plan within references/saas-tech-style.md unless the brief says otherwise.' : null,
+    '',
+    '## Build',
+    line('Stack', unknown(b.stack)),
+    line('Motion', unknown(b.motion)),
+    line('3D', b.threeD),
+    line('Static assets needed', b.staticAssets ? 'yes (posters, sharing images or social graphics)' : null),
+    line('Must also handle', b.needs.join(', ')),
+    line('Languages and accessibility needs', b.languages),
+    line('Constraints', b.constraints),
+    line('Deadline', b.deadline),
+    '',
+    '## Specialist skills to learn first (step 3)',
+    ...skills,
+    ...(reads.length ? ['', '## Read for patterns, do not install', ...reads] : []),
+    '',
+    '## How to work',
+    '- Follow the ten steps of the frontend-design skill: write the plan with three directions, build the first screen alone, render at 1440, 768 and 390 px, score it, and fix it before building the rest.',
+    '- Never invent customers, numbers, logos, quotes or features. Label sample data on the page.',
+    '- Hand off with the direction, tokens, the specialist skills used and their repositories, the last rubric scores, and anything not visually checked.',
+    '',
+  ].filter((l) => l !== null).join('\n');
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+  if (args.includes('-h') || args.includes('--help') || !args[0] || args[0].startsWith('--')) {
+    console.log('Usage: node route-skills.mjs <design-brief.json> [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]');
+    process.exit(args.includes('-h') || args.includes('--help') ? 0 : 1);
+  }
+  let brief;
+  try { brief = JSON.parse(readFileSync(args[0], 'utf8')); } catch (e) { console.error(`route-skills: cannot read ${args[0]}: ${e.message}`); process.exit(1); }
+  const result = pick(brief, { host: opt('--host'), global: args.includes('--global') });
+  const prompt = draftPrompt(brief, result);
+  if (opt('--prompt-out')) writeFileSync(opt('--prompt-out'), prompt);
+  if (args.includes('--json')) { console.log(JSON.stringify({ ...result, prompt }, null, 2)); return; }
+
+  console.log(`Skills to install for ${result.host} (${result.installs.length}):`);
+  if (!result.installs.length) console.log('  none: the frontend-design skill covers this brief on its own');
+  for (const i of result.installs) {
+    console.log(`\n  ${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
+    console.log(`  why: ${i.reasons.join('; ')}`);
+    if (i.needsAccount) console.log('  note: needs an account and API key with its service');
+    for (const s of i.steps) console.log(`    ${s}`);
+  }
+  if (result.readOnly.length) {
+    console.log('\nRead for patterns only (not installed):');
+    for (const r of result.readOnly) console.log(`  ${r.name}  https://github.com/${r.repo}  ${r.for}`);
+  }
+  if (result.considered.length) console.log(`\nConsidered, not picked: ${result.considered.map((c) => `${c.id} (${c.score})`).join(', ')}`);
+  console.log(opt('--prompt-out') ? `\nDesign prompt written to ${opt('--prompt-out')}.` : `\n${prompt}`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

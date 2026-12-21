@@ -1,0 +1,1 @@
+{ "deliverable": "saas-site", "subject": "An AI tool that scores inbound leads", "audience": "RevOps leads at B2B startups", "primaryAction": "Book a demo", "mood": ["precise", "calm", "fast"], "stack": "next", "motion": "scroll-story", "threeD": "no", "boldness": "balanced", "host": "claude-code" }

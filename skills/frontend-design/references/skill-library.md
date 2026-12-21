@@ -6,6 +6,9 @@ Each entry was audited at the commit and date given. Repositories change: check 
 
 ## How to pick
 
+After the Map my design interview (references/design-interview.md), `scripts/route-skills.mjs` does this picking from the answers, using `scripts/skill-catalog.json`, the machine copy of this file. Without the interview, pick by hand:
+
+
 1. Name the medium and the hardest part of the brief in one line each. For example: "a marketing page; the hard part is a pinned, scroll-driven product walkthrough" or "a portfolio; the hard part is a 3D object that responds to the cursor".
 2. Match the hard part against the "Pick when" lines below. Pick one skill, two at most (for example a 3D scene plus GSAP for the scroll that drives it). If nothing matches, use none: this skill alone covers most landing pages, product sites, dashboards, and forms.
 3. Check the fit against the brief and the project: the stack (React, Vue, vanilla), the deliverable (web page, PNG, PDF), and the cost (a 3D scene or a big animation library must earn its weight). Record the pick and the reason in the design plan.
@@ -125,4 +128,4 @@ Read these for how mature teams build accessible components, name tokens, and do
 
 ## Adding a skill to this library
 
-Add one only after auditing it as described above. Record the source, license, the commit and date audited, a "Pick when" line, the method in your own words, and its conflicts with this skill. Add a row to the picking table. Do not copy its text, and do not bundle its files into this repository.
+Add one only after auditing it as described above, here and in `scripts/skill-catalog.json` (a test fails if the two disagree), with a scoring rule in `scripts/route-skills.mjs` if the interview should be able to pick it. Record the source, license, the commit and date audited, a "Pick when" line, the method in your own words, and its conflicts with this skill. Add a row to the picking table. Do not copy its text, and do not bundle its files into this repository.

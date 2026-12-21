@@ -23,7 +23,9 @@ npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
 
 Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
 
-Then ask for design work as you normally would, for example:
+To start from a thin brief, say **Map my design**. The agent asks two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), picks the best-fit specialist skills from its library, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+
+Or ask for design work as you normally would, for example:
 
 ```
 Use the frontend-design skill to build a personal portfolio for a GTM engineer. Read the portfolio-experience reference, use only verified work and outcomes, and make the case studies easy to inspect.
@@ -33,7 +35,7 @@ The agent reads the brief and the code, writes a short design plan, builds the f
 
 ## How it works
 
-The skill runs ten steps. The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
+The skill runs ten steps, after an optional step 0 (the Map my design interview). The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
 
 1. **Read the brief and the project.** Goal, audience, key task, constraints, existing design system.
 2. **Audit before changing anything.** Record current routes, content, forms, and behavior so a redesign keeps them, and screenshot the current state if possible.
@@ -102,6 +104,14 @@ floor 1 · reflex 10 · craft 1 · waived 0
   One word set apart in italic, bold or color inside a headline is a default. Let the whole line carry the emphasis.
 ```
 
+### route-skills.mjs: the Map my design router
+
+```
+node skills/frontend-design/scripts/route-skills.mjs design-brief.json [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]
+```
+
+It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints at most three skills to install (with the reason, license, audit date, and exact install steps for the host), the repositories to read for patterns only, and a design prompt drafted from the answers. For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
+
 ### render.mjs: screenshots and measurements
 
 ```
@@ -127,6 +137,7 @@ Frontend/
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
 │       │   ├── interaction-craft.md   feedback, motion durations and easing, type details, theme, forms, performance, finish kit
+│       │   ├── design-interview.md    the Map my design interview, brief file, routing, installing with your yes, drafted prompt
 │       │   ├── skill-library.md       audited specialist skills and every GitHub repo the skill uses, how to pick and audit one
 │       │   ├── reference-sites.md     where to find references (sites, portfolios, galleries, design systems, repos) and how to use them
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
@@ -134,15 +145,19 @@ Frontend/
 │       │   ├── accessibility-and-states.md  labels, keyboard, focus, states, forms, dialogs, zoom, translation, failures
 │       │   └── design-methodology.md  full brief-to-build process
 │       └── scripts/
+│           ├── route-skills.mjs       maps interview answers to skills, install steps and a drafted design prompt
+│           ├── skill-catalog.json     machine copy of the skill library that the router reads
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
 │           └── render.mjs             screenshots at three widths plus measurements (uses an installed browser library)
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
+│   ├── route-skills.test.mjs          router picks, install steps per host, drafted prompt, catalog matches the library
 │   ├── skill-structure.test.mjs       every reference and script the skill names exists inside the skill folder; frontmatter is valid
 │   ├── render.test.mjs                render script: usage, and screenshots or a clean exit 3 without a browser
 │   └── fixtures/
 │       ├── reflex.html                page full of reflex patterns the scanner must catch
 │       ├── a11y.html                  page with accessibility floor problems and newer flourishes the scanner must catch
+│       ├── briefs/                    five interview answer sets the router is tested on
 │       ├── clean.html                 page that must pass, including a design-reason waiver
 │       ├── quiet.html                 page that must pass: fragment links, fluid type with rem, replaced focus style
 │       ├── engineering.html           viewport-only type, transition all, unsized image, blocked paste, font in a custom property
@@ -176,6 +191,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
 - **Milestone 5:** an interaction-craft reference (feedback timing, motion durations and easing, type-setting details, theme surfaces, forms, performance budgets, finish kit), composition and art-direction rules, WCAG 2.2 additions, a ninth rubric axis for interaction feel, references moved inside the skill folder so installs keep them, and fixes to both scripts: the render check now reads any CSS color format, blends transparency, flags text on images, really detects missing fonts, and reports small targets and console errors; the scanner now reads Tailwind and next/font and has four new checks. The render script's screenshot path still needs a first run on a machine with a browser.
 - **Milestone 6:** a specialist skill library (canvas-design, gsap-skills, emil-design-eng and its siblings, threejs-skills, plus Anthropic frontend-design and Impeccable), each audited for license, commit, method, and conflicts, and a new step 3 that picks the best fit for the brief, audits it, and learns its method before any design work. A structure test now fails if the skill links to a file outside its folder. Every GitHub repository the skill mentions (design skills, design-system code, illustration) now lives in that one library file, with its license, review date, and when to pick it.
+- **Milestone 7:** the Map my design interview (step 0), modelled on Map my GTM: short rounds of questions saved to `design-brief.json`, a router that maps the answers to the best-fit skills in the library with install steps for Claude Code, claude.ai, or Codex, installs only after your yes, and drafts the design prompt the rest of the workflow follows. Seven router tests.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

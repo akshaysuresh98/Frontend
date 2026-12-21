@@ -1,0 +1,1 @@
+{ "deliverable": "redesign", "subject": "An invoicing dashboard that looks generic", "audience": "small business owners", "primaryAction": "Send an invoice", "stack": "react", "motion": "subtle", "threeD": "no", "needs": ["dialogs", "data-tables", "components-shadcn"], "host": "claude-code" }
