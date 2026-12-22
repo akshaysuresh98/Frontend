@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Page that moves</title>
+<style>
+  body { margin: 0; font: 18px/1.6 Georgia, serif; color: #1a1a1a; background: #fff; }
+  .tall { height: 1400px; }
+  .late, .never { opacity: 0; }
+  .late.in { opacity: 1; }
+</style></head>
+<body>
+<h1>Harbour tide tables</h1>
+<canvas id="c" width="400" height="200"></canvas>
+<div class="tall"></div>
+<p class="late">This line appears when it scrolls into view</p>
+<p class="never">This line never appears</p>
+<details><summary>Which harbours are covered?</summary><p>A closed panel is not a missing reveal</p></details>
+<script>
+  // Moves whatever the visitor's settings say, which render.mjs must report.
+  const g = document.getElementById('c').getContext('2d');
+  let x = 0;
+  (function draw() { x = (x + 3) % 400; g.fillStyle = '#eee'; g.fillRect(0, 0, 400, 200); g.fillStyle = '#0a5'; g.fillRect(x, 60, 80, 80); requestAnimationFrame(draw); })();
+  new IntersectionObserver((seen) => seen.forEach((e) => e.isIntersecting && e.target.classList.add('in'))).observe(document.querySelector('.late'));
+</script>
+</body>
+</html>

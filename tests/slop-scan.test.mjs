@@ -2,12 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const script = join(here, '..', 'skills', 'frontend-design', 'scripts', 'slop-scan.mjs');
-const scan = (file) => JSON.parse(execFileSync('node', [script, join(here, 'fixtures', file), '--json']).toString());
+const scanPaths = (...paths) => JSON.parse(execFileSync('node', [script, ...paths, '--json']).toString());
+const scan = (...files) => scanPaths(...files.map((f) => join(here, 'fixtures', f)));
 const ids = (r) => r.findings.filter((f) => !f.waived).map((f) => f.id);
 
 test('flags the common generated defaults', () => {
@@ -53,6 +56,58 @@ test('reads Tailwind and next/font components', () => {
 
 test('no false alarms on fragment links, fluid type with rem, zoom up to 5x and a replaced focus style', () => {
   assert.deepEqual(ids(scan('quiet.html')), []);
+});
+
+test('flags animation and live graphics that break the page for someone', () => {
+  const report = scan('motion-bad.html');
+  const found = ids(report);
+  // The page's CSS has a reduced-motion rule. That does not stop a script or a canvas, so it must not count.
+  for (const id of ['no-reduced-motion', 'gsap-markers', 'gsap-layout-props', 'scene-flag-false', 'scene-unpinned', 'scene-no-name', 'reveal-everything']) {
+    assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  }
+  assert.deepEqual(report.findings.filter((f) => f.tier === 'floor').map((f) => f.id).sort(), ['gsap-markers', 'no-reduced-motion']);
+});
+
+test('stays quiet on animation done right, and a check in one file covers another in the same run', () => {
+  assert.deepEqual(ids(scan('motion-good.html')), []);
+  const dir = mkdtempSync(join(tmpdir(), 'scan-'));
+  writeFileSync(join(dir, 'intro.js'), "gsap.to('.a', { x: 40 });\n");
+  assert.deepEqual(ids(scanPaths(dir)), ['no-reduced-motion']);
+  writeFileSync(join(dir, 'motion.js'), "export const calm = matchMedia('(prefers-reduced-motion: reduce)');\n");
+  assert.deepEqual(ids(scanPaths(dir)), []);
+});
+
+test('judges motion by what the code does, not by words nearby', () => {
+  const found = (name, source) => {
+    const file = join(mkdtempSync(join(tmpdir(), 'scan-')), name);
+    writeFileSync(file, source);
+    return ids(scanPaths(file));
+  };
+  const asks = "const calm = matchMedia('(prefers-reduced-motion: reduce)');\n";
+  assert.deepEqual(found('a.js', "// TODO: prefers-reduced-motion\ngsap.to('.a', { x: 40 });\n"), ['no-reduced-motion'], 'a comment is not a check');
+  assert.deepEqual(found('b.html', '<html lang="en"><style>@media (prefers-reduced-motion: reduce) { .s { display: none; } }</style><div class="s" aria-hidden="true" data-us-project="X"></div></html>'), [], 'CSS may take a scene away');
+  assert.deepEqual(found('c.html', '<html lang="en"><style>@media (prefers-reduced-motion: reduce) { .s { display: none; } }</style><script>gsap.to(".a", { x: 40 });</script></html>'), ['no-reduced-motion'], 'but it does not stop GSAP');
+  const reveal = "gsap.from('.step', { y: 24, opacity: 0, scrollTrigger: { trigger: '.steps' } });";
+  assert.deepEqual(found('d.jsx', `${asks}const L = () => <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>;\nuseGSAP(() => { ${reveal} });\n`), [], 'a list elsewhere in the file is not a loop around the reveal');
+  assert.deepEqual(found('e.js', `${asks}for (const s of sections) { ${reveal} }\n`), ['reveal-everything']);
+  assert.deepEqual(found('f.jsx', `${asks}const A = () => <div aria-hidden="true"><UnicornScene projectId="X" /></div>;\nconst B = (p) => <UnicornScene {...p} />;\n`), [], 'hidden by its wrapper, or labelled by its props');
+  assert.deepEqual(found('g.jsx', `${asks}const C = () => <UnicornScene projectId="X" onLoad={() => go()} />;\nUnicornStudio.addScene({ elementId: 'g', projectId: 'X' });\n`), ['scene-no-name', 'scene-no-name']);
+  assert.deepEqual(found('h.jsx', `${asks}const D = () => <div data-us-project="X" data-us-arialabel="Waves" data-us-production={false} />;\n`), ['scene-flag-false']);
+});
+
+test('the code samples in motion-and-graphics.md pass the scanner', () => {
+  const doc = readFileSync(join(here, '..', 'skills', 'frontend-design', 'references', 'motion-and-graphics.md'), 'utf8');
+  const dir = mkdtempSync(join(tmpdir(), 'samples-'));
+  const samples = [...doc.matchAll(/```(html|jsx|js)\r?\n([\s\S]*?)```/g)];
+  assert.ok(samples.length >= 6, `found ${samples.length} samples`);
+  samples.forEach((m, i) => writeFileSync(join(dir, `sample-${i}.${m[1]}`), m[2]));
+  assert.deepEqual(ids(scanPaths(dir)), []);
+});
+
+test('reads Tailwind sizes and gradients and an arrow in a nested span; hidden text in a headline is not an accent', () => {
+  const found = ids(scan('tailwind.tsx'));
+  for (const id of ['small-text', 'purple-blue-gradient', 'arrow-cta']) assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  assert.ok(!found.includes('headline-accent'), 'sr-only text is not a visual accent');
 });
 
 test('strict mode fails on open reflex findings', () => {

@@ -2,12 +2,17 @@
 // render.mjs: screenshot a page at three widths and measure what a reviewer should look at.
 //
 // Usage:
-//   node render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark]
+//   node render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
 //
 // Output, in --out:
 //   <width>-fold.png   the first screen at that width (what people see before scrolling)
-//   <width>-full.png   the whole page
+//   <width>-full.png   the whole page, after scrolling through it once
 //   report.json        measurements per width
+//
+// That pass asks the page for reduced motion, so everything must be visible and still. With --motion the page
+// moves as it does for most visitors, and the files sit beside the first set: <width>-motion-fold.png,
+// <width>-motion-1.png, -2.png and so on (one per screen while scrolling), <width>-motion-full.png and
+// report-motion.json. Run both for any page with GSAP or a Unicorn Studio scene.
 //
 // It uses a browser library that is already installed (playwright, playwright-core, puppeteer or
 // puppeteer-core) and never installs anything. If none is found, or it cannot start a browser, it exits
@@ -17,9 +22,11 @@
 //
 // Measurements are prompts for review, not verdicts: horizontal overflow, the smallest rendered text,
 // distinct font sizes, fonts requested but not available, low-contrast text (any CSS color format,
-// with transparency blended), text over images or gradients that needs a manual contrast check,
+// with transparency blended), text over images, video, canvas or gradients that needs a manual contrast
+// check, text that is still invisible after scrolling, anything that keeps moving with reduced motion on,
 // whether the first heading and first action fit the first screen, how many all-caps labels render,
-// controls smaller than 24 px, images without a size, and console errors and failed requests.
+// controls smaller than 24 px, images without a size or that never loaded, and console errors and failed
+// requests.
 
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -29,9 +36,9 @@ import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
-const usage = 'Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390] [--state "#anchor"] [--scheme light|dark]';
+const usage = 'Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390] [--state "#anchor"] [--scheme light|dark] [--motion]';
 if (args.includes('-h') || args.includes('--help')) { console.log(usage); process.exit(0); }
-const target = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')));
+const target = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && args[i - 1] !== '--motion'));
 if (!target) {
   console.log(usage);
   process.exit(1);
@@ -41,6 +48,11 @@ const widths = opt('--widths', '1440,768,390').split(',').map((w) => parseInt(w,
 const heights = { default: 900, 768: 1024, 390: 844, 375: 812 };
 const state = opt('--state', '');
 const scheme = opt('--scheme', 'light') === 'dark' ? 'dark' : 'light';
+const motion = args.includes('--motion');
+const tag = motion ? '-motion' : '';
+const reducedMotion = motion ? 'no-preference' : 'reduce';
+const MAX_STOPS = 12; // screenshots per width with --motion
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const url = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
 
 function loadLibrary() {
@@ -98,7 +110,7 @@ async function openBrowser(found) {
       via,
       idle: 'networkidle',
       async page(width, height) {
-        const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
+        const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion, colorScheme: scheme });
         const p = await ctx.newPage();
         p.closeAll = () => ctx.close();
         return p;
@@ -113,11 +125,51 @@ async function openBrowser(found) {
     async page(width, height) {
       const p = await browser.newPage();
       await p.setViewport({ width, height });
-      await p.emulateMediaFeatures?.([{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: scheme }]);
+      await p.emulateMediaFeatures?.([{ name: 'prefers-reduced-motion', value: reducedMotion }, { name: 'prefers-color-scheme', value: scheme }]);
       p.closeAll = () => p.close();
       return p;
     },
   };
+}
+
+const scrollTo = (page, y) => page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+
+// Go down the page the way a visitor does, so lazy images load and scroll-triggered content appears.
+// Without this, a full-page screenshot shows blank gaps where that content should be.
+async function walk(page, atStop) {
+  let y = 0, stop = 1;
+  for (; stop < 60; stop++) {
+    await scrollTo(page, y);
+    await pause(motion ? 700 : 150);
+    if (atStop) await atStop(stop);
+    const { bottom, view } = await page.evaluate(() => ({ bottom: document.documentElement.scrollHeight, view: window.innerHeight }));
+    if (y + view >= bottom - 1) break;
+    y = Math.min(y + Math.round(view * 0.9), bottom - view);
+  }
+  // Give images that have started a few seconds to arrive.
+  await page.evaluate(() => Promise.race([
+    Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.addEventListener('load', r); i.addEventListener('error', r); }))),
+    new Promise((r) => setTimeout(r, 4000)),
+  ]).then(() => true));
+  await scrollTo(page, 0);
+  await pause(400);
+  return stop;
+}
+
+// With reduced motion on, nothing should move by itself: two shots of the same view must match. Looks at the
+// first screen and at up to three canvases or videos further down.
+async function keepsMoving(page) {
+  const spots = await page.evaluate(() => [0, ...[...document.querySelectorAll('canvas, video')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 40 && r.height > 40).slice(0, 3).map((r) => Math.max(0, Math.round(r.top + window.scrollY - 80)))]);
+  try {
+    for (const y of new Set(spots)) {
+      await scrollTo(page, y);
+      await pause(500);
+      const first = await page.screenshot();
+      await pause(600);
+      if (Buffer.compare(Buffer.from(first), Buffer.from(await page.screenshot())) !== 0) return true;
+    }
+    return false;
+  } finally { await scrollTo(page, 0); }
 }
 
 // Runs inside the page.
@@ -138,30 +190,45 @@ function measure() {
   const pageBg = htmlBg.a > 0 ? over(htmlBg, white) : white;
   // Walk up to the first solid background. An image or gradient on the way means the true contrast is unknown.
   const bgOf = (el) => {
-    const layers = [];
+    const layers = []; let solid = null;
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
       const cs = getComputedStyle(e);
       if (cs.backgroundImage && cs.backgroundImage !== 'none') return { image: true };
       const c = toRgb(cs.backgroundColor);
-      if (c.a > 0) { layers.push(c); if (c.a >= 0.99) break; }
+      if (c.a > 0) { layers.push(c); if (c.a >= 0.99) { solid = e; break; } }
     }
     let bg = layers.length && layers[layers.length - 1].a >= 0.99 ? layers.pop() : pageBg;
     while (layers.length) bg = over(layers.pop(), bg);
-    return { color: bg };
+    return { color: bg, solid };
   };
-  const sizes = new Set(); let smallest = 99; const lowContrast = []; const overImage = []; let caps = 0;
+  const visible = (e) => (e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true }) : getComputedStyle(e).visibility !== 'hidden' && Number(getComputedStyle(e).opacity) !== 0);
+  // A canvas, video or picture placed behind text is not its parent, so look for one by position. A solid
+  // background that does not hold the picture (a card on top of it) settles the contrast by itself.
+  const pictures = [...document.querySelectorAll('canvas, video, img')].map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ e, r }) => r.width >= 200 && r.height >= 120 && visible(e));
+  const overPicture = (node, solid) => {
+    const range = document.createRange(); range.selectNodeContents(node);
+    const t = range.getBoundingClientRect(); const x = t.left + t.width / 2, y = t.top + t.height / 2;
+    return pictures.some(({ e, r }) => x > r.left && x < r.right && y > r.top && y < r.bottom && !(solid && !solid.contains(e)));
+  };
+  const inFlow = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) if (/absolute|fixed/.test(getComputedStyle(e).position)) return false; return true; };
+  const sizes = new Set(); let smallest = 99; const lowContrast = []; const overImage = []; const stillHidden = []; let caps = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Set();
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement; const text = walker.currentNode.textContent.trim();
     if (!el || !text || seen.has(el)) continue; seen.add(el);
     const cs = getComputedStyle(el); const box = el.getBoundingClientRect();
-    if (cs.visibility === 'hidden' || cs.display === 'none' || box.width === 0 || box.height === 0 || Number(cs.opacity) === 0) continue;
+    if (cs.display === 'none' || box.width === 0 || box.height === 0) continue;
+    if (!visible(el)) {
+      // It takes up room in the page and nobody can see it: usually a reveal that never ran.
+      if (inFlow(el) && !el.closest('[aria-hidden="true"], [inert], [hidden], details:not([open]), .sr-only, .visually-hidden')) stillHidden.push(text.slice(0, 60));
+      continue;
+    }
     if (el.closest('[aria-hidden="true"], .sr-only, .visually-hidden')) continue;
     const size = parseFloat(cs.fontSize); sizes.add(Math.round(size)); smallest = Math.min(smallest, size);
     if (cs.textTransform === 'uppercase' || (text.length > 5 && text === text.toUpperCase() && /[A-Z]{4,}/.test(text))) caps++;
     const bg = bgOf(el);
-    if (bg.image) { if (overImage.length < 15) overImage.push({ text: text.slice(0, 60), size }); continue; }
+    if (bg.image || overPicture(walker.currentNode, bg.solid)) { if (overImage.length < 15) overImage.push({ text: text.slice(0, 60), size }); continue; }
     const fg = over(toRgb(cs.color), bg.color);
     const l1 = lum(fg), l2 = lum(bg.color); const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
@@ -182,6 +249,9 @@ function measure() {
     .slice(0, 15).map((e) => ({ label: (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 40), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height) }));
   const unsizedImages = [...document.images].filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).filter((i) => getComputedStyle(i).aspectRatio === 'auto').length;
   const brokenImages = [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src).slice(0, 10);
+  const imagesNotLoaded = [...document.images].filter((i) => !i.complete && i.getBoundingClientRect().width > 0).length;
+  const canvases = document.querySelectorAll('canvas').length;
+  const webgl2 = (() => { try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch { return false; } })();
   return {
     viewport: { width: vw, height: vh },
     horizontalOverflow: document.documentElement.scrollWidth > vw + 1,
@@ -193,10 +263,15 @@ function measure() {
     lowContrastText: lowContrast.slice(0, 15),
     lowContrastCount: lowContrast.length,
     textOverImageOrGradient: overImage,
+    textStillHidden: stillHidden.slice(0, 15),
+    textStillHiddenCount: stillHidden.length,
     allCapsTextBlocks: caps,
     smallTargets,
     unsizedImages,
     brokenImages,
+    imagesNotLoaded,
+    canvases,
+    webgl2,
     title: document.title,
     firstHeadingInFirstScreen: h1 ? h1.getBoundingClientRect().bottom <= vh : null,
     firstActionInFirstScreen: action ? action.getBoundingClientRect().bottom <= vh : null,
@@ -219,7 +294,7 @@ async function main() {
   }
   mkdirSync(outDir, { recursive: true });
   console.log(`render: using ${found.name} with ${session.via}`);
-  const report = { url, library: found.name, browser: session.via, scheme, takenAt: new Date().toISOString(), widths: {} };
+  const report = { url, library: found.name, browser: session.via, scheme, reducedMotion: !motion, takenAt: new Date().toISOString(), widths: {} };
   try {
     for (const w of widths) {
       const page = await session.page(w, heights[w] || heights.default);
@@ -231,16 +306,20 @@ async function main() {
       await page.goto(url, { waitUntil: session.idle, timeout: 45000 }).catch(() => page.goto(url, { waitUntil: 'load', timeout: 45000 }));
       await page.evaluate(async () => { if (document.fonts) await document.fonts.ready; return true; });
       if (state) await page.evaluate((s) => { const el = document.querySelector(s); if (el) el.scrollIntoView(); }, state);
-      await new Promise((r) => setTimeout(r, 400));
-      await page.screenshot({ path: join(outDir, `${w}-fold.png`) });
-      await page.screenshot({ path: join(outDir, `${w}-full.png`), fullPage: true });
-      report.widths[w] = { ...(await page.evaluate(measure)), consoleErrors, failedRequests };
+      await pause(400);
+      await page.screenshot({ path: join(outDir, `${w}${tag}-fold.png`) });
+      // With --motion, keep one screenshot per screen on the way down: what a visitor sees at each stop.
+      const stops = await walk(page, motion ? (stop) => (stop <= MAX_STOPS ? page.screenshot({ path: join(outDir, `${w}${tag}-${stop}.png`) }) : null) : null);
+      await page.screenshot({ path: join(outDir, `${w}${tag}-full.png`), fullPage: true });
+      report.widths[w] = { ...(await page.evaluate(measure)), scrollStops: stops, consoleErrors, failedRequests };
+      if (!motion) report.widths[w].movesWithReducedMotion = await keepsMoving(page);
       await page.closeAll();
     }
   } finally {
     await session.browser.close();
   }
-  writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
+  const reportName = `report${tag}.json`;
+  writeFileSync(join(outDir, reportName), JSON.stringify(report, null, 2));
   for (const [w, r] of Object.entries(report.widths)) {
     const flags = [];
     if (r.horizontalOverflow) flags.push('horizontal overflow');
@@ -251,17 +330,22 @@ async function main() {
     if (r.firstHeadingInFirstScreen === false) flags.push('first heading below the first screen');
     if (r.firstActionInFirstScreen === false) flags.push('first action below the first screen');
     if (r.allCapsTextBlocks >= 3) flags.push(`${r.allCapsTextBlocks} all-caps blocks`);
-    if (r.textOverImageOrGradient.length) flags.push(`${r.textOverImageOrGradient.length} text blocks over an image or gradient (check contrast by eye)`);
+    if (r.textOverImageOrGradient.length) flags.push(`${r.textOverImageOrGradient.length} text blocks over a picture, canvas or gradient (check contrast by eye)`);
+    if (r.textStillHiddenCount) flags.push(`${r.textStillHiddenCount} text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "${r.textStillHidden[0]}"`);
+    if (motion && r.scrollStops > MAX_STOPS) flags.push(`${r.scrollStops} scroll positions, and only the first ${MAX_STOPS} have a screenshot`);
+    if (r.movesWithReducedMotion) flags.push('something keeps moving with reduced motion on');
+    if (r.canvases && !r.webgl2) flags.push('WebGL 2 is off in this browser, so a scene looks blank here; check it in a normal browser');
     if (r.smallTargets.length) flags.push(`${r.smallTargets.length} controls under 24 px`);
     if (r.unsizedImages) flags.push(`${r.unsizedImages} images without a size`);
     if (r.brokenImages.length) flags.push(`${r.brokenImages.length} broken images`);
+    if (r.imagesNotLoaded) flags.push(`${r.imagesNotLoaded} images never loaded`);
     if (r.consoleErrors.length) flags.push(`${r.consoleErrors.length} console errors`);
     if (r.failedRequests.length) flags.push(`${r.failedRequests.length} failed requests`);
     if (!r.title) flags.push('no page title');
     console.log(`${w}px: ${r.screens} screens tall. ${flags.length ? flags.join('; ') : 'no measured problems'}`);
   }
-  console.log(`Screenshots and report.json in ${outDir}. Now look at every screenshot before judging.`);
-  if (!existsSync(join(outDir, `${widths[0]}-fold.png`))) process.exit(1);
+  console.log(`Screenshots and ${reportName} in ${outDir}. Now look at every screenshot before judging.`);
+  if (!existsSync(join(outDir, `${widths[0]}${tag}-fold.png`))) process.exit(1);
 }
 
 main().catch((e) => { console.error(`render: ${e.message || e}`); process.exit(1); });

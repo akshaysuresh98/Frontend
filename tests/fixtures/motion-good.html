@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Harbour tide tables</title></head>
+<body>
+<h1>Harbour tide tables</h1>
+<div id="tide" data-us-project="EMBED_ID" data-us-arialabel="Water level rising against the harbour wall" style="width:100%;height:400px"></div>
+<ol class="steps"><li>Pick a harbour</li><li>Pick a day</li></ol>
+<script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.6.6/dist/unicornStudio.umd.js"></script>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  UnicornStudio.init().then(([scene]) => { scene.paused = calm.matches; });
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.steps li', { y: 24, opacity: 0, scrollTrigger: { trigger: '.steps', start: 'clamp(top 75%)' } });
+  });
+</script>
+</body>
+</html>

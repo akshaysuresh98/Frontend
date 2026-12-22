@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Motion mistakes the scanner must catch</title>
+<style>@media (prefers-reduced-motion: reduce) { * { transition: none; } }</style></head>
+<body>
+<h1>Harbour tide tables</h1>
+<div data-us-project="EMBED_ID" data-us-lazyload="false" style="width:100%;height:400px"></div>
+<section class="a">Tides</section><section class="b">Moorings</section><section class="c">Weather</section>
+<script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@latest/dist/unicornStudio.umd.js"></script>
+<script>
+  UnicornStudio.init();
+  gsap.utils.toArray('section').forEach((section) => {
+    gsap.from(section, { y: 40, opacity: 0, scrollTrigger: { trigger: section, start: 'top 80%', markers: true } });
+  });
+  gsap.to('.a', { width: 400, duration: 1 });
+</script>
+</body>
+</html>

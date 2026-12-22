@@ -29,4 +29,28 @@ test('renders, or stops with code 3 and says why', { timeout: 180000 }, () => {
   assert.ok(existsSync(join(out, '390-fold.png')) && existsSync(join(out, '390-full.png')));
   const width = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8')).widths['390'];
   for (const key of ['lowContrastCount', 'textOverImageOrGradient', 'fontsNotLoaded', 'smallTargets', 'consoleErrors']) assert.ok(key in width, key);
+  assert.equal(width.movesWithReducedMotion, false, 'a still page is not reported as moving');
+  assert.equal(width.textStillHiddenCount, 0);
+});
+
+test('scrolls the page first, then reports text that never appeared and movement under reduced motion', { timeout: 180000 }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'render-'));
+  const r = spawnSync('node', [script, join(here, 'fixtures', 'moving.html'), '--out', out, '--widths', '390'], { encoding: 'utf8' });
+  if (r.status === 3) return;
+  assert.equal(r.status, 0, r.stderr);
+  const width = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8')).widths['390'];
+  assert.deepEqual(width.textStillHidden, ['This line never appears'], 'the line revealed on scroll is visible by then');
+  assert.equal(width.movesWithReducedMotion, true);
+  assert.match(r.stdout, /keeps moving with reduced motion on/);
+});
+
+test('--motion saves a screenshot per stop beside the first set, wherever the flag stands', { timeout: 180000 }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'render-'));
+  const r = spawnSync('node', [script, '--motion', join(here, 'fixtures', 'moving.html'), '--out', out, '--widths', '390'], { encoding: 'utf8' });
+  if (r.status === 3) return;
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of ['390-motion-fold.png', '390-motion-1.png', '390-motion-2.png', '390-motion-full.png', 'report-motion.json']) assert.ok(existsSync(join(out, f)), f);
+  const report = JSON.parse(readFileSync(join(out, 'report-motion.json'), 'utf8'));
+  assert.equal(report.reducedMotion, false);
+  assert.ok(!('movesWithReducedMotion' in report.widths['390']), 'movement is expected here, so it is not reported');
 });

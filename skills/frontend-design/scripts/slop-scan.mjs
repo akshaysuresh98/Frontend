@@ -8,7 +8,10 @@
 //   floor   - usability problems that should block delivery
 //   reflex  - defaults that generated pages fall into; keep one only with a written reason
 //   craft   - system drift and engineering slips (too many sizes, radii or off-scale spacing,
-//             `transition: all`, images without dimensions)
+//             `transition: all`, images without dimensions, animation that forces layout)
+//
+// It also checks GSAP code and Unicorn Studio scenes against references/motion-and-graphics.md. Scan the
+// whole page or project for those: a reduced-motion check in one file covers the others in the same run.
 //
 // A reflex finding is waived when the source holds a reason for it, in any comment:
 //   <!-- design-reason: caps-labels: the airline-ticket direction uses printed caps codes -->
@@ -55,7 +58,7 @@ function collect(path, out) {
       if (SKIP_DIRS.has(name) || name.startsWith('.')) continue;
       collect(join(path, name), out);
     }
-  } else if (EXTENSIONS.has(extname(path).toLowerCase()) && st.size < 2_000_000) {
+  } else if (EXTENSIONS.has(extname(path).toLowerCase()) && !/\.min\.(?:js|css)$/i.test(path) && st.size < 2_000_000) {
     out.push(path);
   }
 }
@@ -105,6 +108,37 @@ function stripComments(text) {
   // Blank out comments but keep their length and line breaks, so reported line numbers stay right.
   const blank = (s) => s.replace(/[^\n]/g, ' ');
   return text.replace(/<!--[\s\S]*?-->/g, blank).replace(/\/\*[\s\S]*?\*\//g, blank);
+}
+
+// Where the bracket at "open" closes, or -1 when it is still open at "end".
+function closingBracket(text, open, end) {
+  let depth = 0;
+  for (let i = open; i < end; i++) {
+    if ('([{'.includes(text[i])) depth++;
+    else if (')]}'.includes(text[i]) && --depth === 0) return i;
+  }
+  return -1;
+}
+
+// The arguments of a call, from its opening bracket to the matching one.
+function callArguments(text, open) {
+  const end = Math.min(text.length, open + 3000);
+  const close = closingBracket(text, open, end);
+  return text.slice(open, close < 0 ? end : close + 1);
+}
+
+// Is this position inside a loop, so that one line of code runs for many elements?
+function inLoop(text, index) {
+  const from = Math.max(0, index - 1500);
+  for (const m of text.slice(from, index).matchAll(/\bforEach\s*\(|\.map\s*\(|\bfor\s*\(/g)) {
+    const open = from + m.index + m[0].length - 1;
+    const close = closingBracket(text, open, index);
+    if (close < 0) return true;
+    if (!/^for\s*\($/.test(m[0])) continue;
+    const body = close + 1 + text.slice(close + 1, index).search(/\S/);
+    if (text[body] === '{' && closingBracket(text, body, index) < 0) return true;
+  }
+  return false;
 }
 
 function textNodes(html) {
@@ -158,8 +192,8 @@ function scanFile(file, findings, system) {
   for (const m of text.matchAll(/\bfont-mono\b/g)) system.monoUses.push({ file: rel, index: m.index, sample: 'font-mono' });
 
   // Font sizes, radii, spacing.
-  // Plain sizes, and the smallest value inside clamp() or min() for fluid type.
-  for (const m of text.matchAll(/font-size\s*:\s*(?:(?:clamp|min)\(\s*)?([0-9.]+)(px|rem)/gi)) {
+  // Plain sizes, the smallest value inside clamp() or min() for fluid type, and Tailwind's text-[11px].
+  for (const m of text.matchAll(/(?:font-size\s*:\s*(?:(?:clamp|min)\(\s*)?|\btext-\[)([0-9.]+)(px|rem)/gi)) {
     const px = m[2].toLowerCase() === 'rem' ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
     system.sizes.add(Math.round(px));
     if (px < 12) add('small-text', 'floor', m.index, m[0], 'Text under 12px is hard to read; keep readable text at 14px or more and legal or meta text at 12px minimum.');
@@ -187,6 +221,10 @@ function scanFile(file, findings, system) {
     const hues = [...m[1].matchAll(/#[0-9a-f]{3,8}\b/gi)].map((h) => hexToRgb(h[0])).filter(Boolean).map((c) => rgbToHsl(c)[0]);
     const purple = hues.some((h) => h >= 255 && h <= 300), blue = hues.some((h) => h >= 195 && h < 255);
     if (purple && blue) add('purple-blue-gradient', 'reflex', m.index, m[0], 'A purple-to-blue wash is the default "tech" gradient. Use color that comes from the subject, or none.');
+  }
+  // The same wash in Tailwind classes, for example from-purple-500 to-blue-500.
+  for (const m of text.matchAll(/["'`]([^"'`]*\bfrom-[^"'`]*)["'`]/g)) {
+    if (/\b(?:from|via|to)-(?:purple|violet)-\d/.test(m[1]) && /\b(?:from|via|to)-(?:blue|sky|indigo)-\d/.test(m[1])) add('purple-blue-gradient', 'reflex', m.index, m[1].trim(), 'A purple-to-blue wash is the default "tech" gradient. Use color that comes from the subject, or none.');
   }
 
   // Colors.
@@ -222,6 +260,45 @@ function scanFile(file, findings, system) {
   // transition: all animates layout properties by accident and makes every change slow.
   for (const m of text.matchAll(/transition(?:-property)?\s*:\s*all\b|\btransition-all\b/gi)) {
     add('transition-all', 'craft', m.index, m[0], 'transition: all animates every property that changes, including layout ones, and makes state changes feel slow. List the properties that should move, usually transform and opacity.');
+  }
+
+  // Animation and interactive graphics (references/motion-and-graphics.md).
+  const code = text.replace(/(^|\s)\/\/[^\n]*/g, (s) => s.replace(/[^\n]/g, ' ')); // without line comments, same positions
+  for (const m of code.matchAll(/\bgsap\s*\.\s*(?:to|from|fromTo|timeline|quickTo)\s*\(/g)) system.moves.push({ file: rel, index: m.index, sample: m[0] });
+  for (const m of code.matchAll(/\bdata-us-project\b|<UnicornScene\b|\bUnicornStudio\s*\.\s*(?:init|addScene)\s*\(|\bmountScene\s*\(/g)) system.moves.push({ file: rel, index: m.index, sample: m[0], scene: true });
+  // A CSS media query does not stop a script or a canvas, so only a check in code counts...
+  if (/(?<!@media[^{;]{0,80}|\bmedia\s*=\s*["'][^"']{0,80})prefers-reduced-motion|\buseReducedMotion\b/.test(code)) system.asksAboutMotion = true;
+  // ...except that CSS can take a scene away for people who asked for stillness.
+  if (/\bmotion-reduce:hidden\b/.test(code)) system.hidesScene = true;
+  for (const m of code.matchAll(/@media[^{;]*prefers-reduced-motion\s*:\s*reduce[^{;]*\{/g)) {
+    if (/\bdisplay\s*:\s*none/.test(callArguments(code, m.index + m[0].length - 1))) system.hidesScene = true;
+  }
+  if (/scrollTrigger/i.test(code)) for (const m of code.matchAll(/\bmarkers\s*:\s*true\b/g)) {
+    add('gsap-markers', 'floor', m.index, m[0], 'ScrollTrigger debug markers are on, so visitors see them. Remove markers before hand-off.');
+  }
+  for (const m of code.matchAll(/\b(?:gsap|tl|timeline)\s*\.\s*(?:to|from|fromTo)\s*\(/g)) {
+    const vars = callArguments(code, m.index + m[0].length - 1);
+    const layout = vars.match(/[{,]\s*(width|height|top|left|right|bottom|margin[a-z]*|padding[a-z]*)\s*:/i);
+    if (layout) add('gsap-layout-props', 'craft', m.index, `${m[0]}... ${layout[1]}: ...)`, 'Animating size, position or spacing makes the browser lay out the page again on every frame. Move things with x, y and scale, or use the Flip plugin for a real layout change.');
+    if (/\by\s*:/.test(vars) && /\b(?:opacity|autoAlpha)\s*:/.test(vars) && /\bscrollTrigger\s*:/.test(vars)) {
+      // Inside a loop, one line of code reveals every section.
+      for (let i = 0; i < (inLoop(code, m.index) ? 3 : 1); i++) system.rises.push({ file: rel, index: m.index });
+    }
+  }
+  for (const m of code.matchAll(/\bdata-us-(?:lazyload|production|disablemobile|disablemouse|fixed)\s*=\s*(?:"false"|'false'|\{\s*false\s*\})/g)) {
+    add('scene-flag-false', 'craft', m.index, m[0], 'In a Unicorn Studio embed any value turns the option on, including "false". Leave the attribute out to turn it off.');
+  }
+  for (const m of code.matchAll(/hiunicornstudio\/unicornstudio\.js(?:@(?:latest|main|master))?\/dist\//gi)) {
+    add('scene-unpinned', 'craft', m.index, m[0], 'The Unicorn Studio script has no fixed version, so the page can change without a deploy. Pin one, for example unicornstudio.js@v2.6.6.');
+  }
+  // A label, a hidden wrapper just before it, or props passed on from elsewhere all count as an answer.
+  const named = /\b(?:ariaLabel|aria-label|data-us-arialabel|aria-hidden)\b|\{\s*\.\.\./;
+  const noName = (index, sample) => add('scene-no-name', 'craft', index, sample, 'A screen reader announces this scene as "Unicorn Studio Scene". Describe what it shows with ariaLabel or data-us-arialabel, or hide it with aria-hidden="true" if it is decoration.');
+  for (const m of code.matchAll(/<UnicornScene\b[\s\S]{0,1500}?(?:\/>|<\/UnicornScene>)|<[a-z][a-z0-9-]*\b[^>]*\bdata-us-project(?:-src)?\s*=[^>]*>/g)) {
+    if (!named.test(m[0]) && !/aria-hidden\s*=\s*\{?\s*["']?true/.test(code.slice(Math.max(0, m.index - 200), m.index))) noName(m.index, m[0]);
+  }
+  for (const m of code.matchAll(/\bUnicornStudio\s*\.\s*addScene\s*\(\s*(?=\{)/g)) {
+    if (!named.test(callArguments(code, m.index + m[0].trimEnd().length - 1)) && !/aria-hidden/.test(code)) noName(m.index, m[0]);
   }
 
   // Focus outline removed with nothing visible in its place (CSS, or Tailwind's outline-none / outline-hidden).
@@ -270,13 +347,17 @@ function scanFile(file, findings, system) {
   }
 
   // Arrow appended to links and buttons.
-  for (const m of text.matchAll(/<(a|button)\b[^>]*>([^<]*?(→|-&gt;|&rarr;)[^<]*)<\/\1>/gi)) {
-    add('arrow-cta', 'reflex', m.index, m[2].trim(), 'An arrow appended to every link or button is a default flourish. Let the label say what happens.');
+  for (const m of text.matchAll(/<(a|button|link)\b[^>]*>([\s\S]{0,400}?)<\/\1>/gi)) {
+    const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/→|-&gt;|&rarr;/.test(label)) add('arrow-cta', 'reflex', m.index, label, 'An arrow appended to every link or button is a default flourish. Let the label say what happens.');
   }
 
   // One word set apart inside a headline.
   for (const m of text.matchAll(/<(h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-    if (/<(em|i|mark|strong|b)\b|<span\b[^>]*(style=|class=)/i.test(m[2])) {
+    // Not an accent: text only a screen reader gets, or a headline wrapped whole, line by line, to animate it.
+    const visible = m[2].replace(/<span\b[^>]*\b(?:sr-only|visually-hidden)\b[^>]*>[\s\S]*?<\/span>/gi, '');
+    const outsideSpans = visible.replace(/<span\b[^>]*>[\s\S]*?<\/span>/gi, '').replace(/<[^>]+>/g, '').trim();
+    if (/<(em|i|mark|strong|b)\b/i.test(visible) || (outsideSpans && /<span\b[^>]*(style=|class=|className=)/i.test(visible))) {
       const plain = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
       system.headlineAccents.push({ file: rel, index: m.index, sample: plain });
     }
@@ -309,6 +390,9 @@ function summarize(system, findings) {
       'acid-accent': 'A single acid-green or vermilion accent on dark is a known generated default.'
     }[id]);
   }
+  const unasked = system.asksAboutMotion ? [] : system.moves.filter((m) => !(m.scene && system.hidesScene));
+  if (unasked.length) add('no-reduced-motion', 'floor', unasked, unasked[0].sample, 'This page animates with GSAP or a Unicorn Studio scene and never asks about prefers-reduced-motion, so people who get dizzy or sick from movement cannot stop it. Wrap GSAP in gsap.matchMedia(), and pause the scene. If another file does this, scan it in the same run.');
+  if (system.rises.length >= 3) add('reveal-everything', 'reflex', system.rises, 'fade and rise on scroll, repeated', 'The same fade-and-rise on every section is the commonest generated motion. Keep one reveal that shows how something works, and let the rest just be there.');
   if (system.softShadows.length >= 3) add('soft-shadow-everywhere', 'reflex', system.softShadows, `${system.softShadows.length} identical soft shadows`, 'The same faint grey shadow under every card flattens hierarchy. Use elevation only for things that float.');
   if (system.sizes.size > 9) findings.push({ id: 'type-scale', tier: 'craft', file: '', line: 0, sample: [...system.sizes].sort((a, b) => a - b).join(', ') + ' px', why: `${system.sizes.size} distinct font sizes. A page usually needs 6 to 8 on one scale.`, waived: false });
   if (system.radii.size > 4) findings.push({ id: 'radius-values', tier: 'craft', file: '', line: 0, sample: [...system.radii].slice(0, 8).join(' | '), why: `${system.radii.size} distinct border-radius values. Use two or three, tied to element size.`, waived: false });
@@ -326,7 +410,7 @@ function main() {
   if (!files.length) { console.error('slop-scan: no readable HTML, CSS or component files found.'); process.exit(1); }
 
   const findings = [];
-  const system = { families: new Set(), monoUses: [], sizes: new Set(), radii: new Set(), offScale: [], softShadows: [], caps: [], dots: [], headlineAccents: [], numbered: [], headings: 0,
+  const system = { families: new Set(), monoUses: [], sizes: new Set(), radii: new Set(), offScale: [], softShadows: [], caps: [], dots: [], headlineAccents: [], numbered: [], headings: 0, moves: [], rises: [], asksAboutMotion: false, hidesScene: false,
     colors: { 'cream-paper': [], 'tinted-black': [], 'terracotta-accent': [], 'acid-accent': [] } };
   for (const f of files) scanFile(f, findings, system);
   // File-level waivers also apply to page-level findings.
