@@ -153,15 +153,6 @@ export function readOnly(brief) {
 export function installSteps(entry, skills, host = 'claude-code', global = false) {
   const g = global ? ' -g' : '';
   const url = `https://github.com/${entry.repo}`;
-  // Components install into the project (not the agent) with the shadcn CLI, the same on every host.
-  if (entry.kind === 'component') {
-    const author = entry.url.split('@').pop();
-    return [
-      '# The person sets their own 21st.dev API key in their terminal first (never paste it into chat): export API_KEY_21ST=...',
-      ...(host === 'claude-ai' ? ['# In claude.ai these cannot run from the chat; the person runs them in their project folder.'] : []),
-      ...entry.components.map((c) => `npx shadcn@latest add "https://21st.dev/r/${author}/${c}?api_key=$API_KEY_21ST"`),
-    ];
-  }
   if (host === 'claude-code' && Array.isArray(entry.claudeCode)) return entry.claudeCode.map((c) => (global ? c : `${c}${/plugin install/.test(c) ? ' --scope project' : ''}`));
   if (host === 'claude-ai') {
     const folders = skills.length ? skills.map((s) => `${entry.skillsPath}/${s}`).join(', ') : 'the skill folder named in its README';
@@ -181,8 +172,8 @@ export function installSteps(entry, skills, host = 'claude-code', global = false
 }
 
 const describe = (entry, r, h, global) => ({
-  ...r, name: entry.name, repo: entry.repo || entry.url, license: entry.license, audited: entry.audited,
-  kind: entry.kind || null, core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null,
+  ...r, name: entry.name, repo: entry.repo, license: entry.license, audited: entry.audited,
+  core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null,
   steps: installSteps(entry, r.skills, h, global),
 });
 
@@ -215,7 +206,7 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
   }
   // Every other installable skill, with what it does, so the person can choose more.
   const others = catalog.entries.filter((e) => e.installable && !installs.some((i) => i.id === e.id))
-    .map((e) => ({ id: e.id, name: e.name, repo: e.repo || e.url, license: e.license, for: e.for, needsAccount: Boolean(e.needsAccount), steps: installSteps(e, e.skills || [], h, global) }));
+    .map((e) => ({ id: e.id, name: e.name, repo: e.repo, license: e.license, for: e.for, needsAccount: Boolean(e.needsAccount), steps: installSteps(e, e.skills || [], h, global) }));
   const considered = ranked.filter((r) => !installs.some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
   const coreReferences = catalog.entries.filter((e) => e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
   return { host: h, installs, others, unknownAdds, coreReferences, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
