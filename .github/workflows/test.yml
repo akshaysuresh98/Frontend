@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces a run that is still going.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: ${{ matrix.os }}, Node ${{ matrix.node }}
@@ -32,4 +37,6 @@ jobs:
         run: npm install -g playwright-core
       - name: Run the tests
         shell: bash
+        env:
+          REQUIRE_BROWSER: '1'
         run: node --test tests/*.test.mjs
