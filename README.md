@@ -2,7 +2,7 @@
 
 A design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
 
-It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with two optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
+It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with three optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
 
 ## Why it exists
 
@@ -23,7 +23,15 @@ npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
 
 Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
 
-To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, plus Kitchen UI as a page to study) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+
+Three tools have a fixed job in every design:
+
+| Tool | Job | When |
+| --- | --- | --- |
+| [Godly](https://godly.design) | inspiration | browsed before any design direction is set |
+| [Unicorn Studio](https://www.unicorn.studio) | interactive graphics | only when a live graphic is the page's one bold move. It runs in your own account, so the agent asks before connecting it. The free plan puts a mark on each graphic, and commercial sites need the paid plan |
+| [GSAP](https://gsap.com) | animation | anything beyond a simple hover or press, which stay in CSS. Free, for commercial sites too |
 
 Or ask for design work as you normally would, for example:
 
@@ -39,12 +47,12 @@ The skill runs ten steps, after an optional step 0 (the Map my design interview)
 
 1. **Read the brief and the project.** Goal, audience, key task, constraints, existing design system.
 2. **Audit before changing anything.** Record current routes, content, forms, and behavior so a redesign keeps them, and screenshot the current state if possible.
-3. **Pick a specialist skill, audit it, learn its method.** For posters, scroll-driven animation, component feel and prototypes, or 3D, the agent picks the best fit from an audited library (Anthropic's canvas-design, GreenSock's gsap-skills, Emil Kowalski's design-engineering skills, CloudAI-X's three.js skills), checks its license and commit, reads it, and writes down the method and any conflicts before designing.
-4. **Study three references.** Strong sites with the same job, viewed rendered. Take the principle, never the copy, colors, or layout.
+3. **Pick a specialist skill, audit it, learn its method.** For posters, scroll-driven animation, component feel and prototypes, interactive graphics, or 3D, the agent picks the best fit from an audited library (Anthropic's canvas-design, GreenSock's gsap-skills, Emil Kowalski's design-engineering skills, CloudAI-X's three.js skills), checks its license and commit, reads it, and writes down the method and any conflicts before designing.
+4. **Browse Godly, then study three references.** Three to five entries from the gallery and three strong sites with the same job, viewed rendered, before any direction is written. Take the principle, never the copy, colors, or layout.
 5. **Write the design plan, then attack it.** One idea, three directions narrowed to one, tokens (4 to 6 colors, one or two typefaces, a type scale, a spacing scale, two or three radii), a wireframe of the first screen, one bold move, and a reflex check against the calibration list.
 6. **Write the content first.** Real product words, within the copy budgets.
 7. **Build the first screen alone.** Navigation and hero only, so a weak start is cheap to fix.
-8. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px, score with the rubric, fix the three biggest problems, repeat.
+8. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px (and a second set with the page moving, if it animates), score with the rubric, fix the three biggest problems, repeat.
 9. **Review and refine.** Behavior and accessibility first, then content and hierarchy, layout, type, and surface details.
 10. **Hand off clearly.** Direction, tokens, final scores, screenshots, what was checked at which widths, and any reflex pattern kept with its reason.
 
@@ -74,7 +82,7 @@ The skill runs ten steps, after an optional step 0 (the Map my design interview)
 
 ## The scripts
 
-Both need only Node 18 or later and are optional. The skill works without them.
+They need only Node 18 or later and are optional. The skill works without them.
 
 ### slop-scan.mjs: static scan
 
@@ -82,7 +90,7 @@ Both need only Node 18 or later and are optional. The skill works without them.
 node skills/frontend-design/scripts/slop-scan.mjs path/to/page.html [more paths] [--json] [--strict]
 ```
 
-It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files (including Tailwind classes, fonts set in CSS custom properties, and next/font imports) and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. Floor checks include blocked zoom, removed focus styles, missing `lang` or `alt`, text under 12 px, type sized only in `vw`, and blocked paste. Craft checks include too many sizes or radii, off-scale spacing, `transition: all`, and images without a size. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
+It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files (including Tailwind classes, fonts set in CSS custom properties, and next/font imports) and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. Floor checks include blocked zoom, removed focus styles, missing `lang` or `alt`, text under 12 px, type sized only in `vw`, and blocked paste. Craft checks include too many sizes or radii, off-scale spacing, `transition: all`, and images without a size. It also checks GSAP and Unicorn Studio code: motion that ignores the reduced-motion setting, debug markers left on, animated layout properties, graphics without a description, and scripts without a fixed version. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
 
 To keep a reflex pattern on purpose, write its reason in the source and the scanner marks it waived:
 
@@ -110,15 +118,17 @@ floor 1 · reflex 10 · craft 1 · waived 0
 node skills/frontend-design/scripts/route-skills.mjs design-brief.json [--check] [--host claude-code|claude-ai|codex] [--global] [--add id,id] [--prompt-out design-prompt.md] [--json]
 ```
 
-It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints at most three skills to install (with the reason, license, audit date, and exact install steps for the host), the repositories to read for patterns only, and a design prompt drafted from the answers. For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
+It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints the core set and at most three more skills to install (with the reason, license, audit date, and exact install steps for the host), the other skills you can add with `--add`, the pages to study, the setup for Unicorn Studio when the brief asks for an interactive graphic, the repositories to read for patterns only, and a design prompt drafted from the answers. It stops when a required answer is missing (exit code 4) or a value is not one it knows (exit code 1). For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
 
 ### render.mjs: screenshots and measurements
 
 ```
-node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark]
+node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
 ```
 
-For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images or gradients that needs a check by eye, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
+For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page, after scrolling through it once so lazy images and scroll reveals are in the picture), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images, canvases or gradients that needs a check by eye, text still invisible after scrolling, anything that keeps moving with reduced motion on, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
+
+The normal run asks the page for reduced motion, so everything must be visible and still. Add `--motion` for a page that animates: it saves one screenshot per screen on the way down (`<width>-motion-1.png` and so on) and `report-motion.json` beside the first set.
 
 It uses Playwright or Puppeteer only if one is already installed, and never installs anything. It starts the library's own browser if there is one, otherwise the Google Chrome or Microsoft Edge already on your computer, so no browser download is needed. To turn screenshots on once: `npm install -g playwright-core`. Set `CHROME_PATH` to pick a browser yourself. If no library is found or no browser can start, it exits with code 3 and the agent falls back to its own browser or screenshot tool.
 
@@ -129,6 +139,7 @@ Frontend/
 ├── README.md                          this file
 ├── CONTRIBUTING.md                    rules for extending the skill
 ├── LICENSE                            GNU GPL v3.0
+├── .github/workflows/test.yml         runs the tests on Linux, macOS and Windows for every push
 ├── skills/
 │   └── frontend-design/
 │       ├── SKILL.md                   entry point agents read: calibration and the ten steps
@@ -137,9 +148,10 @@ Frontend/
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
 │       │   ├── interaction-craft.md   feedback, motion durations and easing, type details, theme, forms, performance, finish kit
+│       │   ├── motion-and-graphics.md GSAP for animation, Unicorn Studio for interactive graphics: when, how, and tested code
 │       │   ├── design-interview.md    the Map my design interview, brief file, routing, installing with your yes, drafted prompt
 │       │   ├── skill-library.md       audited specialist skills and every GitHub repo the skill uses, how to pick and audit one
-│       │   ├── reference-sites.md     where to find references (sites, portfolios, galleries, design systems, repos) and how to use them
+│       │   ├── reference-sites.md     how to use Godly, and where to find more references (sites, portfolios, galleries, design systems, repos) and how to use them
 │       │   ├── saas-tech-style.md     house style for tech and SaaS sites: framed column, product window on a vivid panel
 │       │   ├── visual-qa.md           hard stops, render protocol, stress pass, rubric, fresh-critic brief, polish order
 │       │   ├── accessibility-and-states.md  labels, keyboard, focus, states, forms, dialogs, zoom, translation, failures
@@ -148,16 +160,20 @@ Frontend/
 │           ├── route-skills.mjs       maps interview answers to skills, install steps and a drafted design prompt
 │           ├── skill-catalog.json     machine copy of the skill library that the router reads
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
-│           └── render.mjs             screenshots at three widths plus measurements (uses an installed browser library)
+│           └── render.mjs             screenshots at three widths, still or moving, plus measurements (uses an installed browser library)
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
-│   ├── route-skills.test.mjs          router picks, install steps per host, drafted prompt, catalog matches the library
+│   ├── route-skills.test.mjs          router picks, the interview gate, install steps per host, drafted prompt, catalog matches the library
 │   ├── skill-structure.test.mjs       every reference and script the skill names exists inside the skill folder; frontmatter is valid
-│   ├── render.test.mjs                render script: usage, and screenshots or a clean exit 3 without a browser
+│   ├── render.test.mjs                render script: usage, screenshots, hidden text and movement, or a clean exit 3 without a browser
 │   └── fixtures/
 │       ├── reflex.html                page full of reflex patterns the scanner must catch
 │       ├── a11y.html                  page with accessibility floor problems and newer flourishes the scanner must catch
-│       ├── briefs/                    five interview answer sets the router is tested on
+│       ├── briefs/                    seven interview answer sets the router is tested on, two of them incomplete
+│       ├── motion-bad.html            GSAP and Unicorn Studio mistakes the scanner must catch
+│       ├── motion-good.html           the same page done right, which must pass
+│       ├── moving.html                a page that keeps moving and hides a line, which the render script must report
+│       ├── tailwind.tsx               small text, a gradient and an arrow written in Tailwind
 │       ├── clean.html                 page that must pass, including a design-reason waiver
 │       ├── quiet.html                 page that must pass: fragment links, fluid type with rem, replaced focus style
 │       ├── engineering.html           viewport-only type, transition all, unsized image, blocked paste, font in a custom property
@@ -185,15 +201,16 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 ## Status
 
 - **Milestone 1:** the universal design method and its research basis.
-- **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the two scripts.
+- **Milestone 2:** calibration against generated-page defaults, numeric taste rules, a landing-page reference, the required render-and-critique loop, and the first two scripts.
 - **Milestone 3:** an interaction and accessibility floor drawn from the guidance in eight open-source design systems and skills (GOV.UK Frontend, IBM Carbon, GitHub Primer, React Aria, Radix, Impeccable, Anthropic's skills), page modes, a stress pass, and seven new scanner checks. See docs/research/landscape.md.
 - **Milestone 4:** portfolio-specific experience guidance for personal sites and career portfolios, including evidence-first case studies, GTM/operations artifacts, motion guardrails, and recruiter usability checks.
-- **Milestone 5:** an interaction-craft reference (feedback timing, motion durations and easing, type-setting details, theme surfaces, forms, performance budgets, finish kit), composition and art-direction rules, WCAG 2.2 additions, a ninth rubric axis for interaction feel, references moved inside the skill folder so installs keep them, and fixes to both scripts: the render check now reads any CSS color format, blends transparency, flags text on images, really detects missing fonts, and reports small targets and console errors; the scanner now reads Tailwind and next/font and has four new checks. The render script's screenshot path still needs a first run on a machine with a browser.
+- **Milestone 5:** an interaction-craft reference (feedback timing, motion durations and easing, type-setting details, theme surfaces, forms, performance budgets, finish kit), composition and art-direction rules, WCAG 2.2 additions, a ninth rubric axis for interaction feel, references moved inside the skill folder so installs keep them, and fixes to both scripts: the render check now reads any CSS color format, blends transparency, flags text on images, really detects missing fonts, and reports small targets and console errors; the scanner now reads Tailwind and next/font and has four new checks.
 - **Milestone 6:** a specialist skill library (canvas-design, gsap-skills, emil-design-eng and its siblings, threejs-skills, plus Anthropic frontend-design and Impeccable), each audited for license, commit, method, and conflicts, and a new step 3 that picks the best fit for the brief, audits it, and learns its method before any design work. A structure test now fails if the skill links to a file outside its folder. Every GitHub repository the skill mentions (design skills, design-system code, illustration) now lives in that one library file, with its license, review date, and when to pick it.
 - **Milestone 7:** the Map my design interview (step 0), modelled on Map my GTM: short rounds of questions saved to `design-brief.json`, a router that maps the answers to the best-fit skills in the library with install steps for Claude Code, claude.ai, or Codex, installs only after your yes, and drafts the design prompt the rest of the workflow follows. Seven router tests.
 - **Milestone 8:** the interview is a hard gate. SKILL.md opens with the rule: ask, wait for the person's answers, never fill them in. Each answer is marked in the brief as said by the person, confirmed by them, or "pick for me"; the router refuses to pick skills or draft a prompt until all 14 required questions are answered, and `--check` lists the ones still open. Tests fail if the gate or the question list goes missing.
 - **Milestone 9:** an always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop), listed first for every brief with when to apply each and what it needs, on top of which the router picks up to three more. Kitchen UI (dqnamo.com/lab) is in the core set as a reference studied for every brief: it publishes no source, package or license, so it cannot be installed.
 - **Milestone 10:** the install step also lists every other installable skill with a one-line description; `--add id,id` puts the ones you pick into the install list with their steps. Read-only repositories are never offered.
+- **Milestone 11:** three tools with a fixed job: Godly is browsed before any design direction, GSAP joins the core set for animation, and Unicorn Studio makes interactive graphics, with a new reference (motion-and-graphics.md) whose code was run in Chrome. An audit in the same round fixed the problems it found: the interview gate did nothing, and so seemed passed, when the installer linked the skill folder instead of copying it; the add list offered a skill that replaced this one; four repositories were installed without naming the skill; full-page screenshots left lazy images and scroll reveals blank; the gate accepted empty answers and ignored mistyped ones; one gallery link led to a gambling site; and two tests failed on Windows. The tests now run on Linux, macOS and Windows for every push. See docs/research/landscape.md.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

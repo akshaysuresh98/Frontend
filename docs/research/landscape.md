@@ -41,7 +41,7 @@ A landing page made with the first version of this skill scored as generic in re
 | [Hallmark](https://github.com/nutlope/hallmark) (MIT) | Gates in tiers (floor, reflex, finish), the hero built and reviewed alone first, a fresh reviewer with the final word, checks at several widths. | Floor, reflex, and craft tiers in the scanner; first screen built and rendered alone; fresh critic with only screenshots. No code copied. |
 | [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | Deterministic detectors for generated tells, run before the agent reports done; findings ranked P0 to P3. | A small, original, dependency-free scanner run every round; P0 to P3 levels kept. |
 | [Vision-guided iterative refinement for frontend code generation](https://iclr.cc/virtual/2026/10018663) (ICLR 2026) | A vision model critiquing the rendered page and guiding revisions improved results by up to 17.8 percent over three refinement cycles. | Required render-critique-fix loop, three rounds by default. |
-| [Rubric Labs, "Can polish be automated?"](https://website-5gezgaldj-rubriclabs.vercel.app/blog/iterative-improvement) | A build and critique loop with a 1 to 5 visual rubric (hierarchy, contrast, spacing, genericness) and a stop rule when gains flatten. | Eight-axis 1 to 5 rubric with a pass bar and a three-round stop. |
+| Rubric Labs, "Can polish be automated?" (the page read then is gone; the closest current post is ["Autonomous Iteration"](https://rubriclabs.com/blog/autonomous-iteration)) | A build and critique loop with a 1 to 5 visual rubric (hierarchy, contrast, spacing, genericness) and a stop rule when gains flatten. | Eight-axis 1 to 5 rubric with a pass bar and a three-round stop. |
 | [SaaSFrame, landing page trends 2026](https://www.saasframe.io/blog/10-saas-landing-page-trends-for-2026-with-real-examples) | Current strong product pages show the real interface or an interactive demo in the first screen, keep navigation short, and favour specific proof. | Landing-page reference with a first-screen test (claim, one proof, one action). |
 
 The numeric type rules (measure, leading, scale) follow long-standing book typography practice; contrast thresholds follow WCAG 2.x. They are stated here as defaults with reasons, not copied from any source.
@@ -95,3 +95,35 @@ The owner asked for four specialist skills (shown in a design creator's Instagra
 | threejs-skills | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills), MIT | commit 0e18186 (2026-10-19) |
 
 What changed: skills/frontend-design/references/skill-library.md records each skill's method in this skill's own words, when to pick it, and where it conflicts with this skill (for example canvas-design's bundled fonts include reflex faces, and gsap-skills recommends GSAP for any animation request where this skill prefers CSS first). SKILL.md gained step 3: pick, audit, learn, then apply. No text or files from these repositories were copied or bundled.
+
+## Sixth review: inspiration, animation, interactive graphics, and an audit (2026-12-22)
+
+The owner asked for three tools, each with one job: Godly for inspiration before a design direction is set, Unicorn Studio for interactive graphics, and GSAP for animation. The owner then asked for an audit of the whole repository.
+
+| Source | What it showed | What this toolkit now does, in its own words |
+| --- | --- | --- |
+| [Godly](https://godly.design) | A curated gallery of current websites with separate pages for heroes, calls to action, footers, apps, and logos. Every page also has a text version at the same address plus `.md`, so an agent without a browser can read it. The older godly.website leads to a different site. | Step 4 starts there, before any direction; how to use it is at the top of reference-sites.md. |
+| [GSAP](https://gsap.com) 3.15.1, its [standard license](https://gsap.com/community/standard-license/) and [greensock/gsap-skills](https://github.com/greensock/gsap-skills) (MIT, commit aed9cfd) | Every plugin is free, for commercial sites too. The one use the license rules out is a no-code animation tool that competes with Webflow. | GSAP joins the core set. CSS keeps hover, press, and focus. |
+| [Unicorn Studio](https://www.unicorn.studio) 2.6.6: its documentation, [runtime guide for agents](https://www.unicorn.studio/unicornstudio-llms.txt), terms, pricing, and [component package](https://github.com/hiunicornstudio/unicornstudio) (MIT, commit 590040d) | Scenes are designed in the person's own account and placed with an embed ID. Agents connect through its MCP server after the person signs in. The runtime is proprietary and only for its own scenes; free scenes carry a mark, and commercial sites need the paid plan. | A tool the router offers, never an install. Its setup appears only when the brief asks for an interactive graphic, and it waits for its own yes. |
+
+Measured in Chrome for this review, because the documentation does not say or says it only in part:
+
+- A Unicorn Studio scene keeps moving when the visitor has asked for reduced motion. Paused, it shows its first frame.
+- Text faded in with GSAP's `autoAlpha` cannot be reached with the Tab key until it appears. With `opacity` it can, and reaching it makes it appear.
+- A ScrollTrigger start of `top 75%` near the end of a page never fires, so the content stays invisible. `clamp()` fixes it when the trigger is created while the page loads; created later, it also needs `ScrollTrigger.refresh()`.
+- Compressed sizes: GSAP core 28 KB, ScrollTrigger 18 KB, SplitText 4 KB, the Unicorn Studio runtime 64 KB.
+
+A community skill for Unicorn Studio (in [MengTo/Skills](https://github.com/MengTo/Skills), MIT) was read and not added: it covers embedding but not reduced motion, a fallback, or the license.
+
+Errors found by the audit and fixed in the same round:
+
+- The router did nothing when its folder was reached through a link, and exited as if all was well, so the interview gate seemed passed. The skills installer links the folder for Claude Code when it installs for more than one agent. The router now compares real paths, and a test runs it through a link.
+- The router offered Anthropic's frontend-design skill for install. It has the same name as this one, so installing it replaced this skill's files. It is now read-only, and a test keeps any skill with that name out.
+- Four repositories had no skill names, so their install command added every skill in the repository (seven, in one case). All now install by name.
+- The interview gate accepted empty answers marked as the person's own, dropped choices made after "pick for me", and ignored values it did not know, such as a mistyped motion level or host. It also turned addresses into lower case, which breaks some links, and read "no" to posters as a yes.
+- render.mjs took the full-page screenshot without scrolling, so lazy images and scroll reveals were blank while the report said there were no problems. It now scrolls first, reports text that never appeared and movement under reduced motion, and has a `--motion` run.
+- slop-scan.mjs missed Tailwind's bracketed text sizes and purple-to-blue gradients, and arrows inside a nested element. It counted screen-reader text in a headline as a visual accent.
+- taste-rules.md said to ease in when something leaves; interaction-craft.md said never to. Both now say ease out.
+- 83 links were opened. Prettyfolio now leads to a gambling site and two portfolios are offline, so all three were removed. Bestfolios and React Aria have new addresses.
+- Vercel's Web Interface Guidelines now has a license (MIT). It is a checklist rather than a skill, so it stays read-only.
+- Two tests failed on Windows because of path and line-ending differences. The files now have one line ending everywhere, and the tests run on three systems.

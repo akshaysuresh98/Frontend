@@ -14,6 +14,16 @@ The skill is a universal design methodology. Keep it useful across coding agents
 - Treat existing project behavior, content, and design systems as constraints unless the user requests a change.
 - Do not add third-party code, images, rules, datasets, or distinctive text without reviewing the exact source, license, dependency, and attribution requirements.
 - Record upstream sources and review dates for any future research-driven guidance.
+- Run code samples in a browser before adding them, with reduced motion on and off. The samples in references/motion-and-graphics.md must also pass scripts/slop-scan.mjs, which a test checks.
+- Never list a skill named `frontend-design` as installable: it would replace this one. Give the exact skill names for every installable repository.
+
+## Tests
+
+```
+node --test tests/*.test.mjs
+```
+
+They need Node 18 or later and nothing else. The screenshot tests use Chrome or Edge when `playwright-core` or Puppeteer is installed, and otherwise check that the script stops cleanly. GitHub runs all of them on Linux, macOS, and Windows for every push and pull request, so keep paths and line endings portable.
 
 ## Changes to the methodology
 

@@ -1,0 +1,2 @@
+# The same line endings on every machine: tests, installers and agents read these files as text.
+* text=auto eol=lf

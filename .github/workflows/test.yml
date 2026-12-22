@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 26]
+        include:
+          # The oldest version the scripts promise to support.
+          - os: ubuntu-latest
+            node: 18
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      # The skill never installs a browser library itself. The screenshot tests use this one with the Chrome or
+      # Edge already on the machine.
+      - name: Install a browser library for the screenshot tests
+        run: npm install -g playwright-core
+      - name: Run the tests
+        shell: bash
+        run: node --test tests/*.test.mjs
