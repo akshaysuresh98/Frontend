@@ -111,8 +111,9 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
-- **Core set:** the five repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop), each with when to apply it and what it needs.
+- **Core set:** the five repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop), each with when to apply it and what it needs, plus Kitchen UI (dqnamo.com/lab), which is studied for every brief but cannot be installed.
 - **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
+- **Other skills you can add:** every other installable skill in the library, one line each on what it does. Show this list at the install step; any the person picks go in with `--add id,id` and get their install steps.
 - **Read for patterns only:** design-system code and repositories without a confirmed license. These are never installed.
 - **Considered, not picked:** what scored too low, so the person can ask for one anyway.
 - **The design prompt:** written to `design-prompt.md`, built from the answers, the picked skills, and this skill's workflow.
@@ -121,7 +122,7 @@ If Node is not available, apply the same logic by hand from the picking table in
 
 ## Install, with the person's yes
 
-Installing a skill adds someone else's instructions to the person's agent, so it always waits for their yes. Show the whole list, the core set and the picks (name, repository, license, why it fits), and ask once whether to install them all. Installing the core set's own tools (the Astryx CLI, a 21st.dev sign-in) is a separate step: say what each needs and ask before doing it.
+Installing a skill adds someone else's instructions to the person's agent, so it always waits for their yes. Show the whole list in this order: the core set, the picks for this brief (name, repository, license, why it fits), then the other skills they can add, one line each. Ask once: install these, and add any others? Run the router again with `--add` for the ones they pick, then install the full list after their yes. Repositories marked read-only are never offered for install. Installing the core set's own tools (the Astryx CLI, a 21st.dev sign-in) is a separate step: say what each needs and ask before doing it.
 
 - **Claude Code (terminal or desktop):** after the yes, run the printed commands, for example `npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code`. They install into the project's `.claude/skills/`; add `--global` to the router (or `-g` to each command) to install for every project. If a new skill does not show up, start a new session.
 - **Codex:** the router prints `git clone` and copy commands into `~/.agents/skills/`.

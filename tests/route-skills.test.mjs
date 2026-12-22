@@ -74,7 +74,8 @@ test('every repository in the catalog is listed in references/skill-library.md, 
   const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   const library = readFileSync(join(scripts, '..', 'references', 'skill-library.md'), 'utf8');
   const inLibrary = new Set([...library.matchAll(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_-]+)/g)].map((m) => m[1].toLowerCase()));
-  const inCatalog = new Set(catalog.entries.map((e) => e.repo.toLowerCase()));
+  const inCatalog = new Set(catalog.entries.filter((e) => e.repo).map((e) => e.repo.toLowerCase()));
+  for (const e of catalog.entries.filter((x) => !x.repo)) assert.ok(library.includes(e.url), `${e.url} missing from skill-library.md`);
   for (const repo of inCatalog) assert.ok(inLibrary.has(repo), `${repo} missing from skill-library.md`);
   for (const repo of inLibrary) assert.ok(inCatalog.has(repo), `${repo} missing from skill-catalog.json`);
 });
@@ -137,13 +138,41 @@ test('core installs carry when to apply them, what they need, and the right Clau
   assert.match(r.prompt, /Core set \(always installed/);
 });
 
-test('names with no clear source are reported, never installed', () => {
-  const r = run('poster.json');
-  const asked = r.unresolved.map((u) => u.asked);
-  assert.deepEqual(asked, ['Kitchen UI', 'after code']);
-  for (const i of r.installs) assert.ok(!/kitchen|after.?code/i.test(`${i.id} ${i.name}`));
+test('Kitchen UI is a core reference for every brief: listed and studied, never installed', () => {
+  for (const f of ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app']) {
+    const r = run(`${f}.json`);
+    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://www.dqnamo.com/lab'], f);
+    assert.ok(!r.installs.some((i) => /kitchen/i.test(`${i.id} ${i.name}`)), f);
+    assert.match(r.prompt, /dqnamo\.com\/lab: always studied, never installed or copied/);
+    assert.deepEqual(r.unresolved, []);
+  }
   const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   assert.deepEqual(catalog.coreSet, CORE);
   assert.deepEqual(catalog.entries.filter((e) => e.core).map((e) => e.id).sort(), [...CORE].sort());
   assert.ok(catalog.entries.filter((e) => e.core).every((e) => e.installable && e.license !== 'unknown'));
+});
+
+// The install step also offers every other installable skill, with what it does, to add on request.
+test('other installable skills are listed with a description; read-only repos never appear among them', () => {
+  const r = run('plain-landing.json');
+  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
+  const installable = catalog.entries.filter((e) => e.installable).map((e) => e.id).sort();
+  const listed = [...r.installs.map((i) => i.id), ...r.others.map((o) => o.id)].sort();
+  assert.deepEqual(listed, installable, 'every installable skill is either installed or offered');
+  for (const o of r.others) {
+    assert.ok(o.for && o.for.length > 10, `${o.id} has a description`);
+    assert.ok(o.steps.length > 0, `${o.id} has install steps ready`);
+  }
+  const readOnly = new Set(catalog.entries.filter((e) => !e.installable).map((e) => e.id));
+  assert.ok(!r.others.some((o) => readOnly.has(o.id)));
+});
+
+test('a skill the person adds gets its install steps; a read-only or unknown id is refused', () => {
+  const r = run('plain-landing.json', '--host', 'claude-code', '--add', 'canvas-design,carbon,nope');
+  const added = r.installs.find((i) => i.id === 'canvas-design');
+  assert.ok(added && added.chosen);
+  assert.deepEqual(added.steps, ['npx skills add anthropics/skills --skill canvas-design -a claude-code']);
+  assert.deepEqual(r.unknownAdds, ['carbon', 'nope']);
+  assert.ok(!r.others.some((o) => o.id === 'canvas-design'));
+  assert.match(r.prompt, /Skills the person chose to add/);
 });

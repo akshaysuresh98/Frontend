@@ -16,10 +16,9 @@ The owner of this skill chose five skill repositories to install for every brief
 | Hairline | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline), MIT | `hairline-create`, `hairline-adopt` | a small interactive line illustration, or an SVG turned into one | the `@lucasmarkes/hairline` package in the page |
 | Unslop | [heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0 | `unslop` | any existing or generated screen that looks generic | credit Unslop if its text is adapted |
 
-Names asked for but not matched yet (checked 2026-12-22, never installed until the owner says which project they mean):
+One more page is in the core set but cannot be installed:
 
-- **Kitchen UI:** no project by that name found. The closest is a skill called `kitchen-sink-design-system` in baphomet480/claude-skills, which is a different name and was not audited.
-- **after code:** no skill or tool by that name found.
+- **Kitchen UI** ([dqnamo.com/lab](https://www.dqnamo.com/lab), by dqnamo; read 2026-12-22): 17 interaction studies, such as a tactile button, hold to confirm, a receipt printer, a detent knob, scramble text and contactless payment. The page shows demos and short usage snippets only: no source code, no package or registry to install from, and no license. So it is listed for every brief as a reference to study. Before designing interactive details, look at the studies that match the brief and describe in your own words how each one answers touch and motion; never copy its code, assets or look. If the author publishes the source with a license, it can move into the installed set.
 
 ## How to pick
 

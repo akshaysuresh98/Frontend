@@ -1,5 +1,5 @@
 {
-  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
+  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. unresolved lists names the owner asked for that have no clear source yet; they are never installed. coreReference: true marks a page in the owner's core set that cannot be installed (no source, package or license); it is listed for every brief as a reference to study, never copied.",
   "reviewed": "2026-12-22",
   "entries": [
     {
@@ -294,6 +294,19 @@
       ],
       "requires": "figures run on the @lucasmarkes/hairline package",
       "apply": "use when the page needs a small interactive line illustration or an SVG turned into one"
+    },
+    {
+      "id": "kitchen-ui",
+      "name": "Kitchen UI (dqnamo lab)",
+      "repo": null,
+      "url": "https://www.dqnamo.com/lab",
+      "license": "none published",
+      "installable": false,
+      "coreReference": true,
+      "audited": "page read 2026-12-22",
+      "for": "17 interaction studies (tactile button, hold to confirm, receipt printer, detent knob, scramble text and more) by dqnamo",
+      "apply": "study how each component answers touch and motion before designing interactive details; describe what it does in your own words, never copy its code or look",
+      "requires": "nothing to install: the page shows demos and usage snippets only, with no source code, package, registry or license"
     }
   ],
   "coreSet": [
@@ -303,20 +316,8 @@
     "hairline",
     "unslop"
   ],
-  "unresolved": [
-    {
-      "asked": "Kitchen UI",
-      "status": "no clear match",
-      "candidates": [
-        "kitchen-sink-design-system skill in baphomet480/claude-skills (different name; not audited)"
-      ],
-      "checked": "2026-12-22"
-    },
-    {
-      "asked": "after code",
-      "status": "no match found",
-      "candidates": [],
-      "checked": "2026-12-22"
-    }
+  "unresolved": [],
+  "coreReferences": [
+    "kitchen-ui"
   ]
 }

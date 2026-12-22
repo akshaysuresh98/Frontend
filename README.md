@@ -23,7 +23,7 @@ npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
 
 Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
 
-To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop) plus up to three skills picked for the brief, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, plus Kitchen UI as a page to study) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
 
 Or ask for design work as you normally would, for example:
 
@@ -107,7 +107,7 @@ floor 1 · reflex 10 · craft 1 · waived 0
 ### route-skills.mjs: the Map my design router
 
 ```
-node skills/frontend-design/scripts/route-skills.mjs design-brief.json [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]
+node skills/frontend-design/scripts/route-skills.mjs design-brief.json [--check] [--host claude-code|claude-ai|codex] [--global] [--add id,id] [--prompt-out design-prompt.md] [--json]
 ```
 
 It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints at most three skills to install (with the reason, license, audit date, and exact install steps for the host), the repositories to read for patterns only, and a design prompt drafted from the answers. For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
@@ -192,7 +192,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 6:** a specialist skill library (canvas-design, gsap-skills, emil-design-eng and its siblings, threejs-skills, plus Anthropic frontend-design and Impeccable), each audited for license, commit, method, and conflicts, and a new step 3 that picks the best fit for the brief, audits it, and learns its method before any design work. A structure test now fails if the skill links to a file outside its folder. Every GitHub repository the skill mentions (design skills, design-system code, illustration) now lives in that one library file, with its license, review date, and when to pick it.
 - **Milestone 7:** the Map my design interview (step 0), modelled on Map my GTM: short rounds of questions saved to `design-brief.json`, a router that maps the answers to the best-fit skills in the library with install steps for Claude Code, claude.ai, or Codex, installs only after your yes, and drafts the design prompt the rest of the workflow follows. Seven router tests.
 - **Milestone 8:** the interview is a hard gate. SKILL.md opens with the rule: ask, wait for the person's answers, never fill them in. Each answer is marked in the brief as said by the person, confirmed by them, or "pick for me"; the router refuses to pick skills or draft a prompt until all 14 required questions are answered, and `--check` lists the ones still open. Tests fail if the gate or the question list goes missing.
-- **Milestone 9:** an always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop), listed first for every brief with when to apply each and what it needs, on top of which the router picks up to three more. Kitchen UI and "after code" have no clear source yet and are reported, not installed.
+- **Milestone 9:** an always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop), listed first for every brief with when to apply each and what it needs, on top of which the router picks up to three more. Kitchen UI (dqnamo.com/lab) is in the core set as a reference studied for every brief: it publishes no source, package or license, so it cannot be installed.
+- **Milestone 10:** the install step also lists every other installable skill with a one-line description; `--add id,id` puts the ones you pick into the install list with their steps. Read-only repositories are never offered.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

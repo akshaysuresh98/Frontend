@@ -4,7 +4,10 @@
 //
 // Usage:
 //   node route-skills.mjs <design-brief.json> [--host claude-code|claude-ai|codex] [--global]
-//                         [--prompt-out design-prompt.md] [--json]
+//                         [--add id,id] [--prompt-out design-prompt.md] [--json]
+//
+// The output also lists every other installable skill in the library with one line on what it does, so the
+// person can add any of them; --add with their ids puts the chosen ones in the install list with their steps.
 //
 // The brief is the JSON the interview writes (see references/design-interview.md for every field).
 //
@@ -174,7 +177,7 @@ const describe = (entry, r, h, global) => ({
   steps: installSteps(entry, r.skills, h, global),
 });
 
-export function pick(brief, { host, global = false } = {}) {
+export function pick(brief, { host, global = false, add = [] } = {}) {
   const b = normalize(brief);
   const h = host || b.host;
   const ranked = score(b);
@@ -193,8 +196,20 @@ export function pick(brief, { host, global = false } = {}) {
     installs.push(describe(entry, r, h, global));
     picked++;
   }
+  // Skills the person chose to add from the list of other available skills.
+  const unknownAdds = [];
+  for (const id of add.map((x) => String(x).trim()).filter(Boolean)) {
+    const entry = catalog.entries.find((e) => e.id === id);
+    if (!entry || !entry.installable) { unknownAdds.push(id); continue; }
+    if (installs.some((i) => i.id === id)) continue;
+    installs.push({ ...describe(entry, { id, score: 0, reasons: ['you chose to add it'], skills: entry.skills || [] }, h, global), chosen: true });
+  }
+  // Every other installable skill, with what it does, so the person can choose more.
+  const others = catalog.entries.filter((e) => e.installable && !installs.some((i) => i.id === e.id))
+    .map((e) => ({ id: e.id, name: e.name, repo: e.repo, license: e.license, for: e.for, needsAccount: Boolean(e.needsAccount), steps: installSteps(e, e.skills || [], h, global) }));
   const considered = ranked.filter((r) => !installs.some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
-  return { host: h, installs, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
+  const coreReferences = catalog.entries.filter((e) => e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
+  return { host: h, installs, others, unknownAdds, coreReferences, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
 }
 
 export function draftPrompt(brief, result) {
@@ -202,7 +217,8 @@ export function draftPrompt(brief, result) {
   const line = (label, v) => (v && String(v).trim() ? `- ${label}: ${String(v).trim()}` : null);
   const unknown = (v) => (v && String(v).trim() && !/^(unsure|not sure|unknown)$/i.test(String(v).trim()) ? v : 'not decided; propose one and say why');
   const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${i.apply ? `Apply it here only if it fits: ${i.apply}.` : ''}`.trim());
-  const picked = result.installs.filter((i) => !i.core);
+  const picked = result.installs.filter((i) => !i.core && !i.chosen);
+  const chosen = result.installs.filter((i) => i.chosen);
   const skills = picked.length
     ? picked.map((i) => `- ${i.name}, from ${i.repo}: ${i.reasons[0]}. Audit it and write its method before planning.`)
     : ['- None beyond the core set. This brief is covered by the frontend-design skill and the core set.'];
@@ -240,9 +256,11 @@ export function draftPrompt(brief, result) {
     '',
     '## Core set (always installed; the frontend-design skill stays in charge of the process)',
     ...coreLines,
+    ...(result.coreReferences || []).map((r) => `- ${r.name}, ${r.url}: always studied, never installed or copied. ${r.apply}.`),
     '',
     '## Specialist skills picked for this brief (learn first, step 3)',
     ...skills,
+    ...(chosen.length ? ['', '## Skills the person chose to add', ...chosen.map((i) => `- ${i.name}, from ${i.repo}: ${i.for || 'added by the person'}. Audit it before using it.`)] : []),
     ...(reads.length ? ['', '## Read for patterns, do not install', ...reads] : []),
     '',
     '## How to work',
@@ -273,23 +291,30 @@ function main() {
     }
     process.exit(missing.length ? 4 : 0);
   }
-  const result = pick(brief, { host: opt('--host'), global: args.includes('--global') });
+  const result = pick(brief, { host: opt('--host'), global: args.includes('--global'), add: (opt('--add') || '').split(',') });
   const prompt = draftPrompt(brief, result);
   if (opt('--prompt-out')) writeFileSync(opt('--prompt-out'), prompt);
   if (args.includes('--json')) { console.log(JSON.stringify({ ...result, prompt }, null, 2)); return; }
 
   const nCore = result.installs.filter((i) => i.core).length;
-  console.log(`Skills to install for ${result.host}: ${nCore} in your core set, ${result.installs.length - nCore} picked for this brief. Ask once for the whole list before running anything.`);
+  const nChosen = result.installs.filter((i) => i.chosen).length;
+  console.log(`Skills to install for ${result.host}: ${nCore} in your core set, ${result.installs.length - nCore - nChosen} picked for this brief${nChosen ? `, ${nChosen} you added` : ''}. Ask once for the whole list before running anything.`);
   for (const i of result.installs) {
-    console.log(`\n  ${i.core ? '[core] ' : ''}${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
+    console.log(`\n  ${i.core ? '[core] ' : i.chosen ? '[added] ' : ''}${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
     console.log(`  why: ${i.reasons.join('; ')}`);
     if (i.apply) console.log(`  apply when: ${i.apply}`);
     if (i.requires) console.log(`  needs: ${i.requires}`);
     if (i.needsAccount) console.log('  note: needs an account with its service; the person signs in themselves');
     for (const s of i.steps) console.log(`    ${s}`);
   }
+  if (result.unknownAdds.length) console.log(`\nCould not add (not an installable skill in the library): ${result.unknownAdds.join(', ')}`);
+  if (result.others.length) {
+    console.log('\nOther skills you can add (show these, then rerun with --add id,id for any the person picks):');
+    for (const o of result.others) console.log(`  ${o.id.padEnd(26)} ${o.for}${o.needsAccount ? ' (needs an account)' : ''}`);
+  }
+  for (const r of result.coreReferences) console.log(`\n  [core reference] ${r.name}  ${r.url}\n  apply when: ${r.apply}\n  needs: ${r.requires}`);
   if (result.readOnly.length) {
-    console.log('\nRead for patterns only (not installed):');
+    console.log('\nRead for patterns only (not installable, never installed):');
     for (const r of result.readOnly) console.log(`  ${r.name}  https://github.com/${r.repo}  ${r.for}`);
   }
   for (const u of result.unresolved) console.log(`\nNot installed, no clear source: "${u.asked}" (${u.status}${u.candidates.length ? `; closest: ${u.candidates.join(', ')}` : ''}). Ask the person which project they mean.`);
