@@ -41,6 +41,8 @@ Generated pages currently collapse into a few looks, whatever the subject. Each 
 - A dark band alternating with a light band for rhythm alone.
 - The hero-metric template: one giant number, a small label under it, and three supporting stats in a row, standing in for proof the product has not shown.
 - A modal for something that could happen in place (an edit, a short form, a confirmation of a reversible step).
+- A soft gradient, aurora, or fluid drifting behind the headline. A live graphic shows something about the subject, or it stays out.
+- The same fade and rise on every section as it scrolls into view. (`reveal-everything`)
 
 How to use this list: run the scan, read every reflex finding, and for each one either remove it or write a reason that a sceptical art director would accept. "It looks premium" is not a reason. "The product prints boarding passes, so the page borrows the pass's caps codes" is.
 
@@ -173,11 +175,11 @@ After: "Patients pick a time; we match them to the right clinician and confirm o
 ## 8. Motion
 
 - One orchestrated moment per page at most (a first-load sequence or one reveal that shows how the product works). Not fade-and-rise on every section.
-- Motion that answers an action (open, expand, confirm, drag) is welcome. Keep it short and in proportion to the distance moved: about 100 to 160 ms for small changes (hover, toggle, checkbox), 150 to 250 ms for menus, panels, and dialogs, and up to about 400 ms for a large expressive move. Ease out (a fast start that settles) for entering, ease in for leaving, and keep it interruptible.
+- Motion that answers an action (open, expand, confirm, drag) is welcome. Keep it short and in proportion to the distance moved: about 100 to 160 ms for small changes (hover, toggle, checkbox), 150 to 250 ms for menus and small panels, and 200 to 400 ms for dialogs, drawers, and large moves. Ease out (a fast start that settles) for both entering and leaving, and keep it interruptible.
 - Task motion stays quiet and quick so work is not slowed. Expressive motion is for the rare moment that should be noticed, such as a first load or a finished milestone.
 - Move what triggered the change: a menu grows from its button, a panel slides from its edge.
 - Respect `prefers-reduced-motion`: keep state changes, drop the travel.
-- Easing curves, how often a thing should animate, performance rules, and how to review motion are in references/interaction-craft.md section 2.
+- Easing curves, how often a thing should animate, performance rules, and how to review motion are in references/interaction-craft.md section 2. The tools (GSAP for animation, Unicorn Studio for interactive graphics) and tested code are in references/motion-and-graphics.md.
 
 ## 9. Interaction and accessibility
 

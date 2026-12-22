@@ -73,7 +73,7 @@ Motion should reveal hierarchy, connect related information, show state, or make
 - Avoid mandatory intro loaders, scroll hijacking, cursor-only controls, perpetual motion, and transitions that block navigation.
 - Support prefers-reduced-motion; reduce or remove nonessential movement, parallax, and autoplay.
 - Every interactive affordance must work with keyboard and touch, expose focus, and have a meaningful accessible name.
-- Test motion at mobile widths and on lower-powered devices; avoid large continuous WebGL scenes unless they materially improve understanding and have a static fallback.
+- Test motion at mobile widths and on lower-powered devices; avoid large continuous WebGL scenes unless they materially improve understanding and have a static fallback. Animation uses GSAP and interactive graphics use Unicorn Studio, as references/motion-and-graphics.md describes.
 
 ## 6. Recruiter and hiring-manager usability
 

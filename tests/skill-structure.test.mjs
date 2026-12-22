@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const skill = join(here, '..', 'skills', 'frontend-design');
@@ -14,7 +14,7 @@ test('every reference and script the skill names exists inside the skill folder'
   const missing = [];
   for (const doc of docs) {
     for (const m of readFileSync(doc, 'utf8').matchAll(/\b((?:references|scripts)\/[a-z0-9-]+\.(?:md|mjs))\b/g)) {
-      if (!existsSync(join(skill, m[1]))) missing.push(`${m[1]} (named in ${doc.split('/').pop()})`);
+      if (!existsSync(join(skill, m[1]))) missing.push(`${m[1]} (named in ${basename(doc)})`);
     }
   }
   assert.deepEqual(missing, []);
@@ -30,12 +30,25 @@ test('the skill does not point outside its folder', () => {
 
 test('frontmatter is valid', () => {
   const text = readFileSync(join(skill, 'SKILL.md'), 'utf8');
-  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   assert.ok(fm, 'SKILL.md starts with frontmatter');
   const name = fm[1].match(/^name:\s*(.+)$/m)?.[1].trim();
   const description = fm[1].match(/^description:\s*(.+)$/m)?.[1].trim();
   assert.equal(name, 'frontend-design', 'name matches the folder');
   assert.ok(description && description.length <= 1024, 'description is present and at most 1024 characters');
+});
+
+test('every reference file is listed in SKILL.md', () => {
+  const listed = readFileSync(join(skill, 'SKILL.md'), 'utf8').split('## Reference files')[1];
+  for (const f of readdirSync(join(skill, 'references'))) assert.ok(listed.includes(`references/${f}`), `${f} is not in the reference list`);
+});
+
+test('the workflow sends the agent to Godly before it writes a direction, and names the two motion tools', () => {
+  const text = readFileSync(join(skill, 'SKILL.md'), 'utf8');
+  const workflow = text.slice(text.indexOf('## Workflow'));
+  const godly = workflow.indexOf('](https://godly.design)');
+  assert.ok(godly > 0 && godly < workflow.indexOf('### 5. Write the design plan'), 'Godly comes before the design plan');
+  for (const must of ['GSAP', 'Unicorn Studio', 'references/motion-and-graphics.md', '--motion']) assert.ok(workflow.includes(must), must);
 });
 
 test('SKILL.md opens with the interview gate, before the workflow', () => {

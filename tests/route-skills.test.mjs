@@ -3,9 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, existsSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -14,13 +14,25 @@ const router = join(scripts, 'route-skills.mjs');
 const run = (brief, ...extra) => JSON.parse(execFileSync('node', [router, join(here, 'fixtures', 'briefs', brief), '--json', ...extra]).toString());
 const picks = (r) => r.installs.filter((i) => !i.core);
 const ids = (r) => picks(r).map((i) => i.id);
-const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop'];
+const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop', 'gsap-skills'];
+const BRIEFS = ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app'];
+const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
+// A complete brief with some answers changed, run through the router.
+const variant = (changes, sources = {}, ...extra) => {
+  const file = join(mkdtempSync(join(tmpdir(), 'brief-')), 'design-brief.json');
+  const base = JSON.parse(readFileSync(join(here, 'fixtures', 'briefs', 'plain-landing.json'), 'utf8'));
+  writeFileSync(file, JSON.stringify({ ...base, ...changes, sources: { ...base.sources, ...sources } }));
+  const r = spawnSync('node', [router, file, '--json', ...extra], { encoding: 'utf8' });
+  return { status: r.status, stderr: r.stderr, out: r.stdout ? JSON.parse(r.stdout) : null };
+};
 
-test('a scroll-story SaaS site in Next.js gets GSAP with ScrollTrigger and the React adapter', () => {
+test('a scroll-story SaaS site in Next.js gets GSAP with ScrollTrigger and the React adapter, to learn first', () => {
   const r = run('scroll-story-next.json');
-  assert.equal(picks(r)[0].id, 'gsap-skills');
-  for (const s of ['gsap-core', 'gsap-scrolltrigger', 'gsap-react']) assert.ok(picks(r)[0].skills.includes(s), s);
-  assert.ok(picks(r)[0].steps.includes('npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code'));
+  const gsap = r.installs.find((i) => i.id === 'gsap-skills');
+  for (const s of ['gsap-core', 'gsap-scrolltrigger', 'gsap-react']) assert.ok(gsap.skills.includes(s), s);
+  assert.ok(!gsap.skills.includes('gsap-frameworks'), 'the Vue and Svelte adapter is no use in Next.js');
+  assert.ok(gsap.steps.includes('npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code'));
+  assert.match(r.prompt, /gsap-skills[^\n]*This brief needs it: the page tells its story through scroll\. Learn it first/i);
   assert.equal(r.houseStyle, true);
   assert.match(r.prompt, /saas-tech-style\.md/);
 });
@@ -53,9 +65,8 @@ test('a redesign gets the redesign reviewers; read-only and unlicensed repos are
   const r = run('redesign-app.json');
   assert.ok(ids(r).includes('impeccable'));
   assert.ok(r.installs.some((i) => i.id === 'unslop' && i.core));
-  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   const readOnlyRepos = new Set(catalog.entries.filter((e) => !e.installable).map((e) => e.id));
-  for (const f of ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app']) {
+  for (const f of BRIEFS) {
     for (const i of run(`${f}.json`).installs) assert.ok(!readOnlyRepos.has(i.id), `${i.id} is read-only`);
   }
   assert.ok(r.readOnly.some((e) => e.repo === 'radix-ui/primitives'));
@@ -64,14 +75,13 @@ test('a redesign gets the redesign reviewers; read-only and unlicensed repos are
 test('--global adds -g, and the prompt is written to a file with the answers in it', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'route-')), 'design-prompt.md');
   const r = run('scroll-story-next.json', '--global', '--prompt-out', out);
-  assert.ok(picks(r)[0].steps.every((s) => s.endsWith(' -g')));
+  assert.ok(r.installs.find((i) => i.id === 'gsap-skills').steps.every((s) => s.endsWith(' -g')));
   assert.ok(existsSync(out));
   const prompt = readFileSync(out, 'utf8');
   for (const want of ['Book a demo', 'RevOps leads', 'gsap-skills', 'Never invent']) assert.ok(prompt.includes(want), want);
 });
 
 test('every repository in the catalog is listed in references/skill-library.md, and back', () => {
-  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   const library = readFileSync(join(scripts, '..', 'references', 'skill-library.md'), 'utf8');
   const inLibrary = new Set([...library.matchAll(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_-]+)/g)].map((m) => m[1].toLowerCase()));
   const inCatalog = new Set(catalog.entries.filter((e) => e.repo).map((e) => e.repo.toLowerCase()));
@@ -107,16 +117,65 @@ test('--check passes a complete brief, and "pick-for-me" counts as an answer', (
 });
 
 test('the required questions in the router match the checklist in design-interview.md', async () => {
-  const { REQUIRED_QUESTIONS } = await import(router);
+  const { REQUIRED_QUESTIONS, VALUES } = await import(pathToFileURL(router).href);
   const doc = readFileSync(join(scripts, '..', 'references', 'design-interview.md'), 'utf8');
   const listed = [...doc.matchAll(/^- \[ \] `([a-zA-Z]+)`/gm)].map((m) => m[1]);
   assert.deepEqual(listed, REQUIRED_QUESTIONS.map((q) => q.field));
+  // The example brief shows the values the router accepts, and no others.
+  const example = JSON.parse(doc.match(/```json\r?\n([\s\S]*?)```/)[1]);
+  for (const [field, allowed] of Object.entries(VALUES)) {
+    assert.deepEqual(Array.isArray(example[field]) ? example[field] : example[field].split(' | '), allowed, field);
+  }
+});
+
+test('an empty answer is not an answer, except where "none" is one', () => {
+  const blank = variant({ subject: '', audience: '  ', primaryAction: '' }, { subject: 'user', audience: 'user', primaryAction: 'user' });
+  assert.equal(blank.status, 4);
+  assert.deepEqual(blank.out.unanswered.map((q) => q.field), ['subject', 'audience', 'primaryAction']);
+  assert.equal(variant({ proof: '', brand: '', mood: [], needs: [] }, { proof: 'user', brand: 'user', mood: 'user', needs: 'user' }).status, 0);
+});
+
+test('the gate also holds when the skill folder is a link, as installers create for several agents', () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'linked-')), 'frontend-design');
+  symlinkSync(join(scripts, '..'), link, 'junction');
+  const r = spawnSync('node', [join(link, 'scripts', 'route-skills.mjs'), join(here, 'fixtures', 'briefs', 'round-one-only.json'), '--check'], { encoding: 'utf8' });
+  assert.equal(r.status, 4, 'an unfinished interview must not look finished');
+  assert.match(r.stdout, /^STOP\./);
+});
+
+test('answers given in words are read as meant: none is empty, no is no, and addresses keep their case', () => {
+  const { status, out } = variant({ needs: ['none'], brand: 'None yet', proof: 'nothing', staticAssets: 'no', references: ['https://example.com/Work/AbC'] });
+  assert.equal(status, 0);
+  assert.ok(!out.installs.some((i) => i.id === 'canvas-design'), '"no" to posters is not a yes');
+  assert.match(out.prompt, /https:\/\/example\.com\/Work\/AbC/);
+  assert.match(out.prompt, /Proof that exists: none supplied/);
+  assert.doesNotMatch(out.prompt, /Must also handle|Brand that is fixed/);
+});
+
+test('the prompt asks for GSAP only as far as the answer on motion goes', () => {
+  const prompt = (motion) => variant({ motion }).out.prompt;
+  assert.doesNotMatch(prompt('none'), /motion-and-graphics\.md\)/);
+  assert.match(prompt('subtle'), /small transitions, in CSS\. Use GSAP only if/);
+  assert.match(prompt('rich'), /Then animate with GSAP/);
+});
+
+test('a value the router does not know stops the run and lists the ones it accepts', () => {
+  for (const [changes, extra] of [[{ motion: 'scrolly' }, []], [{ needs: ['froms'] }, []], [{}, ['--host', 'cursor']]]) {
+    const r = variant(changes, {}, ...extra);
+    assert.equal(r.status, 1, JSON.stringify(changes));
+    assert.match(r.stderr, /which is not one of: /);
+  }
+});
+
+test('"pick for me" keeps the choice and labels it, but never passes made-up proof or brand', () => {
+  const { out } = variant({ theme: 'dark', proof: '900 happy clinics', brand: 'Acme blue' }, { theme: 'pick-for-me', proof: 'pick-for-me', brand: 'pick-for-me' });
+  assert.match(out.prompt, /Theme: dark \(your pick: they said "pick for me"\)/);
+  assert.doesNotMatch(out.prompt, /900 happy clinics|Acme blue/);
 });
 
 // The owner's always-installed core set.
 test('the core set is listed for every brief and host, before the picks, and does not use up the three picks', () => {
-  const briefs = ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app'];
-  for (const f of briefs) for (const host of ['claude-code', 'claude-ai', 'codex']) {
+  for (const f of BRIEFS) for (const host of ['claude-code', 'claude-ai', 'codex']) {
     const r = run(`${f}.json`, '--host', host);
     const core = r.installs.filter((i) => i.core).map((i) => i.id);
     assert.deepEqual(core.sort(), [...CORE].sort(), `${f} on ${host}`);
@@ -138,24 +197,48 @@ test('core installs carry when to apply them, what they need, and the right Clau
   assert.match(r.prompt, /Core set \(always installed/);
 });
 
-test('Kitchen UI is a core reference for every brief: listed and studied, never installed', () => {
-  for (const f of ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app']) {
+test('Godly and Kitchen UI are core references for every brief: studied, never installed, Godly first', () => {
+  for (const f of BRIEFS) {
     const r = run(`${f}.json`);
-    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://www.dqnamo.com/lab'], f);
-    assert.ok(!r.installs.some((i) => /kitchen/i.test(`${i.id} ${i.name}`)), f);
-    assert.match(r.prompt, /dqnamo\.com\/lab: always studied, never installed or copied/);
+    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab'], f);
+    assert.ok(!r.installs.some((i) => /kitchen|godly/i.test(`${i.id} ${i.name}`)), f);
+    for (const site of [/godly\.design: always studied, never installed or copied/, /dqnamo\.com\/lab: always studied, never installed or copied/, /browse Godly .*only then write a direction/]) assert.match(r.prompt, site, f);
     assert.deepEqual(r.unresolved, []);
   }
-  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   assert.deepEqual(catalog.coreSet, CORE);
   assert.deepEqual(catalog.entries.filter((e) => e.core).map((e) => e.id).sort(), [...CORE].sort());
   assert.ok(catalog.entries.filter((e) => e.core).every((e) => e.installable && e.license !== 'unknown'));
 });
 
+test('Unicorn Studio is offered for interactive graphics, with its setup only when the brief asks for one', () => {
+  for (const f of BRIEFS) {
+    const r = run(`${f}.json`);
+    assert.deepEqual(r.coreTools.map((t) => [t.id, t.wanted]), [['unicorn-studio', false]], f);
+    assert.ok(![...r.installs, ...r.others].some((i) => i.id === 'unicorn-studio'), 'it is a tool, not a skill to install');
+  }
+  const { out } = variant({ needs: ['interactive-graphics'] }, {}, '--host', 'claude-code');
+  assert.equal(out.coreTools[0].wanted, true);
+  assert.match(out.coreTools[0].setup[0], /^claude mcp add --transport http unicorn-studio https:\/\/mcp\.unicorn\.studio\/mcp$/);
+  assert.match(out.coreTools[0].requires, /paid plan/);
+  assert.match(out.prompt, /Unicorn Studio, https:\/\/www\.unicorn\.studio: the brief asks for an interactive graphic, so make it there/);
+  assert.match(out.prompt, /ask before connecting/);
+});
+
+test('installing never wipes this skill or pulls in a whole repository', () => {
+  for (const e of catalog.entries.filter((x) => x.installable)) {
+    assert.ok(e.skillsPath && e.skills && e.skills.length, `${e.id} names its skills`);
+    // Two skills with one name share a folder, so the second install replaces the first.
+    assert.ok(!e.skills.includes('frontend-design'), `${e.id} would replace this skill`);
+  }
+  const everything = catalog.entries.filter((e) => e.installable && !e.core).map((e) => e.id).join(',');
+  for (const i of run('plain-landing.json', '--host', 'claude-code', '--add', everything).installs) {
+    for (const s of i.steps.filter((x) => x.startsWith('npx '))) assert.match(s, / --skill [a-z0-9-]+ -a claude-code$/, i.id);
+  }
+});
+
 // The install step also offers every other installable skill, with what it does, to add on request.
 test('other installable skills are listed with a description; read-only repos never appear among them', () => {
   const r = run('plain-landing.json');
-  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   const installable = catalog.entries.filter((e) => e.installable).map((e) => e.id).sort();
   const listed = [...r.installs.map((i) => i.id), ...r.others.map((o) => o.id)].sort();
   assert.deepEqual(listed, installable, 'every installable skill is either installed or offered');

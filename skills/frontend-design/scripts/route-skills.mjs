@@ -3,7 +3,7 @@
 // ready-to-run design prompt. Dependency-free; Node 18 or later.
 //
 // Usage:
-//   node route-skills.mjs <design-brief.json> [--host claude-code|claude-ai|codex] [--global]
+//   node route-skills.mjs <design-brief.json> [--check] [--host claude-code|claude-ai|codex] [--global]
 //                         [--add id,id] [--prompt-out design-prompt.md] [--json]
 //
 // The output also lists every other installable skill in the library with one line on what it does, so the
@@ -14,15 +14,18 @@
 // Hard gate: it refuses to pick skills or draft a prompt until every required question has a real answer
 // from the person. Each required field must be marked in the brief's "sources" object as "user" (they
 // said it), "confirmed" (found in the project or a URL, and they confirmed it), or "pick-for-me" (they
-// asked the agent to choose). A value the agent filled in on its own does not count. Missing answers end
-// the run with exit code 4 and the exact questions still to ask. --check lists them without routing.
+// asked the agent to choose). A value the agent filled in on its own does not count, and neither does an
+// empty one, except where "none" is a real answer. Missing answers end the run with exit code 4 and the exact
+// questions still to ask. --check lists them without routing. A value the router does not know (a typo, or
+// free text where it expects one of a list) ends the run with exit code 1 instead of being ignored.
 // Output: the owner's always-installed core set (catalog "core": true, listed for every brief whatever the
 // answers), then up to three more repositories picked from the answers, each with the reason it was picked and the
-// exact install steps for the host; repositories to read for patterns only (never installed); and a design
-// prompt drafted from the answers. It never installs anything itself: the agent shows the steps, asks the
-// person, and runs them only after a yes.
+// exact install steps for the host; the pages the owner always studies and the tools the owner chose;
+// repositories to read for patterns only (never installed); and a design prompt drafted from the answers. It
+// never installs or connects anything itself: the agent shows the steps, asks the person, and runs them only
+// after a yes.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,7 +35,7 @@ export const catalog = JSON.parse(readFileSync(join(here, 'skill-catalog.json'),
 // Every question the interview must ask, in order. A test checks this list against
 // references/design-interview.md, so the two cannot drift apart.
 export const REQUIRED_QUESTIONS = [
-  { field: 'deliverable', round: 1, question: 'What are we making: a landing page, a SaaS or product site, a portfolio, a web app screen, a dashboard, a component, a poster or social graphic, a redesign, or something else?' },
+  { field: 'deliverable', round: 1, question: 'What are we making: a landing page, a SaaS or product site, a portfolio, a web app screen, a dashboard, a component, a poster or social graphic, a redesign (of which of these?), or something else?' },
   { field: 'subject', round: 1, question: 'What is it about, in a sentence?' },
   { field: 'audience', round: 1, question: 'Who is it for, and what do they already know?' },
   { field: 'primaryAction', round: 1, question: 'What is the one thing a visitor should do?' },
@@ -45,19 +48,41 @@ export const REQUIRED_QUESTIONS = [
   { field: 'motion', round: 3, question: 'How much motion: none, subtle, rich, or a scroll story?' },
   { field: 'threeD', round: 3, question: 'Should there be 3D on the page: no, maybe, or yes?' },
   { field: 'staticAssets', round: 3, question: 'Do you also need static pieces: a poster, social graphics, or a sharing image?' },
-  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, live prototypes to compare, shadcn components? "Nothing else" is a fine answer.' },
+  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), live prototypes to compare, shadcn components? "Nothing else" is a fine answer.' },
 ];
 export const ANSWER_SOURCES = new Set(['user', 'confirmed', 'pick-for-me']);
 
+// "None" is a real answer to these, so they may be empty. Anywhere else an empty value is not an answer.
+const MAY_BE_EMPTY = new Set(['proof', 'brand', 'mood', 'needs']);
+const isBlank = (v) => (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length);
+const sourceOf = (brief, field) => String((brief && brief.sources && brief.sources[field]) || '').toLowerCase();
+
 // Which required questions still lack a real answer from the person.
 export function unanswered(brief) {
-  const sources = (brief && typeof brief.sources === 'object' && brief.sources) || {};
   return REQUIRED_QUESTIONS.filter(({ field }) => {
-    const src = String(sources[field] || '').toLowerCase();
+    const src = sourceOf(brief, field);
     if (!ANSWER_SOURCES.has(src)) return true;
     if (src === 'pick-for-me') return false;
-    return !(field in brief) || brief[field] === null || brief[field] === undefined;
+    const value = brief[field];
+    return value === null || value === undefined || (isBlank(value) && !MAY_BE_EMPTY.has(field));
   });
+}
+
+// Every value the router understands. A test compares this list with references/design-interview.md.
+export const VALUES = {
+  deliverable: ['landing-page', 'saas-site', 'portfolio', 'web-app', 'dashboard', 'component', 'poster', 'social-graphics', 'redesign', 'other'],
+  theme: ['light', 'dark', 'both', 'unsure'],
+  boldness: ['quiet', 'balanced', 'bold', 'unsure'],
+  stack: ['html', 'react', 'next', 'vue', 'nuxt', 'svelte', 'astro', 'other', 'unsure'],
+  motion: ['none', 'subtle', 'rich', 'scroll-story', 'unsure'],
+  threeD: ['no', 'maybe', 'yes'],
+  needs: ['forms', 'dialogs', 'data-tables', 'diagram', 'illustration', 'interactive-graphics', 'mood-images', 'prototype-variants', 'components-shadcn', 'design-system'],
+  host: ['claude-code', 'claude-ai', 'codex'],
+};
+
+// Values that would otherwise be skipped without a word, such as "motion": "scrolly".
+export function unknownValues(brief) {
+  return Object.entries(VALUES).flatMap(([field, allowed]) => list(field === 'needs' ? needsOf(brief) : brief[field]).filter((v) => !allowed.includes(v)).map((value) => ({ field, value, allowed })));
 }
 
 const MAX_INSTALLS = 3;
@@ -66,23 +91,31 @@ const WEB = new Set(['landing-page', 'saas-site', 'portfolio', 'web-app', 'dashb
 const REACT = new Set(['react', 'next']);
 const OTHER_FRAMEWORKS = new Set(['vue', 'nuxt', 'svelte', 'astro']);
 
-const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x).toLowerCase().trim()).filter(Boolean);
+const items = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x).trim()).filter(Boolean);
+const list = (v) => items(v).map((x) => x.toLowerCase());
+// People answer "none" in words. Read it as empty, so it is never taken for a brand, a proof or a need.
+const isNone = (v) => typeof v === 'string' && /^(?:none|nothing|no|n\/a)(?: yet)?\.?$/i.test(v.trim());
+const isYes = (v) => Boolean(v) && !isNone(v) && !/^false$/i.test(String(v).trim());
+const needsOf = (brief) => list(brief.needs).filter((n) => !isNone(n));
 const has = (brief, need) => list(brief.needs).includes(need);
+const pickedForThem = (brief, field) => sourceOf(brief, field) === 'pick-for-me';
 
 export function normalize(raw) {
   const b = { ...raw };
-  for (const [k, v] of Object.entries((raw && raw.sources) || {})) if (String(v).toLowerCase() === 'pick-for-me' && !['needs', 'mood'].includes(k)) b[k] = undefined;
+  // Proof and brand are facts about the person's world. "Pick for me" there means there is none yet, so
+  // anything an agent wrote in is dropped. Every other choice it made for them is kept, and labelled in the prompt.
+  for (const field of ['proof', 'brand']) if (pickedForThem(raw, field) || isNone(raw[field])) b[field] = undefined;
   b.deliverable = String(raw.deliverable || 'other').toLowerCase();
   b.stack = String(raw.stack || 'unsure').toLowerCase();
   b.motion = String(raw.motion || 'unsure').toLowerCase();
   b.threeD = String(raw.threeD || 'no').toLowerCase();
   b.boldness = String(raw.boldness || 'unsure').toLowerCase();
   b.host = String(raw.host || 'claude-code').toLowerCase();
-  b.isRedesign = Boolean(raw.isRedesign) || b.deliverable === 'redesign';
-  b.staticAssets = Boolean(raw.staticAssets);
-  b.references = list(raw.references);
-  b.mood = list(raw.mood);
-  b.needs = list(raw.needs);
+  b.isRedesign = isYes(raw.isRedesign) || b.deliverable === 'redesign';
+  b.staticAssets = isYes(raw.staticAssets);
+  b.references = items(raw.references); // addresses can depend on upper and lower case
+  b.mood = items(raw.mood);
+  b.needs = needsOf(raw);
   return b;
 }
 
@@ -96,21 +129,23 @@ export function score(brief) {
     e.score += weight; e.reasons.push(reason); skills.forEach((s) => e.skills.add(s));
     out.set(id, e);
   };
-  const fw = REACT.has(b.stack) ? 'gsap-react' : OTHER_FRAMEWORKS.has(b.stack) ? 'gsap-frameworks' : null;
 
   // Static art.
   if (['poster', 'social-graphics'].includes(b.deliverable)) add('canvas-design', 10, 'the deliverable is a static art piece', ['canvas-design']);
   if (b.staticAssets) add('canvas-design', 6, 'the brief needs posters, sharing images or social graphics', ['canvas-design']);
 
   // Motion.
-  if (b.motion === 'scroll-story') add('gsap-skills', 10, 'the page tells its story through scroll', ['gsap-core', 'gsap-scrolltrigger', 'gsap-timeline', fw].filter(Boolean));
-  if (b.motion === 'rich') add('gsap-skills', 7, 'the page needs sequenced animation beyond what CSS handles well', ['gsap-core', 'gsap-timeline', fw].filter(Boolean));
+  if (b.motion === 'scroll-story') add('gsap-skills', 10, 'the page tells its story through scroll');
+  if (b.motion === 'rich') add('gsap-skills', 7, 'the page needs sequenced animation beyond what CSS handles well');
   if (['rich', 'scroll-story'].includes(b.motion)) add('emil-skills', 4, 'rich motion needs a strict bar for timing and feel', ['emil-design-eng', 'review-animations']);
   if (b.motion === 'subtle' && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 2, 'interface motion should feel instant and purposeful', ['emil-design-eng']);
 
   // Product feel and prototypes.
   if (['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 5, 'the work is an interface people operate, so feel and states matter most', ['emil-design-eng', 'break-ui']);
   if (has(b, 'prototype-variants')) add('emil-skills', 8, 'the brief asks to compare live prototypes', ['emil-design-eng', 'prototype']);
+
+  // Interactive graphics.
+  if (has(b, 'interactive-graphics')) add('unicorn-studio', 10, 'the brief asks for an interactive graphic');
 
   // 3D.
   if (b.threeD === 'yes') add('threejs-skills', 10, 'a real-time 3D object is part of the idea', ['threejs-fundamentals', 'threejs-materials', 'threejs-lighting', 'threejs-performance', REACT.has(b.stack) ? 'threejs-react-three-fiber' : 'threejs-interaction']);
@@ -122,10 +157,7 @@ export function score(brief) {
     add('impeccable', 6, 'a redesign benefits from a strict distinctiveness and polish review');
     add('hallmark', 3, 'redesign review gates');
   }
-  if (b.boldness === 'bold' && WEB.has(b.deliverable)) {
-    add('impeccable', 2, 'a bold direction needs a second opinion on distinctiveness');
-    add('frontend-design-anthropic', 3, 'a bold direction needs a second opinion on distinctiveness', ['frontend-design']);
-  }
+  if (b.boldness === 'bold' && WEB.has(b.deliverable)) add('impeccable', 2, 'a bold direction needs a second opinion on distinctiveness');
 
   // Direction inputs and special content.
   if (has(b, 'mood-images') || b.references.length >= 2) add('taste-skill', 6, 'the direction starts from mood images or a set of references');
@@ -147,15 +179,21 @@ export function readOnly(brief) {
   if (has(b, 'illustration')) ids.add('hairline');
   if (has(b, 'design-system')) { ids.add('astryx'); ids.add('awesome-design-systems'); }
   if (WEB.has(b.deliverable) && b.deliverable !== 'portfolio') ids.add('vercel-guidelines');
+  if (b.boldness === 'bold' && WEB.has(b.deliverable)) ids.add('frontend-design-anthropic');
   return [...ids].map((id) => catalog.entries.find((e) => e.id === id)).filter(Boolean);
 }
+
+// GSAP has one adapter skill per kind of stack. Install only the one this project can use.
+const ADAPTERS = { 'gsap-react': REACT, 'gsap-frameworks': OTHER_FRAMEWORKS };
+const skillsFor = (entry, b) => entry.skills.filter((s) => !ADAPTERS[s] || ADAPTERS[s].has(b.stack));
+const folderOf = (entry, skill) => (entry.folders && entry.folders[skill]) || skill;
 
 export function installSteps(entry, skills, host = 'claude-code', global = false) {
   const g = global ? ' -g' : '';
   const url = `https://github.com/${entry.repo}`;
   if (host === 'claude-code' && Array.isArray(entry.claudeCode)) return entry.claudeCode.map((c) => (global ? c : `${c}${/plugin install/.test(c) ? ' --scope project' : ''}`));
   if (host === 'claude-ai') {
-    const folders = skills.length ? skills.map((s) => `${entry.skillsPath}/${s}`).join(', ') : 'the skill folder named in its README';
+    const folders = skills.map((s) => `${entry.skillsPath}/${folderOf(entry, s)}`).join(', ');
     return [
       `Download ${url} as a ZIP (Code, then Download ZIP) and unzip it.`,
       `Zip each skill folder on its own (${folders}), with its SKILL.md at the top of the ZIP.`,
@@ -163,28 +201,29 @@ export function installSteps(entry, skills, host = 'claude-code', global = false
     ];
   }
   if (host === 'codex') {
-    const copies = skills.length ? skills.map((s) => `cp -R /tmp/${entry.id}/${entry.skillsPath}/${s} ~/.agents/skills/`) : [`# copy the skill folder named in the repository README into ~/.agents/skills/`];
+    // A skill's folder must carry the skill's own name, so rename it on the way in where the two differ.
+    const copies = skills.map((s) => `cp -R /tmp/${entry.id}/${entry.skillsPath}/${folderOf(entry, s)} ~/.agents/skills/${folderOf(entry, s) === s ? '' : s}`);
     return [`git clone --depth 1 ${url} /tmp/${entry.id}`, 'mkdir -p ~/.agents/skills', ...copies];
   }
-  // Claude Code: the skills CLI, one skill per command so a missing name fails loudly.
-  if (!skills.length) return [`npx skills add ${entry.repo} -a claude-code${g}`, '# the CLI lists the skills in the repository; pick the one this brief needs'];
+  // Claude Code: the skills CLI, one skill per command so a missing name fails loudly. Always name the skill:
+  // without a name, an agent's run installs every skill in the repository.
   return skills.map((s) => `npx skills add ${entry.repo} --skill ${s} -a claude-code${g}`);
 }
 
 const describe = (entry, r, h, global) => ({
-  ...r, name: entry.name, repo: entry.repo, license: entry.license, audited: entry.audited,
+  ...r, name: entry.name, for: entry.for, repo: entry.repo, license: entry.license, audited: entry.audited,
   core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null,
   steps: installSteps(entry, r.skills, h, global),
 });
 
 export function pick(brief, { host, global = false, add = [] } = {}) {
   const b = normalize(brief);
-  const h = host || b.host;
+  const h = String(host || b.host).toLowerCase();
   const ranked = score(b);
   // The owner's core set goes in for every brief, whatever the answers. Each carries when to apply it.
   const core = catalog.entries.filter((e) => e.core && e.installable).map((entry) => {
     const r = ranked.find((x) => x.id === entry.id);
-    return describe(entry, { id: entry.id, score: r ? r.score : 0, reasons: ['in your always-installed core set', ...(r ? r.reasons : [])], skills: entry.skills || [] }, h, global);
+    return describe(entry, { id: entry.id, score: r ? r.score : 0, reasons: ['in your always-installed core set', ...(r ? r.reasons : [])], skills: skillsFor(entry, b) }, h, global);
   });
   // Then up to MAX_INSTALLS more, chosen from the answers.
   const installs = [...core];
@@ -193,7 +232,7 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
     if (picked >= MAX_INSTALLS || r.score < PICK_THRESHOLD) break;
     const entry = catalog.entries.find((e) => e.id === r.id);
     if (!entry || !entry.installable || entry.core) continue;
-    installs.push(describe(entry, r, h, global));
+    installs.push(describe(entry, { ...r, skills: r.skills.length ? r.skills : skillsFor(entry, b) }, h, global));
     picked++;
   }
   // Skills the person chose to add from the list of other available skills.
@@ -202,21 +241,36 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
     const entry = catalog.entries.find((e) => e.id === id);
     if (!entry || !entry.installable) { unknownAdds.push(id); continue; }
     if (installs.some((i) => i.id === id)) continue;
-    installs.push({ ...describe(entry, { id, score: 0, reasons: ['you chose to add it'], skills: entry.skills || [] }, h, global), chosen: true });
+    installs.push({ ...describe(entry, { id, score: 0, reasons: ['you chose to add it'], skills: skillsFor(entry, b) }, h, global), chosen: true });
   }
   // Every other installable skill, with what it does, so the person can choose more.
   const others = catalog.entries.filter((e) => e.installable && !installs.some((i) => i.id === e.id))
-    .map((e) => ({ id: e.id, name: e.name, repo: e.repo, license: e.license, for: e.for, needsAccount: Boolean(e.needsAccount), steps: installSteps(e, e.skills || [], h, global) }));
-  const considered = ranked.filter((r) => !installs.some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
+    .map((e) => ({ id: e.id, name: e.name, repo: e.repo, license: e.license, for: e.for, needsAccount: Boolean(e.needsAccount), steps: installSteps(e, skillsFor(e, b), h, global) }));
+  // Tools that run in the person's own account: set up with their yes, not installed as skills.
+  const coreTools = catalog.entries.filter((e) => e.coreTool).map((e) => {
+    const r = ranked.find((x) => x.id === e.id);
+    return { id: e.id, name: e.name, url: e.url, license: e.license, for: e.for, apply: e.apply, requires: e.requires, wanted: Boolean(r), reasons: r ? r.reasons : [], setup: e.setup[h] };
+  });
+  const considered = ranked.filter((r) => ![...installs, ...coreTools].some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
   const coreReferences = catalog.entries.filter((e) => e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
-  return { host: h, installs, others, unknownAdds, coreReferences, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
+  return { host: h, installs, others, unknownAdds, coreReferences, coreTools, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
 }
+
+const MOTION_STEPS = {
+  none: null,
+  subtle: '- Motion is subtle here: feedback and small transitions, in CSS. Use GSAP only if something must play in steps (references/motion-and-graphics.md).',
+  unsure: '- Build the still version first, then decide whether motion adds anything. Hover, press and focus stay in CSS; anything more uses GSAP (references/motion-and-graphics.md).',
+  more: '- Build the still version first. Then animate with GSAP, and check the page both with and without reduced motion (references/motion-and-graphics.md).',
+};
 
 export function draftPrompt(brief, result) {
   const b = normalize(brief);
   const line = (label, v) => (v && String(v).trim() ? `- ${label}: ${String(v).trim()}` : null);
   const unknown = (v) => (v && String(v).trim() && !/^(unsure|not sure|unknown)$/i.test(String(v).trim()) ? v : 'not decided; propose one and say why');
-  const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${i.apply ? `Apply it here only if it fits: ${i.apply}.` : ''}`.trim());
+  // An answer the agent chose after "pick for me" stays in the prompt, but never passes as the person's own.
+  const answer = (field, v = b[field]) => (v && v === unknown(v) && pickedForThem(b, field) ? `${v} (your pick: they said "pick for me")` : v);
+  const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${i.score >= PICK_THRESHOLD ? `This brief needs it: ${i.reasons.slice(1).join('; ')}. Learn it first (step 3).` : `Apply it here only if it fits: ${i.apply}.`}`);
+  const toolLines = (result.coreTools || []).map((t) => `- ${t.name}, ${t.url}: ${t.wanted ? `${t.reasons.join('; ')}, so make it there, not with another library. It needs ${t.requires}.` : `only if the plan's one bold move turns out to be an interactive graphic.`}`);
   const picked = result.installs.filter((i) => !i.core && !i.chosen);
   const chosen = result.installs.filter((i) => i.chosen);
   const skills = picked.length
@@ -230,9 +284,9 @@ export function draftPrompt(brief, result) {
     '',
     '## The brief',
     line('Deliverable', b.deliverable + (b.isRedesign ? ' (redesign of an existing page; keep its content and behavior)' : '')),
-    line('Subject', b.subject),
-    line('Audience', b.audience),
-    line('The one action people should take', b.primaryAction),
+    line('Subject', answer('subject')),
+    line('Audience', answer('audience')),
+    line('The one action people should take', answer('primaryAction')),
     line('Proof that exists', b.proof || 'none supplied; do not invent any'),
     line('Existing site or project', b.url),
     '',
@@ -240,14 +294,14 @@ export function draftPrompt(brief, result) {
     line('Mood', b.mood.join(', ') || unknown('')),
     line('References they like', b.references.join(', ')),
     line('Brand that is fixed', b.brand),
-    line('Theme', unknown(b.theme)),
-    line('How bold', unknown(b.boldness)),
+    line('Theme', answer('theme', unknown(b.theme))),
+    line('How bold', answer('boldness', unknown(b.boldness))),
     result.houseStyle ? '- Category: tech or SaaS product site, so plan within references/saas-tech-style.md unless the brief says otherwise.' : null,
     '',
     '## Build',
-    line('Stack', unknown(b.stack)),
-    line('Motion', unknown(b.motion)),
-    line('3D', b.threeD),
+    line('Stack', answer('stack', unknown(b.stack))),
+    line('Motion', answer('motion', unknown(b.motion))),
+    line('3D', answer('threeD')),
     line('Static assets needed', b.staticAssets ? 'yes (posters, sharing images or social graphics)' : null),
     line('Must also handle', b.needs.join(', ')),
     line('Languages and accessibility needs', b.languages),
@@ -256,7 +310,8 @@ export function draftPrompt(brief, result) {
     '',
     '## Core set (always installed; the frontend-design skill stays in charge of the process)',
     ...coreLines,
-    ...(result.coreReferences || []).map((r) => `- ${r.name}, ${r.url}: always studied, never installed or copied. ${r.apply}.`),
+    ...(result.coreReferences || []).map((r) => `- ${r.name}, ${r.url}: always studied, never installed or copied. ${r.apply[0].toUpperCase()}${r.apply.slice(1)}.`),
+    ...(toolLines.length ? ['', '## Tools (in the person\'s own account; ask before connecting)', ...toolLines] : []),
     '',
     '## Specialist skills picked for this brief (learn first, step 3)',
     ...skills,
@@ -264,6 +319,8 @@ export function draftPrompt(brief, result) {
     ...(reads.length ? ['', '## Read for patterns, do not install', ...reads] : []),
     '',
     '## How to work',
+    '- Look before you design: browse Godly (https://godly.design), note one principle from each of three to five entries, and only then write a direction.',
+    b.motion in MOTION_STEPS ? MOTION_STEPS[b.motion] : MOTION_STEPS.more,
     '- Follow the ten steps of the frontend-design skill: write the plan with three directions, build the first screen alone, render at 1440, 768 and 390 px, score it, and fix it before building the rest.',
     '- Never invent customers, numbers, logos, quotes or features. Label sample data on the page.',
     '- Hand off with the direction, tokens, the specialist skills used and their repositories, the last rubric scores, and anything not visually checked.',
@@ -275,12 +332,17 @@ function main() {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   if (args.includes('-h') || args.includes('--help') || !args[0] || args[0].startsWith('--')) {
-    console.log('Usage: node route-skills.mjs <design-brief.json> [--check] [--host claude-code|claude-ai|codex] [--global] [--prompt-out design-prompt.md] [--json]');
+    console.log('Usage: node route-skills.mjs <design-brief.json> [--check] [--host claude-code|claude-ai|codex] [--global] [--add id,id] [--prompt-out design-prompt.md] [--json]');
     process.exit(args.includes('-h') || args.includes('--help') ? 0 : 1);
   }
   let brief;
   try { brief = JSON.parse(readFileSync(args[0], 'utf8')); } catch (e) { console.error(`route-skills: cannot read ${args[0]}: ${e.message}`); process.exit(1); }
   const missing = unanswered(brief);
+  const unknown = unknownValues({ ...brief, host: opt('--host') || brief.host });
+  if (!missing.length && unknown.length) {
+    for (const u of unknown) console.error(`route-skills: "${u.field}" is "${u.value}", which is not one of: ${u.allowed.join(', ')}. Use the closest one and put the detail in "constraints".`);
+    process.exit(1);
+  }
   if (missing.length || args.includes('--check')) {
     if (args.includes('--json')) console.log(JSON.stringify({ complete: !missing.length, unanswered: missing }, null, 2));
     else if (!missing.length) console.log('All required questions are answered. Run again without --check to pick skills.');
@@ -313,6 +375,10 @@ function main() {
     for (const o of result.others) console.log(`  ${o.id.padEnd(26)} ${o.for}${o.needsAccount ? ' (needs an account)' : ''}`);
   }
   for (const r of result.coreReferences) console.log(`\n  [core reference] ${r.name}  ${r.url}\n  apply when: ${r.apply}\n  needs: ${r.requires}`);
+  for (const t of result.coreTools) {
+    console.log(`\n  [core tool] ${t.name}  ${t.url}\n  ${t.wanted ? `wanted: ${t.reasons.join('; ')}` : 'not needed for this brief so far'}\n  apply when: ${t.apply}\n  needs: ${t.requires}`);
+    if (t.wanted) { console.log('  connect it, after a separate yes:'); for (const s of t.setup) console.log(`    ${s}`); }
+  }
   if (result.readOnly.length) {
     console.log('\nRead for patterns only (not installable, never installed):');
     for (const r of result.readOnly) console.log(`  ${r.name}  https://github.com/${r.repo}  ${r.for}`);
@@ -322,4 +388,7 @@ function main() {
   console.log(opt('--prompt-out') ? `\nDesign prompt written to ${opt('--prompt-out')}.` : `\n${prompt}`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+// Run only when started directly, not when a test imports this file. Installers often link the skill folder
+// instead of copying it, so compare real paths: with plain ones nothing would run, and the gate would seem passed.
+const startedDirectly = () => { try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
+if (process.argv[1] && startedDirectly()) main();

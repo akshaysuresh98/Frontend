@@ -18,6 +18,8 @@ When something material is unknown, ask about it if the answer changes the desig
 
 ## 2. Write a direction with a point of view
 
+Look first: browse Godly and study three references (step 4 of SKILL.md) before writing any direction, and work from the principles you noted, not from the looks.
+
 A direction is a short argument for why this interface should look and behave a certain way. Name the central idea, what product evidence supports it, and how the idea will appear on screen.
 
 Useful directions connect to something particular: a working environment, physical material, professional vernacular, product data, cultural reference, or recognizable user workflow. Broad mood words such as “modern,” “premium,” or “clean” need translation into observable choices.
@@ -72,7 +74,7 @@ Prefer specific, credible assets over generic filler. Respect licenses and attri
 
 ### Motion
 
-Decide what moves, why it moves, and when it should stop. Motion can show causality, state change, direction, or focus. Keep transitions responsive, interruptible, and compatible with reduced-motion preferences. Avoid motion that delays the task or gives decorative elements more attention than content.
+Decide what moves, why it moves, and when it should stop. Motion can show causality, state change, direction, or focus. Keep transitions responsive, interruptible, and compatible with reduced-motion preferences. Avoid motion that delays the task or gives decorative elements more attention than content. Which tool to use, and how, is in motion-and-graphics.md.
 
 ## 5. Engineer behavior with the visual system
 

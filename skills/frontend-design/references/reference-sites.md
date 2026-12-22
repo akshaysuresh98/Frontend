@@ -1,6 +1,28 @@
 # Reference Sources
 
-Reviewed 2026-12-16. Step 4 of the skill asks for three strong references before any design work. Specialist skills and every GitHub repository the skill draws on are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
+Reviewed 2026-12-16; every link was opened again on 2026-12-22. Step 4 of the skill asks for a look at Godly and then three strong references before any design work. Specialist skills and every GitHub repository the skill draws on are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
+
+## Start with Godly
+
+[Godly](https://godly.design) is the owner's chosen gallery. Browse it before setting any design direction, for every new design or redesign. It collects current websites, each with a full-page picture at desktop and phone size and a link to the live site.
+
+| Looking for | Open |
+| --- | --- |
+| A whole site, or a feel | https://godly.design/websites |
+| The first screen | https://godly.design/hero |
+| A call to action or a closing section | https://godly.design/cta |
+| A footer | https://godly.design/footer |
+| An app screen, an icon, a logo, a sharing image | `/apps`, `/icons`, `/logos`, `/og-images` |
+
+1. Take the mood words, the audience and the page type from the brief. Pick three to five entries that could teach this page something, not the three newest.
+2. Open the live sites. A picture shows the layout, not the behavior.
+3. For each, write one line in the plan: the principle that makes it work, such as "one oversized product photo carries the whole first screen, so the text can stay small". Leave out colors, fonts and layout.
+4. Check the notes against the reflex list in references/taste-rules.md. If three picks share a look, that look is a trend, not a direction.
+5. Only then write the three directions (step 5 of SKILL.md).
+
+**Without a browser,** add `.md` to a page address to read it as text: https://godly.design/websites.md lists the newest entries, and each entry's own page has the live address and links to its two pictures. This works for every section in the table.
+
+Use godly.design. The older godly.website now leads to a different site.
 
 ## How to use references
 
@@ -73,7 +95,7 @@ These are written by teams who test their work with real users. Read them for th
 Use these for behavior and accessibility: keyboard support, focus handling, ARIA roles, and state. Do not take their default look as the design direction; restyle with the plan's own tokens.
 
 - [Radix Primitives](https://www.radix-ui.com/primitives): unstyled, accessible components for React.
-- [React Aria](https://react-spectrum.adobe.com/react-aria/): Adobe's accessible behavior hooks and components, with detailed notes on each interaction.
+- [React Aria](https://react-aria.adobe.com/): Adobe's accessible behavior hooks and components, with detailed notes on each interaction.
 - [Headless UI](https://headlessui.com/): unstyled, accessible components for React and Vue from the Tailwind team.
 - [shadcn/ui](https://ui.shadcn.com/): copy-in components built on Radix. Its default styling is now itself a common generated look, so treat it as a starting structure only.
 
@@ -95,10 +117,8 @@ These sources are useful for studying personal portfolio storytelling, unusual a
 
 - [About Sen](https://about.senbuzy.com/): character-led introduction and a clear visual identity. Study how a human subject can become the memorable entry point; do not use a character as decoration if it has no connection to the person's story.
 - [Quang Dinh](https://quangdinh.im/): a nostalgic television-channel metaphor with scroll-driven transitions, sound, and playful navigation. Study the idea of turning browsing into a coherent experience; keep sound optional and never make navigation depend on it.
-- [Meer Mohsin](https://meermohsin.me/): cinematic portrait, bold type, visual storytelling, and a strong dark/red art direction. Study the relationship between image, typography, and pacing; preserve readability and avoid text collisions.
 - [Deji Ajetomobi](https://dejiajetomobi.com/): a disciplined editorial information grid paired with an unconventional blackletter wordmark, a navigable archive, and project filtering. Study the contrast between a strong identity and highly legible information architecture.
 - [Haoqi Design](https://haoqi.design/): concise point of view, visible current work, and a clear link between craft, AI exploration, and shipped projects. Study how a focused statement can frame a varied body of work.
-- [Sandra Creates](https://sandracreates.com/): personality-led creative studio presentation with clear service/work groupings and proof. Study how character and visual motifs support a memorable brand.
 - [Jackie Hu](https://jackiehu.design/): playful desktop-object storytelling, interactive modes, and then a comparatively calm, inspectable project archive. Study the contrast between an expressive opening and a useful work index.
 - [Clevir](https://clevir.li/): atmospheric, minimal introduction. Study restraint and pacing; ensure the visitor can still identify the person and purpose quickly.
 - [Tim Made It](https://www.timmadeit.com/selected-works): a scrapbook-like work archive with selected projects and a separate playground for experiments. Study how a portfolio can distinguish considered work from exploratory practice.
@@ -106,11 +126,10 @@ These sources are useful for studying personal portfolio storytelling, unusual a
 
 ### Portfolio discovery galleries
 
-- [Bestfolios](https://bestfolios.com/portfolios): curated portfolios, résumés, and case studies across design disciplines.
+- [Bestfolios](https://www.bestfolios.com/portfolios): curated portfolios, résumés, and case studies across design disciplines.
 - [Wall of Portfolios](https://www.wallofportfolios.in/): portfolio discovery with role, experience, country, and style filters; useful for comparing how people at different career stages present work.
 - [Pafolios](https://pafolios.com/): a curated gallery with portfolio and case-study categories across designers, developers, studios, and other creative roles.
-- [Prettyfolio](https://prettyfolio.com/): historical visual inspiration reference from the supplied screenshots; verify the destination before relying on it because the domain currently redirects to unrelated content.
 - [Portfolio Project](https://portfolioproject.io/): a curated visual portfolio index with searchable examples.
 - [One Page Love — Portfolio](https://onepagelove.com/genre/portfolio): a large collection of single-page and personal portfolio examples, filterable by style, platform, technology, and color.
 
-**Reference review note (2026-12-19):** the individual sites above were checked through live pages, search-indexed descriptions, or both. Some pages were not fully accessible to text extraction; treat those observations as screenshot/search-backed rather than a complete interaction audit. The Prettyfolio domain redirect is a warning, not a design endorsement. Gallery directories are discovery tools, not quality standards.
+**Reference review note (2026-12-19):** the individual sites above were checked through live pages, search-indexed descriptions, or both. Some pages were not fully accessible to text extraction; treat those observations as screenshot/search-backed rather than a complete interaction audit. On 2026-12-22 three links were removed: Prettyfolio (its address now leads to a gambling site), and Meer Mohsin and Sandra Creates (both offline). Gallery directories are discovery tools, not quality standards.

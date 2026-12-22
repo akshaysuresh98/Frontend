@@ -1,5 +1,5 @@
 {
-  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. unresolved lists names the owner asked for that have no clear source yet; they are never installed. coreReference: true marks a page in the owner's core set that cannot be installed (no source, package or license); it is listed for every brief as a reference to study, never copied.",
+  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; it then needs skillsPath and skills (the exact names to install; folders maps a name to its folder where they differ). installable: false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. coreReference: true marks a page in the owner's core set that cannot be installed; it is listed for every brief to study, never copied. coreTool: true marks a tool the owner chose that runs in the person's own account; it is listed for every brief, and its setup steps are shown when the brief asks for it. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
   "reviewed": "2026-12-22",
   "entries": [
     {
@@ -20,13 +20,13 @@
       "name": "Anthropic frontend-design",
       "repo": "anthropics/skills",
       "license": "Apache-2.0",
-      "installable": true,
-      "audited": "reviewed 2026-12-19",
+      "installable": false,
+      "audited": "install tested 2026-12-22",
       "skillsPath": "skills",
       "skills": [
         "frontend-design"
       ],
-      "for": "a second opinion on whether a direction is generic"
+      "for": "a second opinion on whether a direction is generic. It has the same name as this skill, so installing it replaces this skill"
     },
     {
       "id": "gsap-skills",
@@ -34,7 +34,7 @@
       "repo": "greensock/gsap-skills",
       "license": "MIT",
       "installable": true,
-      "audited": "commit aed9cfd, 2026-04-21",
+      "audited": "commit aed9cfd, checked 2026-12-22",
       "skillsPath": "skills",
       "skills": [
         "gsap-core",
@@ -46,7 +46,10 @@
         "gsap-frameworks",
         "gsap-performance"
       ],
-      "for": "animation sequences, scroll-driven and pinned sections, text splitting, SVG morphing"
+      "for": "animation: sequences, scroll-driven and pinned sections, text splitting, SVG morphing, layout moves",
+      "core": true,
+      "apply": "use for any animation beyond a simple state change; hover, press and focus stay in CSS. Read references/motion-and-graphics.md first",
+      "requires": "the gsap package in the project (npm install gsap, plus @gsap/react in React); every plugin is free, also for commercial sites"
     },
     {
       "id": "emil-skills",
@@ -97,7 +100,11 @@
       "license": "Apache-2.0",
       "installable": true,
       "audited": "reviewed 2026-12-17",
-      "for": "strict distinctiveness and polish review of a finished page"
+      "for": "strict distinctiveness and polish review of a finished page",
+      "skillsPath": "plugin/skills",
+      "skills": [
+        "impeccable"
+      ]
     },
     {
       "id": "hallmark",
@@ -136,7 +143,14 @@
       "license": "MIT",
       "installable": true,
       "audited": "reviewed 2026-12-16",
-      "for": "art direction from mood images or a reference set"
+      "for": "art direction from mood images or a reference set",
+      "skillsPath": "skills",
+      "skills": [
+        "design-taste-frontend"
+      ],
+      "folders": {
+        "design-taste-frontend": "taste-skill"
+      }
     },
     {
       "id": "diagram-design",
@@ -145,7 +159,11 @@
       "license": "MIT",
       "installable": true,
       "audited": "reviewed 2026-12-16",
-      "for": "diagrams that explain a system, flow or comparison"
+      "for": "diagrams that explain a system, flow or comparison",
+      "skillsPath": "skills",
+      "skills": [
+        "diagram-design"
+      ]
     },
     {
       "id": "ui-ux-pro-max",
@@ -154,7 +172,11 @@
       "license": "MIT",
       "installable": true,
       "audited": "reviewed 2026-12-16",
-      "for": "a structured starting point when there is no brand or mood yet"
+      "for": "a structured starting point when there is no brand or mood yet",
+      "skillsPath": ".claude/skills",
+      "skills": [
+        "ui-ux-pro-max"
+      ]
     },
     {
       "id": "21st-dev",
@@ -190,9 +212,9 @@
       "id": "vercel-guidelines",
       "name": "Vercel Web Interface Guidelines",
       "repo": "vercel-labs/web-interface-guidelines",
-      "license": "unknown",
+      "license": "MIT",
       "installable": false,
-      "audited": "reviewed 2026-12-19",
+      "audited": "commit 434b7f9, license confirmed 2026-12-22",
       "for": "interface details checklist; restated in interaction-craft.md"
     },
     {
@@ -296,6 +318,19 @@
       "apply": "use when the page needs a small interactive line illustration or an SVG turned into one"
     },
     {
+      "id": "godly",
+      "name": "Godly",
+      "repo": null,
+      "url": "https://godly.design",
+      "license": "none; each site shown belongs to its owner",
+      "installable": false,
+      "coreReference": true,
+      "audited": "site read 2026-12-22",
+      "for": "a curated gallery of current websites, with separate pages for heroes, calls to action, footers, apps and logos",
+      "apply": "browse it before setting any design direction, and write down one principle from each of three to five entries",
+      "requires": "nothing to install; without a browser, read the plain-text version by adding .md to a page address (https://godly.design/websites.md)"
+    },
+    {
       "id": "kitchen-ui",
       "name": "Kitchen UI (dqnamo lab)",
       "repo": null,
@@ -307,6 +342,32 @@
       "for": "17 interaction studies (tactile button, hold to confirm, receipt printer, detent knob, scramble text and more) by dqnamo",
       "apply": "study how each component answers touch and motion before designing interactive details; describe what it does in your own words, never copy its code or look",
       "requires": "nothing to install: the page shows demos and usage snippets only, with no source code, package, registry or license"
+    },
+    {
+      "id": "unicorn-studio",
+      "name": "Unicorn Studio",
+      "repo": "hiunicornstudio/unicornstudio",
+      "url": "https://www.unicorn.studio",
+      "license": "MIT for the components; the runtime inside them is proprietary and only for Unicorn Studio scenes",
+      "installable": false,
+      "coreTool": true,
+      "needsAccount": true,
+      "audited": "version 2.6.6, commit 590040d, 2026-12-22",
+      "for": "interactive graphics: light, glass, liquid, depth on a photo, or type that reacts to the cursor or scroll",
+      "apply": "use when an interactive graphic is the one bold move and shows something about the subject. Read references/motion-and-graphics.md first",
+      "requires": "the person's own Unicorn Studio account; they sign in themselves in the browser. The free plan publishes up to 8 scenes with Unicorn branding, and commercial sites need the paid plan",
+      "setup": {
+        "claude-code": [
+          "claude mcp add --transport http unicorn-studio https://mcp.unicorn.studio/mcp",
+          "# then the person runs /mcp, chooses unicorn-studio and approves it in their browser"
+        ],
+        "claude-ai": [
+          "In Unicorn Studio, the person opens a project, clicks Connect your agent, picks Claude and approves the connection."
+        ],
+        "codex": [
+          "codex mcp add unicorn-studio --url https://mcp.unicorn.studio/mcp"
+        ]
+      }
     }
   ],
   "coreSet": [
@@ -314,10 +375,15 @@
     "hallmark",
     "21st-dev",
     "hairline",
-    "unslop"
+    "unslop",
+    "gsap-skills"
   ],
   "unresolved": [],
   "coreReferences": [
+    "godly",
     "kitchen-ui"
+  ],
+  "coreTools": [
+    "unicorn-studio"
   ]
 }

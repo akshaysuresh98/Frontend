@@ -17,7 +17,7 @@ Resolve these before calling the interface ready:
 - A narrow layout clips, overlaps, or requires unintended horizontal scrolling.
 - A form loses user input on error, falsely reports success, or shows an error that does not say how to fix it.
 - A loading, empty, or error state is missing, so the page shows a blank panel or a raw error.
-- Motion prevents operation, ignores reduced-motion preferences, or hides essential information.
+- Motion prevents operation, ignores reduced-motion preferences, or hides essential information. This includes text that stays invisible because its reveal never ran, and a live graphic that keeps moving with no way to pause it.
 - A redesign silently removes required content, routes, handlers, or meaningful states.
 - A visual introduces invented claims, metrics, customer names, or product capabilities.
 - A reflex pattern (references/taste-rules.md) ships without a written reason.
@@ -28,9 +28,9 @@ Resolve these before calling the interface ready:
 Paths below are relative to this skill's folder; from a project, run them as `node <skill-folder>/scripts/...`.
 
 1. Run `node scripts/slop-scan.mjs <files>`. Fix floor findings; remove or justify reflex findings.
-2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review` (it waits for the network to go quiet and the fonts to load before each screenshot); otherwise use the agent's browser or screenshot tool, and wait for the same two things before capturing. Also capture the important states: the primary action's result, an error, an empty state, a loading state, an open menu or dialog, a filled form.
+2. Render at about 1440, 768, and 390 px: the first screen and the full page. Prefer `node scripts/render.mjs <url-or-file> --out ./design-review` (it waits for the network and the fonts, then scrolls through the page once so lazy images and scroll reveals are in the picture); otherwise use the agent's browser or screenshot tool, and do the same before capturing. When anything on the page animates, run it again with `--motion` and look at each stop on the way down. Also capture the important states: the primary action's result, an error, an empty state, a loading state, an open menu or dialog, a filled form.
 3. Stress the page once per page type, as references/accessibility-and-states.md section 10 describes: 200 percent zoom, text 30 to 40 percent longer, a very long word, empty and very large data, and a keyboard-only pass through every control (Tab, Enter, Space, Escape). Fill it with realistic content, not lorem ipsum.
-4. Read the render report for overflow, small text, missing fonts, low contrast, text over images or gradients (check those by eye), controls under 24 px, images without a size, console errors and failed requests, and whether the heading and action fit the first screen. These are prompts, not verdicts. Render once more with `--scheme dark` when the page supports a dark theme.
+4. Read the render report for overflow, small text, missing fonts, low contrast, text over images, canvases or gradients (check those by eye), text still invisible after scrolling, anything that keeps moving with reduced motion on, controls under 24 px, images without a size, console errors and failed requests, and whether the heading and action fit the first screen. These are prompts, not verdicts. Render once more with `--scheme dark` when the page supports a dark theme.
 5. Look at every screenshot yourself before scoring. Check that the fonts in the screenshot are the intended ones; a silent fallback changes the whole design.
 6. For redesigns, put the before and after screenshots side by side.
 7. Check the details a screenshot hides: the finish kit in references/interaction-craft.md section 8, and motion played slowly (section 2).

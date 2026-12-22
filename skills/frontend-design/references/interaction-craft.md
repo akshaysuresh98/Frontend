@@ -54,11 +54,11 @@ Motion has a job: show where something came from, what changed, or what to look 
 
 - Animate `transform` and `opacity`. Avoid animating `width`, `height`, `top`, `left`, `margin`, or `padding`; they force layout on every frame. (`clip-path` reveals are a fair exception.)
 - Never write `transition: all`; name the properties (`transition-all` in the scan).
-- Prefer CSS, then the Web Animations API, then a JavaScript library, in that order, unless the motion depends on live input.
+- Use CSS for a change of state (hover, press, focus, open, close) and GSAP for everything beyond it: steps in order, scroll, split text, SVG, layout moves. Do not add a second animation library to a project that has one. How to use GSAP safely is in references/motion-and-graphics.md.
 - Entry animations without JavaScript: `@starting-style`. Page-to-page continuity: the View Transitions API, with a plain fallback.
-- Scroll-linked effects (`animation-timeline: scroll()` or `view()`) only when the link to scroll is obvious, and never to hijack scrolling.
+- Scroll-linked effects (GSAP's ScrollTrigger, or CSS `animation-timeline` for a simple one) only when the link to scroll is obvious, and never to hijack scrolling.
 
-**Reduced motion:** under `prefers-reduced-motion: reduce`, keep the change of state and color, drop the travel, the parallax, the autoplay, and the scale. Reduced means gentler, not broken. Gate hover-only movement behind `@media (hover: hover) and (pointer: fine)` so taps on phones do not leave things stuck mid-hover. Anything that moves for more than 5 seconds next to content needs a pause control.
+**Reduced motion:** under `prefers-reduced-motion: reduce`, keep the change of state and color, drop the travel, the parallax, the autoplay, and the scale. Reduced means gentler, not broken. A CSS media query does not stop a script or a canvas: GSAP and live graphics must check the setting in code. Gate hover-only movement behind `@media (hover: hover) and (pointer: fine)` so taps on phones do not leave things stuck mid-hover. Anything that moves for more than 5 seconds next to content needs a pause control.
 
 **Review motion slowly.** Play it at 2 to 5 times its duration (the browser's animation panel can do this) to check origins, easing, and whether parts stay in sync. Look again with fresh eyes before shipping.
 
