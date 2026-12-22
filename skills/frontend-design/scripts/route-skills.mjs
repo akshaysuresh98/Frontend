@@ -13,7 +13,8 @@
 // said it), "confirmed" (found in the project or a URL, and they confirmed it), or "pick-for-me" (they
 // asked the agent to choose). A value the agent filled in on its own does not count. Missing answers end
 // the run with exit code 4 and the exact questions still to ask. --check lists them without routing.
-// Output: the skills to install (at most three repositories), each with the reason it was picked and the
+// Output: the owner's always-installed core set (catalog "core": true, listed for every brief whatever the
+// answers), then up to three more repositories picked from the answers, each with the reason it was picked and the
 // exact install steps for the host; repositories to read for patterns only (never installed); and a design
 // prompt drafted from the answers. It never installs anything itself: the agent shows the steps, asks the
 // person, and runs them only after a yes.
@@ -149,6 +150,7 @@ export function readOnly(brief) {
 export function installSteps(entry, skills, host = 'claude-code', global = false) {
   const g = global ? ' -g' : '';
   const url = `https://github.com/${entry.repo}`;
+  if (host === 'claude-code' && Array.isArray(entry.claudeCode)) return entry.claudeCode.map((c) => (global ? c : `${c}${/plugin install/.test(c) ? ' --scope project' : ''}`));
   if (host === 'claude-ai') {
     const folders = skills.length ? skills.map((s) => `${entry.skillsPath}/${s}`).join(', ') : 'the skill folder named in its README';
     return [
@@ -166,28 +168,44 @@ export function installSteps(entry, skills, host = 'claude-code', global = false
   return skills.map((s) => `npx skills add ${entry.repo} --skill ${s} -a claude-code${g}`);
 }
 
+const describe = (entry, r, h, global) => ({
+  ...r, name: entry.name, repo: entry.repo, license: entry.license, audited: entry.audited,
+  core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null,
+  steps: installSteps(entry, r.skills, h, global),
+});
+
 export function pick(brief, { host, global = false } = {}) {
   const b = normalize(brief);
   const h = host || b.host;
   const ranked = score(b);
-  const installs = [];
+  // The owner's core set goes in for every brief, whatever the answers. Each carries when to apply it.
+  const core = catalog.entries.filter((e) => e.core && e.installable).map((entry) => {
+    const r = ranked.find((x) => x.id === entry.id);
+    return describe(entry, { id: entry.id, score: r ? r.score : 0, reasons: ['in your always-installed core set', ...(r ? r.reasons : [])], skills: entry.skills || [] }, h, global);
+  });
+  // Then up to MAX_INSTALLS more, chosen from the answers.
+  const installs = [...core];
+  let picked = 0;
   for (const r of ranked) {
-    if (installs.length >= MAX_INSTALLS || r.score < PICK_THRESHOLD) break;
+    if (picked >= MAX_INSTALLS || r.score < PICK_THRESHOLD) break;
     const entry = catalog.entries.find((e) => e.id === r.id);
-    if (!entry || !entry.installable) continue;
-    installs.push({ ...r, name: entry.name, repo: entry.repo, license: entry.license, audited: entry.audited, needsAccount: Boolean(entry.needsAccount), steps: installSteps(entry, r.skills, h, global) });
+    if (!entry || !entry.installable || entry.core) continue;
+    installs.push(describe(entry, r, h, global));
+    picked++;
   }
   const considered = ranked.filter((r) => !installs.some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
-  return { host: h, installs, readOnly: readOnly(b), considered, houseStyle: b.deliverable === 'saas-site' };
+  return { host: h, installs, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
 }
 
 export function draftPrompt(brief, result) {
   const b = normalize(brief);
   const line = (label, v) => (v && String(v).trim() ? `- ${label}: ${String(v).trim()}` : null);
   const unknown = (v) => (v && String(v).trim() && !/^(unsure|not sure|unknown)$/i.test(String(v).trim()) ? v : 'not decided; propose one and say why');
-  const skills = result.installs.length
-    ? result.installs.map((i) => `- ${i.name}, from ${i.repo}: ${i.reasons[0]}. Audit it and write its method before planning.`)
-    : ['- None. This brief is covered by the frontend-design skill alone.'];
+  const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${i.apply ? `Apply it here only if it fits: ${i.apply}.` : ''}`.trim());
+  const picked = result.installs.filter((i) => !i.core);
+  const skills = picked.length
+    ? picked.map((i) => `- ${i.name}, from ${i.repo}: ${i.reasons[0]}. Audit it and write its method before planning.`)
+    : ['- None beyond the core set. This brief is covered by the frontend-design skill and the core set.'];
   const reads = result.readOnly.map((r) => `- ${r.name}, from ${r.repo}: ${r.for}. Read for patterns only.`);
   return [
     '# Design prompt',
@@ -220,7 +238,10 @@ export function draftPrompt(brief, result) {
     line('Constraints', b.constraints),
     line('Deadline', b.deadline),
     '',
-    '## Specialist skills to learn first (step 3)',
+    '## Core set (always installed; the frontend-design skill stays in charge of the process)',
+    ...coreLines,
+    '',
+    '## Specialist skills picked for this brief (learn first, step 3)',
     ...skills,
     ...(reads.length ? ['', '## Read for patterns, do not install', ...reads] : []),
     '',
@@ -257,18 +278,21 @@ function main() {
   if (opt('--prompt-out')) writeFileSync(opt('--prompt-out'), prompt);
   if (args.includes('--json')) { console.log(JSON.stringify({ ...result, prompt }, null, 2)); return; }
 
-  console.log(`Skills to install for ${result.host} (${result.installs.length}):`);
-  if (!result.installs.length) console.log('  none: the frontend-design skill covers this brief on its own');
+  const nCore = result.installs.filter((i) => i.core).length;
+  console.log(`Skills to install for ${result.host}: ${nCore} in your core set, ${result.installs.length - nCore} picked for this brief. Ask once for the whole list before running anything.`);
   for (const i of result.installs) {
-    console.log(`\n  ${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
+    console.log(`\n  ${i.core ? '[core] ' : ''}${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
     console.log(`  why: ${i.reasons.join('; ')}`);
-    if (i.needsAccount) console.log('  note: needs an account and API key with its service');
+    if (i.apply) console.log(`  apply when: ${i.apply}`);
+    if (i.requires) console.log(`  needs: ${i.requires}`);
+    if (i.needsAccount) console.log('  note: needs an account with its service; the person signs in themselves');
     for (const s of i.steps) console.log(`    ${s}`);
   }
   if (result.readOnly.length) {
     console.log('\nRead for patterns only (not installed):');
     for (const r of result.readOnly) console.log(`  ${r.name}  https://github.com/${r.repo}  ${r.for}`);
   }
+  for (const u of result.unresolved) console.log(`\nNot installed, no clear source: "${u.asked}" (${u.status}${u.candidates.length ? `; closest: ${u.candidates.join(', ')}` : ''}). Ask the person which project they mean.`);
   if (result.considered.length) console.log(`\nConsidered, not picked: ${result.considered.map((c) => `${c.id} (${c.score})`).join(', ')}`);
   console.log(opt('--prompt-out') ? `\nDesign prompt written to ${opt('--prompt-out')}.` : `\n${prompt}`);
 }

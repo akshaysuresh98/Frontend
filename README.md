@@ -23,7 +23,7 @@ npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
 
 Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
 
-To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), picks the best-fit specialist skills from its library, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop) plus up to three skills picked for the brief, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
 
 Or ask for design work as you normally would, for example:
 
@@ -192,6 +192,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 6:** a specialist skill library (canvas-design, gsap-skills, emil-design-eng and its siblings, threejs-skills, plus Anthropic frontend-design and Impeccable), each audited for license, commit, method, and conflicts, and a new step 3 that picks the best fit for the brief, audits it, and learns its method before any design work. A structure test now fails if the skill links to a file outside its folder. Every GitHub repository the skill mentions (design skills, design-system code, illustration) now lives in that one library file, with its license, review date, and when to pick it.
 - **Milestone 7:** the Map my design interview (step 0), modelled on Map my GTM: short rounds of questions saved to `design-brief.json`, a router that maps the answers to the best-fit skills in the library with install steps for Claude Code, claude.ai, or Codex, installs only after your yes, and drafts the design prompt the rest of the workflow follows. Seven router tests.
 - **Milestone 8:** the interview is a hard gate. SKILL.md opens with the rule: ask, wait for the person's answers, never fill them in. Each answer is marked in the brief as said by the person, confirmed by them, or "pick for me"; the router refuses to pick skills or draft a prompt until all 14 required questions are answered, and `--check` lists the ones still open. Tests fail if the gate or the question list goes missing.
+- **Milestone 9:** an always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop), listed first for every brief with when to apply each and what it needs, on top of which the router picks up to three more. Kitchen UI and "after code" have no clear source yet and are reported, not installed.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

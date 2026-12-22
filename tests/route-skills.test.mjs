@@ -12,13 +12,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const scripts = join(here, '..', 'skills', 'frontend-design', 'scripts');
 const router = join(scripts, 'route-skills.mjs');
 const run = (brief, ...extra) => JSON.parse(execFileSync('node', [router, join(here, 'fixtures', 'briefs', brief), '--json', ...extra]).toString());
-const ids = (r) => r.installs.map((i) => i.id);
+const picks = (r) => r.installs.filter((i) => !i.core);
+const ids = (r) => picks(r).map((i) => i.id);
+const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop'];
 
 test('a scroll-story SaaS site in Next.js gets GSAP with ScrollTrigger and the React adapter', () => {
   const r = run('scroll-story-next.json');
-  assert.equal(r.installs[0].id, 'gsap-skills');
-  for (const s of ['gsap-core', 'gsap-scrolltrigger', 'gsap-react']) assert.ok(r.installs[0].skills.includes(s), s);
-  assert.ok(r.installs[0].steps.includes('npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code'));
+  assert.equal(picks(r)[0].id, 'gsap-skills');
+  for (const s of ['gsap-core', 'gsap-scrolltrigger', 'gsap-react']) assert.ok(picks(r)[0].skills.includes(s), s);
+  assert.ok(picks(r)[0].steps.includes('npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code'));
   assert.equal(r.houseStyle, true);
   assert.match(r.prompt, /saas-tech-style\.md/);
 });
@@ -26,15 +28,17 @@ test('a scroll-story SaaS site in Next.js gets GSAP with ScrollTrigger and the R
 test('a poster gets canvas-design, with claude.ai upload steps instead of commands', () => {
   const r = run('poster.json');
   assert.deepEqual(ids(r), ['canvas-design']);
-  assert.match(r.installs[0].steps.join(' '), /upload each ZIP/);
-  assert.ok(!r.installs[0].steps.some((s) => s.startsWith('npx ')));
+  for (const i of r.installs) {
+    assert.match(i.steps.join(' '), /upload each ZIP/, i.id);
+    assert.ok(!i.steps.some((s) => s.startsWith('npx ') || s.startsWith('claude ')), i.id);
+  }
 });
 
 test('a portfolio with 3D, a diagram and social graphics picks three repos at most, 3D first', () => {
   const r = run('portfolio-3d.json');
-  assert.ok(r.installs.length <= 3);
-  assert.equal(r.installs[0].id, 'threejs-skills');
-  assert.ok(r.installs[0].skills.includes('threejs-react-three-fiber'));
+  assert.ok(picks(r).length <= 3);
+  assert.equal(picks(r)[0].id, 'threejs-skills');
+  assert.ok(picks(r)[0].skills.includes('threejs-react-three-fiber'));
   assert.ok(ids(r).includes('diagram-design') && ids(r).includes('canvas-design'));
 });
 
@@ -42,12 +46,13 @@ test('a plain landing page needs no installs, and reads GOV.UK for its form', ()
   const r = run('plain-landing.json');
   assert.deepEqual(ids(r), []);
   assert.ok(r.readOnly.some((e) => e.repo === 'alphagov/govuk-frontend'));
-  assert.match(r.prompt, /covered by the frontend-design skill alone/);
+  assert.match(r.prompt, /None beyond the core set/);
 });
 
 test('a redesign gets the redesign reviewers; read-only and unlicensed repos are never installed', () => {
   const r = run('redesign-app.json');
-  assert.ok(ids(r).includes('unslop') && ids(r).includes('impeccable'));
+  assert.ok(ids(r).includes('impeccable'));
+  assert.ok(r.installs.some((i) => i.id === 'unslop' && i.core));
   const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
   const readOnlyRepos = new Set(catalog.entries.filter((e) => !e.installable).map((e) => e.id));
   for (const f of ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app']) {
@@ -59,7 +64,7 @@ test('a redesign gets the redesign reviewers; read-only and unlicensed repos are
 test('--global adds -g, and the prompt is written to a file with the answers in it', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'route-')), 'design-prompt.md');
   const r = run('scroll-story-next.json', '--global', '--prompt-out', out);
-  assert.ok(r.installs[0].steps.every((s) => s.endsWith(' -g')));
+  assert.ok(picks(r)[0].steps.every((s) => s.endsWith(' -g')));
   assert.ok(existsSync(out));
   const prompt = readFileSync(out, 'utf8');
   for (const want of ['Book a demo', 'RevOps leads', 'gsap-skills', 'Never invent']) assert.ok(prompt.includes(want), want);
@@ -105,4 +110,40 @@ test('the required questions in the router match the checklist in design-intervi
   const doc = readFileSync(join(scripts, '..', 'references', 'design-interview.md'), 'utf8');
   const listed = [...doc.matchAll(/^- \[ \] `([a-zA-Z]+)`/gm)].map((m) => m[1]);
   assert.deepEqual(listed, REQUIRED_QUESTIONS.map((q) => q.field));
+});
+
+// The owner's always-installed core set.
+test('the core set is listed for every brief and host, before the picks, and does not use up the three picks', () => {
+  const briefs = ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app'];
+  for (const f of briefs) for (const host of ['claude-code', 'claude-ai', 'codex']) {
+    const r = run(`${f}.json`, '--host', host);
+    const core = r.installs.filter((i) => i.core).map((i) => i.id);
+    assert.deepEqual(core.sort(), [...CORE].sort(), `${f} on ${host}`);
+    assert.ok(r.installs.slice(0, CORE.length).every((i) => i.core), `${f}: core comes first`);
+    assert.ok(picks(r).length <= 3, `${f}: at most three picks on top`);
+    for (const i of r.installs) assert.ok(i.steps.length > 0, `${f}: ${i.id} has install steps`);
+  }
+});
+
+test('core installs carry when to apply them, what they need, and the right Claude Code route', () => {
+  const r = run('plain-landing.json', '--host', 'claude-code');
+  const by = Object.fromEntries(r.installs.map((i) => [i.id, i]));
+  assert.deepEqual(by.astryx.steps, ['claude plugin marketplace add meta/astryx', 'claude plugin install astryx@astryx --scope project']);
+  assert.match(by.astryx.apply, /React project/);
+  assert.match(by.astryx.requires, /astryx CLI/);
+  assert.equal(by['21st-dev'].needsAccount, true);
+  assert.ok(by.hairline.steps.includes('npx skills add lucasmarkes/hairline --skill hairline-create -a claude-code'));
+  assert.ok(by.hallmark.steps.includes('npx skills add nutlope/hallmark --skill hallmark -a claude-code'));
+  assert.match(r.prompt, /Core set \(always installed/);
+});
+
+test('names with no clear source are reported, never installed', () => {
+  const r = run('poster.json');
+  const asked = r.unresolved.map((u) => u.asked);
+  assert.deepEqual(asked, ['Kitchen UI', 'after code']);
+  for (const i of r.installs) assert.ok(!/kitchen|after.?code/i.test(`${i.id} ${i.name}`));
+  const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
+  assert.deepEqual(catalog.coreSet, CORE);
+  assert.deepEqual(catalog.entries.filter((e) => e.core).map((e) => e.id).sort(), [...CORE].sort());
+  assert.ok(catalog.entries.filter((e) => e.core).every((e) => e.installable && e.license !== 'unknown'));
 });

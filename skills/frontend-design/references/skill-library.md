@@ -4,6 +4,23 @@ This skill sets the direction, the taste rules, the interaction floor, and the r
 
 Each entry was audited at the commit and date given. Repositories change: check the current version before relying on an entry, and prefer the repository's own words over this summary where they differ. Everything here is restated in this skill's own words; nothing is copied.
 
+## Always-installed core set
+
+The owner of this skill chose five skill repositories to install for every brief, whatever the interview answers. The router lists them first every time; the picks for the brief come on top (up to three more). Installing is not the same as applying: each one is used only where it fits, and this skill stays in charge of the process. All five were checked on 2026-12-22: each ships agent skills and has a license.
+
+| Skill | Repository and license | Skills installed | Apply when | Needs |
+| --- | --- | --- | --- | --- |
+| Astryx | [meta/astryx](https://github.com/meta/astryx), MIT | `astryx` (a Claude Code plugin in `plugins/astryx`) | building in a React project with no design system of its own, or when asked | the `astryx` CLI (`npm install -D @astryxdesign/cli`), React 19 and StyleX; installing those is a separate step that waits for the person's yes |
+| Hallmark | [nutlope/hallmark](https://github.com/nutlope/hallmark), MIT | `hallmark` | its gates and themes inside this skill's workflow; it is a full design skill, so do not run two processes | Node 18; its optional edit-time hook is not installed |
+| 21st.dev | [21st-dev/skill](https://github.com/21st-dev/skill), Apache-2.0 | `21st`, `21st-registry`, `21st-ai`, `21st-design-sync`, `21st-video` | React and shadcn component search and install | a 21st.dev account; the person signs in with `npx @21st-dev/cli login` or makes an API key in their 21st settings, never pasted into chat. The skill files are live copies hosted on 21st.dev and can change without a commit |
+| Hairline | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline), MIT | `hairline-create`, `hairline-adopt` | a small interactive line illustration, or an SVG turned into one | the `@lucasmarkes/hairline` package in the page |
+| Unslop | [heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0 | `unslop` | any existing or generated screen that looks generic | credit Unslop if its text is adapted |
+
+Names asked for but not matched yet (checked 2026-12-22, never installed until the owner says which project they mean):
+
+- **Kitchen UI:** no project by that name found. The closest is a skill called `kitchen-sink-design-system` in baphomet480/claude-skills, which is a different name and was not audited.
+- **after code:** no skill or tool by that name found.
+
 ## How to pick
 
 After the Map my design interview (references/design-interview.md), `scripts/route-skills.mjs` does this picking from the answers, using `scripts/skill-catalog.json`, the machine copy of this file. Without the interview, pick by hand:

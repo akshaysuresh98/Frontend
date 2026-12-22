@@ -1,6 +1,6 @@
 {
-  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; false means read it for ideas or patterns only, never install it.",
-  "reviewed": "2026-12-21",
+  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
+  "reviewed": "2026-12-22",
   "entries": [
     {
       "id": "canvas-design",
@@ -10,7 +10,9 @@
       "installable": true,
       "audited": "commit c82f95b, 2026-12-04",
       "skillsPath": "skills",
-      "skills": ["canvas-design"],
+      "skills": [
+        "canvas-design"
+      ],
       "for": "posters, covers, social graphics and other static art; a poster-like hero"
     },
     {
@@ -21,7 +23,9 @@
       "installable": true,
       "audited": "reviewed 2026-12-19",
       "skillsPath": "skills",
-      "skills": ["frontend-design"],
+      "skills": [
+        "frontend-design"
+      ],
       "for": "a second opinion on whether a direction is generic"
     },
     {
@@ -32,7 +36,16 @@
       "installable": true,
       "audited": "commit aed9cfd, 2026-04-21",
       "skillsPath": "skills",
-      "skills": ["gsap-core", "gsap-timeline", "gsap-scrolltrigger", "gsap-plugins", "gsap-utils", "gsap-react", "gsap-frameworks", "gsap-performance"],
+      "skills": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-scrolltrigger",
+        "gsap-plugins",
+        "gsap-utils",
+        "gsap-react",
+        "gsap-frameworks",
+        "gsap-performance"
+      ],
       "for": "animation sequences, scroll-driven and pinned sections, text splitting, SVG morphing"
     },
     {
@@ -43,7 +56,19 @@
       "installable": true,
       "audited": "commit 82d613b, 2026-12-17",
       "skillsPath": "skills",
-      "skills": ["emil-design-eng", "prototype", "ui-research", "animate", "choreograph", "gestures", "break-ui", "review-animations", "fix-layout-shift", "mobile-native", "learn-taste"],
+      "skills": [
+        "emil-design-eng",
+        "prototype",
+        "ui-research",
+        "animate",
+        "choreograph",
+        "gestures",
+        "break-ui",
+        "review-animations",
+        "fix-layout-shift",
+        "mobile-native",
+        "learn-taste"
+      ],
       "for": "how components feel, motion decisions, live prototypes, worst-case data"
     },
     {
@@ -54,26 +79,244 @@
       "installable": true,
       "audited": "commit 0e18186, 2026-10-19",
       "skillsPath": "skills",
-      "skills": ["threejs-fundamentals", "threejs-materials", "threejs-lighting", "threejs-interaction", "threejs-performance", "threejs-react-three-fiber", "threejs-asset-pipeline"],
+      "skills": [
+        "threejs-fundamentals",
+        "threejs-materials",
+        "threejs-lighting",
+        "threejs-interaction",
+        "threejs-performance",
+        "threejs-react-three-fiber",
+        "threejs-asset-pipeline"
+      ],
       "for": "a real-time 3D object or scene on the page"
     },
-    { "id": "impeccable", "name": "Impeccable", "repo": "pbakaus/impeccable", "license": "Apache-2.0", "installable": true, "audited": "reviewed 2026-12-17", "for": "strict distinctiveness and polish review of a finished page" },
-    { "id": "hallmark", "name": "Hallmark", "repo": "nutlope/hallmark", "license": "MIT", "installable": true, "audited": "reviewed 2026-12-16", "for": "review gates for a redesign" },
-    { "id": "unslop", "name": "Unslop", "repo": "heydamir/unslop", "license": "CC-BY-4.0", "installable": true, "audited": "reviewed 2026-12-16", "for": "redesigning a generic-looking screen while keeping its meaning" },
-    { "id": "taste-skill", "name": "Taste Skill", "repo": "Leonxlnx/taste-skill", "license": "MIT", "installable": true, "audited": "reviewed 2026-12-16", "for": "art direction from mood images or a reference set" },
-    { "id": "diagram-design", "name": "Diagram Design", "repo": "cathrynlavery/diagram-design", "license": "MIT", "installable": true, "audited": "reviewed 2026-12-16", "for": "diagrams that explain a system, flow or comparison" },
-    { "id": "ui-ux-pro-max", "name": "UI UX Pro Max", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "license": "MIT", "installable": true, "audited": "reviewed 2026-12-16", "for": "a structured starting point when there is no brand or mood yet" },
-    { "id": "21st-dev", "name": "21st.dev Agent Skills", "repo": "21st-dev/skill", "license": "Apache-2.0", "installable": true, "audited": "reviewed 2026-12-16", "needsAccount": true, "for": "finding and installing React and shadcn components (uses the 21st CLI and service)" },
-    { "id": "vercel-agent-skills", "name": "Vercel Agent Skills", "repo": "vercel-labs/agent-skills", "license": "unknown", "installable": false, "audited": "reviewed 2026-12-16", "for": "React best practice and an interface review checklist; ideas only" },
-    { "id": "vercel-guidelines", "name": "Vercel Web Interface Guidelines", "repo": "vercel-labs/web-interface-guidelines", "license": "unknown", "installable": false, "audited": "reviewed 2026-12-19", "for": "interface details checklist; restated in interaction-craft.md" },
-    { "id": "frontend-craft", "name": "Frontend Craft", "repo": "nattergabriel/frontend-craft", "license": "unknown", "installable": false, "audited": "reviewed 2026-12-16", "for": "catalog of generic-design tells; ideas only" },
-    { "id": "govuk-frontend", "name": "GOV.UK Frontend", "repo": "alphagov/govuk-frontend", "license": "MIT", "installable": false, "audited": "reviewed 2026-12-17", "for": "accessible forms and error patterns" },
-    { "id": "carbon", "name": "IBM Carbon", "repo": "carbon-design-system/carbon", "license": "Apache-2.0", "installable": false, "audited": "reviewed 2026-12-17", "for": "dense product UI, data tables, role-named tokens" },
-    { "id": "primer-react", "name": "Primer React", "repo": "primer/react", "license": "MIT", "installable": false, "audited": "reviewed 2026-12-17", "for": "dialogs, live regions, developer tools" },
-    { "id": "react-spectrum", "name": "React Aria and React Spectrum", "repo": "adobe/react-spectrum", "license": "Apache-2.0", "installable": false, "audited": "reviewed 2026-12-17", "for": "accessible custom components in React" },
-    { "id": "radix-primitives", "name": "Radix Primitives", "repo": "radix-ui/primitives", "license": "MIT", "installable": false, "audited": "reviewed 2026-12-17", "for": "menus, popovers, tabs and dialogs in React" },
-    { "id": "astryx", "name": "Astryx", "repo": "meta/astryx", "license": "MIT", "installable": false, "audited": "reviewed 2026-12-16", "for": "how a design system exposes tokens and themes to agents" },
-    { "id": "awesome-design-systems", "name": "awesome-design-systems", "repo": "alexpate/awesome-design-systems", "license": "Unlicense", "installable": false, "audited": "reviewed 2026-12-17", "for": "finding a public design system close to the product's category" },
-    { "id": "hairline", "name": "Hairline", "repo": "lucasmarkes/hairline", "license": "MIT", "installable": false, "audited": "reviewed 2026-12-16", "for": "illustration that carries product meaning" }
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "installable": true,
+      "audited": "reviewed 2026-12-17",
+      "for": "strict distinctiveness and polish review of a finished page"
+    },
+    {
+      "id": "hallmark",
+      "name": "Hallmark",
+      "repo": "nutlope/hallmark",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 04977e1, 2026-12-22",
+      "for": "a design skill with tiered gates (floor, reflex, finish), themes and slop checks for new pages",
+      "core": true,
+      "skillsPath": "skills",
+      "skills": [
+        "hallmark"
+      ],
+      "apply": "use its gates and themes inside this skill's workflow; it is a full design skill, so this skill stays in charge of the process"
+    },
+    {
+      "id": "unslop",
+      "name": "Unslop",
+      "repo": "heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "installable": true,
+      "audited": "commit 7b01aa9, 2026-12-22",
+      "for": "turning a generic, AI-looking screen into a designed one with its own character",
+      "core": true,
+      "skillsPath": "skills",
+      "skills": [
+        "unslop"
+      ],
+      "apply": "use on any existing or generated screen that looks generic; credit Unslop (CC BY 4.0) if its text is adapted"
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "license": "MIT",
+      "installable": true,
+      "audited": "reviewed 2026-12-16",
+      "for": "art direction from mood images or a reference set"
+    },
+    {
+      "id": "diagram-design",
+      "name": "Diagram Design",
+      "repo": "cathrynlavery/diagram-design",
+      "license": "MIT",
+      "installable": true,
+      "audited": "reviewed 2026-12-16",
+      "for": "diagrams that explain a system, flow or comparison"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "installable": true,
+      "audited": "reviewed 2026-12-16",
+      "for": "a structured starting point when there is no brand or mood yet"
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev Agent Skills",
+      "repo": "21st-dev/skill",
+      "license": "Apache-2.0",
+      "installable": true,
+      "audited": "commit d5a739a, 2026-12-22",
+      "needsAccount": true,
+      "for": "finding, installing and publishing React and shadcn components, themes and templates through the 21st CLI and service",
+      "core": true,
+      "skillsPath": "skills",
+      "skills": [
+        "21st",
+        "21st-registry",
+        "21st-ai",
+        "21st-design-sync",
+        "21st-video"
+      ],
+      "requires": "a 21st.dev account; the person signs in with npx @21st-dev/cli login or makes an API key in their 21st settings, never pasted into chat. The skills are live copies of files hosted on 21st.dev, so they can change without a commit",
+      "apply": "use for React and shadcn component search and install only; publishing and video need the account"
+    },
+    {
+      "id": "vercel-agent-skills",
+      "name": "Vercel Agent Skills",
+      "repo": "vercel-labs/agent-skills",
+      "license": "unknown",
+      "installable": false,
+      "audited": "reviewed 2026-12-16",
+      "for": "React best practice and an interface review checklist; ideas only"
+    },
+    {
+      "id": "vercel-guidelines",
+      "name": "Vercel Web Interface Guidelines",
+      "repo": "vercel-labs/web-interface-guidelines",
+      "license": "unknown",
+      "installable": false,
+      "audited": "reviewed 2026-12-19",
+      "for": "interface details checklist; restated in interaction-craft.md"
+    },
+    {
+      "id": "frontend-craft",
+      "name": "Frontend Craft",
+      "repo": "nattergabriel/frontend-craft",
+      "license": "unknown",
+      "installable": false,
+      "audited": "reviewed 2026-12-16",
+      "for": "catalog of generic-design tells; ideas only"
+    },
+    {
+      "id": "govuk-frontend",
+      "name": "GOV.UK Frontend",
+      "repo": "alphagov/govuk-frontend",
+      "license": "MIT",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "accessible forms and error patterns"
+    },
+    {
+      "id": "carbon",
+      "name": "IBM Carbon",
+      "repo": "carbon-design-system/carbon",
+      "license": "Apache-2.0",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "dense product UI, data tables, role-named tokens"
+    },
+    {
+      "id": "primer-react",
+      "name": "Primer React",
+      "repo": "primer/react",
+      "license": "MIT",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "dialogs, live regions, developer tools"
+    },
+    {
+      "id": "react-spectrum",
+      "name": "React Aria and React Spectrum",
+      "repo": "adobe/react-spectrum",
+      "license": "Apache-2.0",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "accessible custom components in React"
+    },
+    {
+      "id": "radix-primitives",
+      "name": "Radix Primitives",
+      "repo": "radix-ui/primitives",
+      "license": "MIT",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "menus, popovers, tabs and dialogs in React"
+    },
+    {
+      "id": "astryx",
+      "name": "Astryx",
+      "repo": "meta/astryx",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit c601397, 2026-12-22",
+      "for": "the Astryx design system: tells the agent to use the astryx command for components, layout, styling and theming",
+      "core": true,
+      "skillsPath": "plugins/astryx/skills",
+      "skills": [
+        "astryx"
+      ],
+      "claudeCode": [
+        "claude plugin marketplace add meta/astryx",
+        "claude plugin install astryx@astryx"
+      ],
+      "requires": "the astryx CLI (npm install -D @astryxdesign/cli in the project, or npm i -g @astryxdesign/cli), React 19 and StyleX",
+      "apply": "build with Astryx only in a React project that has no design system of its own, or when the person asks for it"
+    },
+    {
+      "id": "awesome-design-systems",
+      "name": "awesome-design-systems",
+      "repo": "alexpate/awesome-design-systems",
+      "license": "Unlicense",
+      "installable": false,
+      "audited": "reviewed 2026-12-17",
+      "for": "finding a public design system close to the product's category"
+    },
+    {
+      "id": "hairline",
+      "name": "Hairline",
+      "repo": "lucasmarkes/hairline",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 034f4bf, 2026-12-22",
+      "for": "drawing interactive isometric line figures, or turning an SVG into one",
+      "core": true,
+      "skillsPath": "skills",
+      "skills": [
+        "hairline-create",
+        "hairline-adopt"
+      ],
+      "requires": "figures run on the @lucasmarkes/hairline package",
+      "apply": "use when the page needs a small interactive line illustration or an SVG turned into one"
+    }
+  ],
+  "coreSet": [
+    "astryx",
+    "hallmark",
+    "21st-dev",
+    "hairline",
+    "unslop"
+  ],
+  "unresolved": [
+    {
+      "asked": "Kitchen UI",
+      "status": "no clear match",
+      "candidates": [
+        "kitchen-sink-design-system skill in baphomet480/claude-skills (different name; not audited)"
+      ],
+      "checked": "2026-12-22"
+    },
+    {
+      "asked": "after code",
+      "status": "no match found",
+      "candidates": [],
+      "checked": "2026-12-22"
+    }
   ]
 }

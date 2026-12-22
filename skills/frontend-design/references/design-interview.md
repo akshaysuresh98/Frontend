@@ -111,7 +111,8 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
-- **Skills to install:** at most three repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
+- **Core set:** the five repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop), each with when to apply it and what it needs.
+- **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
 - **Read for patterns only:** design-system code and repositories without a confirmed license. These are never installed.
 - **Considered, not picked:** what scored too low, so the person can ask for one anyway.
 - **The design prompt:** written to `design-prompt.md`, built from the answers, the picked skills, and this skill's workflow.
@@ -120,7 +121,7 @@ If Node is not available, apply the same logic by hand from the picking table in
 
 ## Install, with the person's yes
 
-Installing a skill adds someone else's instructions to the person's agent, so it always waits for their yes. Show the list (name, repository, license, why it fits) and ask once whether to install them.
+Installing a skill adds someone else's instructions to the person's agent, so it always waits for their yes. Show the whole list, the core set and the picks (name, repository, license, why it fits), and ask once whether to install them all. Installing the core set's own tools (the Astryx CLI, a 21st.dev sign-in) is a separate step: say what each needs and ask before doing it.
 
 - **Claude Code (terminal or desktop):** after the yes, run the printed commands, for example `npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code`. They install into the project's `.claude/skills/`; add `--global` to the router (or `-g` to each command) to install for every project. If a new skill does not show up, start a new session.
 - **Codex:** the router prints `git clone` and copy commands into `~/.agents/skills/`.
