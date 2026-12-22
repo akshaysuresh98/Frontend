@@ -304,9 +304,34 @@
       "installable": false,
       "coreReference": true,
       "audited": "page read 2026-12-22",
-      "for": "17 interaction studies (tactile button, hold to confirm, receipt printer, detent knob, scramble text and more) by dqnamo",
-      "apply": "study how each component answers touch and motion before designing interactive details; describe what it does in your own words, never copy its code or look",
-      "requires": "nothing to install: the page shows demos and usage snippets only, with no source code, package, registry or license"
+      "for": "the 10 Kitchen UI interaction studies not published as components (receipt printer, detent knob, hold to confirm, tactile button and others) by dqnamo",
+      "apply": "study the matching studies before designing interactive details; describe what each does in your own words, never copy its code or look",
+      "requires": "nothing to install: these 10 exist only as demos on the page, with no source code, package or license"
+    },
+    {
+      "id": "kitchen-ui-components",
+      "name": "Kitchen UI components (dqnamo on 21st.dev)",
+      "repo": null,
+      "url": "https://21st.dev/@dqnamo",
+      "kind": "component",
+      "license": "MIT as labelled by 21st.dev; not confirmed by the author (21st.dev says it made his profile automatically and he never signed up)",
+      "installable": true,
+      "core": true,
+      "needsAccount": true,
+      "audited": "component pages read 2026-12-22",
+      "components": [
+        "scramble-text",
+        "dynamic-button",
+        "scroll-fade-list",
+        "model-selector",
+        "signature",
+        "iridescent-foil",
+        "logo-trace-loader"
+      ],
+      "skills": [],
+      "for": "7 Kitchen UI studies published as React components: Scramble Text, Dynamic Button, Scroll Fade List, Model Selector, Animated Signature, Iridescent Foil, Logo Trace Loader",
+      "apply": "use a component only where it serves the brief; they install into a React project with shadcn set up, so in other stacks study them instead",
+      "requires": "a 21st.dev API key, made by the person at 21st.dev/mcp and set as the API_KEY_21ST environment variable in their own terminal, never pasted into chat; a React project with shadcn set up (components.json). Free 21st.dev accounts allow only a few installs a day (2 a day per 21st.dev's guide), so all 7 at once needs a paid plan or several days"
     }
   ],
   "coreSet": [
@@ -314,7 +339,8 @@
     "hallmark",
     "21st-dev",
     "hairline",
-    "unslop"
+    "unslop",
+    "kitchen-ui-components"
   ],
   "unresolved": [],
   "coreReferences": [

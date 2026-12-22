@@ -111,7 +111,7 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
-- **Core set:** the five repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop), each with when to apply it and what it needs, plus Kitchen UI (dqnamo.com/lab), which is studied for every brief but cannot be installed.
+- **Core set:** the five repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop), each with when to apply it and what it needs, plus 7 Kitchen UI components from 21st.dev (installed into the project with the shadcn CLI and the person's own 21st.dev API key) and the other 10 Kitchen UI studies (dqnamo.com/lab), which are studied for every brief but cannot be installed.
 - **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
 - **Other skills you can add:** every other installable skill in the library, one line each on what it does. Show this list at the install step; any the person picks go in with `--add id,id` and get their install steps.
 - **Read for patterns only:** design-system code and repositories without a confirmed license. These are never installed.

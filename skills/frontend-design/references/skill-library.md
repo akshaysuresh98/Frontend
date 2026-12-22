@@ -6,7 +6,7 @@ Each entry was audited at the commit and date given. Repositories change: check 
 
 ## Always-installed core set
 
-The owner of this skill chose five skill repositories to install for every brief, whatever the interview answers. The router lists them first every time; the picks for the brief come on top (up to three more). Installing is not the same as applying: each one is used only where it fits, and this skill stays in charge of the process. All five were checked on 2026-12-22: each ships agent skills and has a license.
+The owner of this skill chose five skill repositories and one set of components to install for every brief, whatever the interview answers. The router lists them first every time; the picks for the brief come on top (up to three more). Installing is not the same as applying: each one is used only where it fits, and this skill stays in charge of the process. All five were checked on 2026-12-22: each ships agent skills and has a license.
 
 | Skill | Repository and license | Skills installed | Apply when | Needs |
 | --- | --- | --- | --- | --- |
@@ -15,10 +15,13 @@ The owner of this skill chose five skill repositories to install for every brief
 | 21st.dev | [21st-dev/skill](https://github.com/21st-dev/skill), Apache-2.0 | `21st`, `21st-registry`, `21st-ai`, `21st-design-sync`, `21st-video` | React and shadcn component search and install | a 21st.dev account; the person signs in with `npx @21st-dev/cli login` or makes an API key in their 21st settings, never pasted into chat. The skill files are live copies hosted on 21st.dev and can change without a commit |
 | Hairline | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline), MIT | `hairline-create`, `hairline-adopt` | a small interactive line illustration, or an SVG turned into one | the `@lucasmarkes/hairline` package in the page |
 | Unslop | [heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0 | `unslop` | any existing or generated screen that looks generic | credit Unslop if its text is adapted |
+| Kitchen UI components | [21st.dev/@dqnamo](https://21st.dev/@dqnamo), MIT as labelled by 21st.dev, not confirmed by the author | 7 React components, installed into the project with the shadcn CLI: Scramble Text, Dynamic Button, Scroll Fade List, Model Selector, Animated Signature, Iridescent Foil, Logo Trace Loader | where a component serves the brief, in a React project with shadcn set up; in other stacks, study them instead | a 21st.dev API key the person makes and sets as `API_KEY_21ST` in their own terminal, never pasted into chat. Free accounts allow only a few installs a day (2 a day per 21st.dev's guide), so all 7 at once needs a paid plan or several days |
 
-One more page is in the core set but cannot be installed:
+About the Kitchen UI components: 21st.dev labels them MIT, but it also says it made dqnamo's profile automatically and that he never signed up, so the license is 21st.dev's label, not the author's word. The owner chose to install them on that basis (2026-12-22). Each installs with `npx shadcn@latest add "https://21st.dev/r/dqnamo/<component>?api_key=$API_KEY_21ST"`, as the component pages give it.
 
-- **Kitchen UI** ([dqnamo.com/lab](https://www.dqnamo.com/lab), by dqnamo; read 2026-12-22): 17 interaction studies, such as a tactile button, hold to confirm, a receipt printer, a detent knob, scramble text and contactless payment. The page shows demos and short usage snippets only: no source code, no package or registry to install from, and no license. So it is listed for every brief as a reference to study. Before designing interactive details, look at the studies that match the brief and describe in your own words how each one answers touch and motion; never copy its code, assets or look. If the author publishes the source with a license, it can move into the installed set.
+The other 10 Kitchen UI studies are in the core set but cannot be installed:
+
+- **Kitchen UI lab** ([dqnamo.com/lab](https://www.dqnamo.com/lab), by dqnamo; read 2026-12-22): of its 17 interaction studies, 10 (such as the receipt printer, detent knob, hold to confirm, tactile button, ticket and contactless payment) exist only as demos with short usage snippets: no source code, no package and no license. They are listed for every brief as a reference to study. Before designing interactive details, look at the studies that match the brief and describe in your own words how each one answers touch and motion; never copy its code, assets or look.
 
 ## How to pick
 
