@@ -141,7 +141,7 @@ export function score(brief) {
   if (b.motion === 'subtle' && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 2, 'interface motion should feel instant and purposeful', ['emil-design-eng']);
 
   // Product feel and prototypes.
-  if (['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 5, 'the work is an interface people operate, so feel and states matter most', ['emil-design-eng', 'break-ui']);
+  if (['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 5, 'the work is an interface people operate, so feel and states matter most', ['emil-design-eng']);
   if (has(b, 'prototype-variants')) add('emil-skills', 8, 'the brief asks to compare live prototypes', ['emil-design-eng', 'prototype']);
 
   // Interactive graphics.
@@ -221,7 +221,7 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
   const h = String(host || b.host).toLowerCase();
   const ranked = score(b);
   // The owner's core set goes in for every brief, whatever the answers. Each carries when to apply it.
-  const core = catalog.entries.filter((e) => e.core && e.installable).map((entry) => {
+  const core = catalog.coreSet.map((id) => catalog.entries.find((e) => e.id === id)).filter((e) => e && e.core && e.installable).map((entry) => {
     const r = ranked.find((x) => x.id === entry.id);
     return describe(entry, { id: entry.id, score: r ? r.score : 0, reasons: ['in your always-installed core set', ...(r ? r.reasons : [])], skills: skillsFor(entry, b) }, h, global);
   });
@@ -252,8 +252,8 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
     return { id: e.id, name: e.name, url: e.url, license: e.license, for: e.for, apply: e.apply, requires: e.requires, wanted: Boolean(r), reasons: r ? r.reasons : [], setup: e.setup[h] };
   });
   const considered = ranked.filter((r) => ![...installs, ...coreTools].some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
-  const coreReferences = catalog.entries.filter((e) => e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
-  return { host: h, installs, others, unknownAdds, coreReferences, coreTools, readOnly: readOnly(b).filter((e) => !e.core), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
+  const coreReferences = catalog.coreReferences.map((id) => catalog.entries.find((e) => e.id === id)).filter((e) => e && e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
+  return { host: h, installs, others, unknownAdds, coreReferences, coreTools, readOnly: readOnly(b).filter((e) => !e.core && !e.coreReference), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
 }
 
 const MOTION_STEPS = {

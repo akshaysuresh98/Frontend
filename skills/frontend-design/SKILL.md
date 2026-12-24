@@ -37,7 +37,7 @@ Read references/taste-rules.md once per task. It lists the current generated-pag
 
 ### 0. Map my design (when the brief is thin)
 
-When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It must follow the hard rule above: ask, wait, record, and re-check with `--check` before going on. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to list the owner's always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP), the two pages to study (Godly, Kitchen UI) and the tool for interactive graphics (Unicorn Studio), plus the best-fit specialist skills for the brief, and draft the design prompt, shows every other installable skill with a line on what it does so the person can add any, installs the full list after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
+When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It must follow the hard rule above: ask, wait, record, and re-check with `--check` before going on. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to list the owner's always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), the three pages to study (Godly, Kitchen UI, Anthropic's frontend-design) and the tool for interactive graphics (Unicorn Studio), plus the best-fit specialist skills for the brief, and draft the design prompt, shows every other installable skill with a line on what it does so the person can add any, installs the full list after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
 
 ### 1. Read the brief and the project
 
@@ -83,7 +83,7 @@ For a tech, SaaS, developer-tool, data, or AI product site, read references/saas
 
 ### 5. Write the design plan, then attack it
 
-Before any code, write a short plan:
+Before any code, write a short plan. Read Anthropic's frontend-design skill first (in the core set to study; never install it, since it shares this skill's name and replaces it): its subject-first idea and its two-pass plan are what this step builds on.
 
 - **Mode:** Persuade, Operate, Read, or Experience (step 1), and what that means for how bold to be.
 - **Specialist skill:** the skill picked in step 3 and the method it adds, or "none" with the reason.
@@ -94,13 +94,13 @@ Before any code, write a short plan:
 - **Layout:** an ASCII wireframe of the first screen at desktop and phone width, and a one-line plan for each later section. State the alignment logic.
 - **The one bold move:** the single memorable thing. Everything else stays quiet.
 - **Motion and graphics:** what moves, what it tells people about the subject, and the tool: CSS, GSAP, Unicorn Studio, or none. "None" is a good answer.
-- **Reflex check:** go through the reflex list in references/taste-rules.md. For each pattern the plan uses, remove it or write its reason. Then ask, for each axis (type, color, layout, first screen): "Would I have produced this for any similar product?" If yes, change it and say what changed.
+- **Reflex check:** go through the reflex list in references/taste-rules.md. For each pattern the plan uses, remove it or write its reason. Then ask, for each axis (type, color, layout, first screen): "Would I have produced this for any similar product?" If yes, change it and say what changed. A quick test: run the brief through your head again with a similar product in place of this one; any part of the plan you would arrive at again is a default, not a choice.
 
 Keep the plan in the task summary, or in DESIGN.md for project-wide work.
 
 ### 6. Write the content before styling it
 
-Decide the words and their order first; design follows the content. Use real product language. Keep to the copy budgets in references/taste-rules.md: a headline a person can read in one glance, one job per section, no paragraph a reader would skip. Choose a diagram, chart, illustration, product screenshot, or plain text according to what explains the idea best. For landing pages, read references/landing-pages.md.
+Decide the words and their order first; design follows the content. Use real product language. Keep to the copy budgets in references/taste-rules.md: a headline a person can read in one glance, one job per section, no paragraph a reader would skip. Name things by what people do, not by how the system works ("Notifications", not "Webhook config"). An action keeps one name through the whole flow: the button that says "Publish" leads to a message that says "Published". Error messages say what happened and how to fix it, without apologizing or being vague. An empty screen says what to do first. Choose a diagram, chart, illustration, product screenshot, or plain text according to what explains the idea best. For landing pages, read references/landing-pages.md.
 
 ### 7. Build the first screen alone
 
@@ -126,7 +126,11 @@ Stop when there are no P0 or P1 findings and every rubric score is 4 or more, or
 
 Fix issues in this order: broken behavior or inaccessible controls; content and hierarchy; layout and responsive behavior; typography and visual system; motion and surface details. The full review sequence and hard stops are in references/visual-qa.md. Before hand-off, run the finish kit in references/interaction-craft.md section 8 (title, sharing image, favicon, 404, console clean).
 
-For a redesign, compare the result with the audit and the before screenshots, and confirm that required routes, content, and behavior still exist.
+Then break it on purpose. On every screen that shows names, numbers, lists, or other data that changes, run break-ui (in the core set): it swaps in realistic worst-case data (a very long name, an email with no break point, a missing field, zero, one, and a thousand items, non-Latin text) behind a Demo data / Worst case switch that never ships, checks the real column width, 320 px, and 200 percent zoom, and lists what broke with the fix for each. It reports first; fix what the person picks, or all of it when they asked for a finished page, then flip through every state again, demo data included. Skip it for posters and pages whose text is all fixed.
+
+For a redesign, compare the result with the audit and the before screenshots, and confirm that required routes, content, and behavior still exist. When a page already works but the critique still calls it generic, offer Impeccable as a strict outside critic (a pick for redesigns; install it only with the person's yes, keep its fixes inside the brief, because it can add controls nobody asked for, and add its edit-time design hook only if they say so).
+
+Last, look at the whole page once more and take one decoration away: anything that does not serve the brief or the one bold move goes.
 
 ### 10. Hand off clearly
 

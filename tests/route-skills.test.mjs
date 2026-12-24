@@ -14,7 +14,7 @@ const router = join(scripts, 'route-skills.mjs');
 const run = (brief, ...extra) => JSON.parse(execFileSync('node', [router, join(here, 'fixtures', 'briefs', brief), '--json', ...extra]).toString());
 const picks = (r) => r.installs.filter((i) => !i.core);
 const ids = (r) => picks(r).map((i) => i.id);
-const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop', 'gsap-skills'];
+const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop', 'gsap-skills', 'break-ui'];
 const BRIEFS = ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app'];
 const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
 // A complete brief with some answers changed, run through the router.
@@ -197,11 +197,13 @@ test('core installs carry when to apply them, what they need, and the right Clau
   assert.match(r.prompt, /Core set \(always installed/);
 });
 
-test('Godly and Kitchen UI are core references for every brief: studied, never installed, Godly first', () => {
+test('Godly, Kitchen UI and Anthropic frontend-design are core references for every brief: studied, never installed, Godly first', () => {
   for (const f of BRIEFS) {
     const r = run(`${f}.json`);
-    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab'], f);
-    assert.ok(!r.installs.some((i) => /kitchen|godly/i.test(`${i.id} ${i.name}`)), f);
+    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab', 'https://github.com/anthropics/skills/tree/main/skills/frontend-design'], f);
+    assert.ok(![...r.installs, ...r.others].some((i) => /kitchen|godly|^frontend-design-anthropic$/i.test(i.id)), f);
+    assert.ok(!r.readOnly.some((x) => x.id === 'frontend-design-anthropic'), `${f}: listed once, as a core reference`);
+    assert.match(r.prompt, /Anthropic frontend-design, https:\/\/github\.com\/anthropics\/skills\/tree\/main\/skills\/frontend-design: always studied, never installed or copied\. Read it before writing the plan/, f);
     for (const site of [/godly\.design: always studied, never installed or copied/, /dqnamo\.com\/lab: always studied, never installed or copied/, /browse Godly .*only then write a direction/]) assert.match(r.prompt, site, f);
     assert.deepEqual(r.unresolved, []);
   }
@@ -258,4 +260,31 @@ test('a skill the person adds gets its install steps; a read-only or unknown id 
   assert.deepEqual(r.unknownAdds, ['carbon', 'nope']);
   assert.ok(!r.others.some((o) => o.id === 'canvas-design'));
   assert.match(r.prompt, /Skills the person chose to add/);
+});
+
+// From the MakeUseOf review of five design skills (2026-12): start with Anthropic's frontend-design,
+// finish with break-ui, and call Impeccable when a working app still looks generic.
+test('break-ui is in the core set on its own, installed by name, and never twice through the emil-skills pick', () => {
+  for (const f of BRIEFS) {
+    const r = run(`${f}.json`, '--host', 'claude-code');
+    const breakUi = r.installs.filter((i) => i.skills.includes('break-ui'));
+    assert.equal(breakUi.length, 1, `${f}: break-ui installed exactly once`);
+    assert.equal(breakUi[0].id, 'break-ui');
+    assert.ok(breakUi[0].core);
+    assert.deepEqual(breakUi[0].steps, ['npx skills add emilkowalski/skills --skill break-ui -a claude-code']);
+    assert.match(r.prompt, /break-ui \(Emil Kowalski\), from emilkowalski\/skills: installed for every brief\. Apply it here only if it fits: run it in step 9/, f);
+  }
+  const emil = catalog.entries.find((e) => e.id === 'emil-skills');
+  assert.ok(!emil.skills.includes('break-ui'));
+  const app = variant({ deliverable: 'web-app' }, {}, '--host', 'claude-code').out;
+  assert.ok(app.installs.some((i) => i.id === 'emil-skills' && !i.skills.includes('break-ui')));
+});
+
+test('Impeccable is picked for a redesign, with its slow run, scope and design-hook cautions carried along', () => {
+  const r = run('redesign-app.json', '--host', 'claude-code');
+  const imp = r.installs.find((i) => i.id === 'impeccable');
+  assert.ok(imp && !imp.core, 'a pick for this brief, not the core set');
+  assert.match(imp.apply, /keep its fixes inside the brief/);
+  assert.match(imp.requires, /design hook .* only with the person's yes/);
+  assert.ok(!picks(run('plain-landing.json')).some((i) => i.id === 'impeccable'), 'not on a quiet new page');
 });

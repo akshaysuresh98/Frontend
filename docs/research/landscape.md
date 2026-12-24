@@ -127,3 +127,15 @@ Errors found by the audit and fixed in the same round:
 - 83 links were opened. Prettyfolio now leads to a gambling site and two portfolios are offline, so all three were removed. Bestfolios and React Aria have new addresses.
 - Vercel's Web Interface Guidelines now has a license (MIT). It is a checklist rather than a skill, so it stays read-only.
 - Two tests failed on Windows because of path and line-ending differences. The files now have one line ending everywhere, and the tests run on three systems.
+
+## Seventh review: three skills from a hands-on test (2026-12-24)
+
+The owner asked for the skills in MakeUseOf's article "I use these 5 Claude Code skills to make vibe-coded apps look less vibe-coded" (read 2026-12-24) to be reviewed and added. The article tested five skills on one app. Its verdict keeps three: Anthropic's frontend-design to start a new app, break-ui to finish before anyone else sees it, and Impeccable for an app that works but looks generic. It found Taste Skill calm and readable and would skip UI UX Pro Max, whose result was generic and which shipped a heading bug because it never opened the page. All five were already in the library; each repository was read again at its current commit.
+
+| Skill | Source and license | Checked | Where it now sits |
+| --- | --- | --- | --- |
+| frontend-design (Anthropic) | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design), Apache-2.0 | commit 719bc4d | Core set, to study: read before every plan. It cannot be installed, because it shares this skill's name and replaces it. |
+| break-ui (Emil Kowalski) | [emilkowalski/skills](https://github.com/emilkowalski/skills), MIT | commit 82d613b, unchanged since 2026-12-17 | Core set, installed on its own for every brief; runs in step 9. |
+| Impeccable (Paul Bakaus) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0 | commit a6ee310 | Picked per brief: redesigns, and offered in step 9 when a working page still looks generic. Not in the core set: a run is slow, it can add controls nobody asked for, and its installer offers an edit-time hook that needs the person's yes. |
+
+What changed in the skill, in its own words: the plan step tests the plan by imagining a similar product and changing whatever comes out the same; the content step names actions by what people do and keeps one name per action through a flow; the review step breaks every data screen with realistic worst-case data, offers Impeccable where a working page still reads as generic, and ends by taking one decoration away. break-ui left the emil-skills pick so it is never installed twice.

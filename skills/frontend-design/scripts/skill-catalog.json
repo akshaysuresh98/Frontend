@@ -21,12 +21,16 @@
       "repo": "anthropics/skills",
       "license": "Apache-2.0",
       "installable": false,
-      "audited": "install tested 2026-12-22",
+      "audited": "commit 719bc4d, read 2026-12-24; install tested 2026-12-22",
       "skillsPath": "skills",
       "skills": [
         "frontend-design"
       ],
-      "for": "a second opinion on whether a direction is generic. It has the same name as this skill, so installing it replaces this skill"
+      "for": "Anthropic's own frontend design skill: ground the design in the subject, plan in two passes and test the plan against the generic default, spend boldness in one place, and write interface words plainly",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "coreReference": true,
+      "apply": "read it before writing the plan in step 5, as the base this skill builds on; never install it, because it has the same name as this skill and replaces it",
+      "requires": "nothing to install; read the SKILL.md on GitHub"
     },
     {
       "id": "gsap-skills",
@@ -66,13 +70,28 @@
         "animate",
         "choreograph",
         "gestures",
-        "break-ui",
         "review-animations",
         "fix-layout-shift",
         "mobile-native",
         "learn-taste"
       ],
-      "for": "how components feel, motion decisions, live prototypes, worst-case data"
+      "for": "how components feel, motion decisions, live prototypes and motion reviews (break-ui, from the same repository, is in the core set)"
+    },
+    {
+      "id": "break-ui",
+      "name": "break-ui (Emil Kowalski)",
+      "repo": "emilkowalski/skills",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 82d613b, checked 2026-12-24",
+      "skillsPath": "skills",
+      "skills": [
+        "break-ui"
+      ],
+      "for": "feeding a finished screen realistic worst-case data (long names, unbreakable emails, missing fields, zero, one and a thousand items, non-Latin text) behind a Demo data / Worst case switch, then listing what broke with the fix for each",
+      "core": true,
+      "apply": "run it in step 9 on every screen that shows names, numbers, lists or other changing data, before anyone else sees it; it reports first and fixes only what the person picks. Skip it for posters and pages whose text is all fixed",
+      "requires": "nothing beyond the project; its Demo data / Worst case switch is for development only and must not ship"
     },
     {
       "id": "threejs-skills",
@@ -99,12 +118,14 @@
       "repo": "pbakaus/impeccable",
       "license": "Apache-2.0",
       "installable": true,
-      "audited": "reviewed 2026-12-17",
-      "for": "strict distinctiveness and polish review of a finished page",
+      "audited": "commit a6ee310, checked 2026-12-24",
+      "for": "a strict design critic for a page that already works but looks generic: it scores the page, lists findings and fixes them",
       "skillsPath": "plugin/skills",
       "skills": [
         "impeccable"
-      ]
+      ],
+      "apply": "use it in step 9 on a redesign or a working page that still reads as generic; keep its fixes inside the brief, because it can add controls nobody asked for, and allow time, since a full run is slow",
+      "requires": "its own installer (npx impeccable install) also offers a design hook that scans every UI file the agent edits; add the hook only with the person's yes"
     },
     {
       "id": "hallmark",
@@ -376,12 +397,14 @@
     "21st-dev",
     "hairline",
     "unslop",
-    "gsap-skills"
+    "gsap-skills",
+    "break-ui"
   ],
   "unresolved": [],
   "coreReferences": [
     "godly",
-    "kitchen-ui"
+    "kitchen-ui",
+    "frontend-design-anthropic"
   ],
   "coreTools": [
     "unicorn-studio"
