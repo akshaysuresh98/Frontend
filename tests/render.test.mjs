@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, '..', 'skills', 'frontend-design', 'scripts', 'render.mjs');
+const script = join(here, '..', 'skills', 'frontend-taste', 'scripts', 'render.mjs');
 
 // True when no browser could start, which must be a clean stop. On GitHub a browser has to be there
 // (REQUIRE_BROWSER), so a machine without one fails instead of passing without having looked at anything.

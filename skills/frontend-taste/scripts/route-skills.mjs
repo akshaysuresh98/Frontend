@@ -179,7 +179,6 @@ export function readOnly(brief) {
   if (has(b, 'illustration')) ids.add('hairline');
   if (has(b, 'design-system')) { ids.add('astryx'); ids.add('awesome-design-systems'); }
   if (WEB.has(b.deliverable) && b.deliverable !== 'portfolio') ids.add('vercel-guidelines');
-  if (b.boldness === 'bold' && WEB.has(b.deliverable)) ids.add('frontend-design-anthropic');
   return [...ids].map((id) => catalog.entries.find((e) => e.id === id)).filter(Boolean);
 }
 
@@ -275,12 +274,12 @@ export function draftPrompt(brief, result) {
   const chosen = result.installs.filter((i) => i.chosen);
   const skills = picked.length
     ? picked.map((i) => `- ${i.name}, from ${i.repo}: ${i.reasons[0]}. Audit it and write its method before planning.`)
-    : ['- None beyond the core set. This brief is covered by the frontend-design skill and the core set.'];
+    : ['- None beyond the core set. This brief is covered by the Frontend Taste skill and the core set.'];
   const reads = result.readOnly.map((r) => `- ${r.name}, from ${r.repo}: ${r.for}. Read for patterns only.`);
   return [
     '# Design prompt',
     '',
-    'Use the frontend-design skill for this work, from step 1. The answers below come from the Map my design interview; treat them as the brief.',
+    'Use the Frontend Taste skill (frontend-taste) for this work, from step 1. The answers below come from the Map my design interview; treat them as the brief.',
     '',
     '## The brief',
     line('Deliverable', b.deliverable + (b.isRedesign ? ' (redesign of an existing page; keep its content and behavior)' : '')),
@@ -308,7 +307,7 @@ export function draftPrompt(brief, result) {
     line('Constraints', b.constraints),
     line('Deadline', b.deadline),
     '',
-    '## Core set (always installed; the frontend-design skill stays in charge of the process)',
+    '## Core set (always installed; Frontend Taste stays in charge of the process)',
     ...coreLines,
     ...(result.coreReferences || []).map((r) => `- ${r.name}, ${r.url}: always studied, never installed or copied. ${r.apply[0].toUpperCase()}${r.apply.slice(1)}.`),
     ...(toolLines.length ? ['', '## Tools (in the person\'s own account; ask before connecting)', ...toolLines] : []),
@@ -321,7 +320,7 @@ export function draftPrompt(brief, result) {
     '## How to work',
     '- Look before you design: browse Godly (https://godly.design), note one principle from each of three to five entries, and only then write a direction.',
     b.motion in MOTION_STEPS ? MOTION_STEPS[b.motion] : MOTION_STEPS.more,
-    '- Follow the ten steps of the frontend-design skill: write the plan with three directions, build the first screen alone, render at 1440, 768 and 390 px, score it, and fix it before building the rest.',
+    '- Follow the ten steps of the Frontend Taste skill: write the plan with three directions, build the first screen alone, render at 1440, 768 and 390 px, score it, and fix it before building the rest.',
     '- Never invent customers, numbers, logos, quotes or features. Label sample data on the page.',
     '- Hand off with the direction, tokens, the specialist skills used and their repositories, the last rubric scores, and anything not visually checked.',
     '',

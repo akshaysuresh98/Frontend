@@ -1,5 +1,5 @@
 {
-  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. installable: true means the repo is a set of agent skills with a confirmed license; it then needs skillsPath and skills (the exact names to install; folders maps a name to its folder where they differ). installable: false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. coreReference: true marks a page in the owner's core set that cannot be installed; it is listed for every brief to study, never copied. coreTool: true marks a tool the owner chose that runs in the person's own account; it is listed for every brief, and its setup steps are shown when the brief asks for it. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
+  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. This skill is called frontend-taste; no installable entry may carry that name, or installing it would replace this skill. installable: true means the repo is a set of agent skills with a confirmed license; it then needs skillsPath and skills (the exact names to install; folders maps a name to its folder where they differ). installable: false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. coreReference: true marks a page in the owner's core set that cannot be installed; it is listed for every brief to study, never copied. coreTool: true marks a tool the owner chose that runs in the person's own account; it is listed for every brief, and its setup steps are shown when the brief asks for it. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
   "reviewed": "2026-12-22",
   "entries": [
     {
@@ -20,17 +20,16 @@
       "name": "Anthropic frontend-design",
       "repo": "anthropics/skills",
       "license": "Apache-2.0",
-      "installable": false,
-      "audited": "commit 719bc4d, read 2026-12-24; install tested 2026-12-22",
+      "installable": true,
+      "audited": "commit 719bc4d, read 2026-12-24",
       "skillsPath": "skills",
       "skills": [
         "frontend-design"
       ],
       "for": "Anthropic's own frontend design skill: ground the design in the subject, plan in two passes and test the plan against the generic default, spend boldness in one place, and write interface words plainly",
-      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
-      "coreReference": true,
-      "apply": "read it before writing the plan in step 5, as the base this skill builds on; never install it, because it has the same name as this skill and replaces it",
-      "requires": "nothing to install; read the SKILL.md on GitHub"
+      "apply": "read it before writing the plan in step 5; Frontend Taste leads the process and this skill is its base. Where they differ, the brief wins, then Frontend Taste's rules",
+      "requires": "nothing; it is one SKILL.md. Install it only after Frontend Taste is installed under its new name, because an older copy of Frontend Taste called frontend-design sits in the same folder and would be replaced",
+      "core": true
     },
     {
       "id": "gsap-skills",
@@ -392,6 +391,7 @@
     }
   ],
   "coreSet": [
+    "frontend-design-anthropic",
     "astryx",
     "hallmark",
     "21st-dev",
@@ -403,8 +403,7 @@
   "unresolved": [],
   "coreReferences": [
     "godly",
-    "kitchen-ui",
-    "frontend-design-anthropic"
+    "kitchen-ui"
   ],
   "coreTools": [
     "unicorn-studio"

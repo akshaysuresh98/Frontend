@@ -9,12 +9,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const scripts = join(here, '..', 'skills', 'frontend-design', 'scripts');
+const scripts = join(here, '..', 'skills', 'frontend-taste', 'scripts');
 const router = join(scripts, 'route-skills.mjs');
 const run = (brief, ...extra) => JSON.parse(execFileSync('node', [router, join(here, 'fixtures', 'briefs', brief), '--json', ...extra]).toString());
 const picks = (r) => r.installs.filter((i) => !i.core);
 const ids = (r) => picks(r).map((i) => i.id);
-const CORE = ['astryx', 'hallmark', '21st-dev', 'hairline', 'unslop', 'gsap-skills', 'break-ui'];
+const CORE = ['frontend-design-anthropic', 'astryx', 'hallmark', '21st-dev', 'hairline', 'unslop', 'gsap-skills', 'break-ui'];
 const BRIEFS = ['scroll-story-next', 'poster', 'portfolio-3d', 'plain-landing', 'redesign-app'];
 const catalog = JSON.parse(readFileSync(join(scripts, 'skill-catalog.json'), 'utf8'));
 // A complete brief with some answers changed, run through the router.
@@ -136,7 +136,7 @@ test('an empty answer is not an answer, except where "none" is one', () => {
 });
 
 test('the gate also holds when the skill folder is a link, as installers create for several agents', () => {
-  const link = join(mkdtempSync(join(tmpdir(), 'linked-')), 'frontend-design');
+  const link = join(mkdtempSync(join(tmpdir(), 'linked-')), 'frontend-taste');
   symlinkSync(join(scripts, '..'), link, 'junction');
   const r = spawnSync('node', [join(link, 'scripts', 'route-skills.mjs'), join(here, 'fixtures', 'briefs', 'round-one-only.json'), '--check'], { encoding: 'utf8' });
   assert.equal(r.status, 4, 'an unfinished interview must not look finished');
@@ -197,13 +197,11 @@ test('core installs carry when to apply them, what they need, and the right Clau
   assert.match(r.prompt, /Core set \(always installed/);
 });
 
-test('Godly, Kitchen UI and Anthropic frontend-design are core references for every brief: studied, never installed, Godly first', () => {
+test('Godly and Kitchen UI are core references for every brief: studied, never installed, Godly first', () => {
   for (const f of BRIEFS) {
     const r = run(`${f}.json`);
-    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab', 'https://github.com/anthropics/skills/tree/main/skills/frontend-design'], f);
-    assert.ok(![...r.installs, ...r.others].some((i) => /kitchen|godly|^frontend-design-anthropic$/i.test(i.id)), f);
-    assert.ok(!r.readOnly.some((x) => x.id === 'frontend-design-anthropic'), `${f}: listed once, as a core reference`);
-    assert.match(r.prompt, /Anthropic frontend-design, https:\/\/github\.com\/anthropics\/skills\/tree\/main\/skills\/frontend-design: always studied, never installed or copied\. Read it before writing the plan/, f);
+    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab'], f);
+    assert.ok(![...r.installs, ...r.others].some((i) => /kitchen|godly/i.test(i.id)), f);
     for (const site of [/godly\.design: always studied, never installed or copied/, /dqnamo\.com\/lab: always studied, never installed or copied/, /browse Godly .*only then write a direction/]) assert.match(r.prompt, site, f);
     assert.deepEqual(r.unresolved, []);
   }
@@ -230,7 +228,7 @@ test('installing never wipes this skill or pulls in a whole repository', () => {
   for (const e of catalog.entries.filter((x) => x.installable)) {
     assert.ok(e.skillsPath && e.skills && e.skills.length, `${e.id} names its skills`);
     // Two skills with one name share a folder, so the second install replaces the first.
-    assert.ok(!e.skills.includes('frontend-design'), `${e.id} would replace this skill`);
+    assert.ok(!e.skills.includes('frontend-taste'), `${e.id} would replace this skill`);
   }
   const everything = catalog.entries.filter((e) => e.installable && !e.core).map((e) => e.id).join(',');
   for (const i of run('plain-landing.json', '--host', 'claude-code', '--add', everything).installs) {
@@ -287,4 +285,23 @@ test('Impeccable is picked for a redesign, with its slow run, scope and design-h
   assert.match(imp.apply, /keep its fixes inside the brief/);
   assert.match(imp.requires, /design hook .* only with the person's yes/);
   assert.ok(!picks(run('plain-landing.json')).some((i) => i.id === 'impeccable'), 'not on a quiet new page');
+});
+
+// The owner renamed this skill Frontend Taste (2026-12-24), so Anthropic's frontend-design no longer
+// shares its folder and installs with the core set. This skill leads; Anthropic's is its base.
+test('Anthropic frontend-design installs first in the core set under its own name, and this skill leads', () => {
+  for (const host of ['claude-code', 'claude-ai', 'codex']) {
+    const r = run('plain-landing.json', '--host', host);
+    const a = r.installs[0];
+    assert.equal(a.id, 'frontend-design-anthropic', host);
+    assert.ok(a.core && a.skills.length === 1 && a.skills[0] === 'frontend-design', host);
+    if (host === 'claude-code') assert.deepEqual(a.steps, ['npx skills add anthropics/skills --skill frontend-design -a claude-code']);
+    assert.ok(!r.readOnly.some((x) => x.id === 'frontend-design-anthropic'), `${host}: listed once`);
+    assert.match(r.prompt, /Use the Frontend Taste skill \(frontend-taste\) for this work/);
+    assert.match(r.prompt, /Anthropic frontend-design, from anthropics\/skills: installed for every brief/);
+  }
+  const skillMd = readFileSync(join(scripts, '..', 'SKILL.md'), 'utf8');
+  assert.match(skillMd, /^name: frontend-taste$/m);
+  assert.match(skillMd, /this skill leads the work/);
+  assert.match(skillMd, /## Working with Anthropic's frontend-design/);
 });

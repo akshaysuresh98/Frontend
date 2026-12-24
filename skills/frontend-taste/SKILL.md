@@ -1,10 +1,10 @@
 ---
-name: frontend-design
-description: Designs, builds, redesigns, or reviews web interfaces to a senior-designer standard, with a deliberate visual direction, concrete taste rules, crafted interactions, GSAP animation, Unicorn Studio interactive graphics, a vetted library of specialist skills to learn from first, and a required render-and-critique loop. Say "Map my design" to start with a short discovery interview that picks and installs the best-fit specialist skills and drafts the design prompt. Use when asked to build or improve a website, landing page, personal portfolio, SaaS or product site, web app screen, dashboard, component, form, diagram, illustration, animation, scroll-driven page, or interactive graphic, or to make a page look better, more premium, or less generic.
+name: frontend-taste
+description: Frontend Taste: designs, builds, redesigns, or reviews web interfaces to a senior-designer standard, with a deliberate visual direction, concrete taste rules, crafted interactions, GSAP animation, Unicorn Studio interactive graphics, a vetted library of specialist skills to learn from first, and a required render-and-critique loop. Say "Map my design" to start with a short discovery interview that picks and installs the best-fit skills and drafts the design prompt. Use when asked to build or improve a website, landing page, personal portfolio, SaaS or product site, web app screen, dashboard, component, form, diagram, illustration, animation, scroll-driven page, or interactive graphic, or to make a page look better, more premium, or less generic. When Anthropic's frontend-design skill is also installed, this skill leads the work and uses that one as its base.
 license: GPL-3.0-only
 ---
 
-# Frontend Design
+# Frontend Taste
 
 Use this skill when a task includes designing or changing a web interface, interaction, diagram, or illustration. The goal is agency-grade work: a page a senior designer would sign, that could only belong to this product, and that has been looked at, not just written.
 
@@ -25,9 +25,13 @@ This rule comes before everything else in this skill. When the Map my design int
 
 If the person says to skip the interview, write that in the brief, ask the one question you cannot do without (what are we making, and for whom), and continue. The router does not run without their answers, so pick any specialist skill by hand from the table in references/skill-library.md.
 
+## Working with Anthropic's frontend-design
+
+Anthropic's frontend-design skill is installed with the core set, so both skills may load for the same request. This one leads: it runs the interview, the plan, the build, and the render loop. Anthropic's skill is the base it builds on: its subject-first idea, its two-pass plan, its restraint, and its writing rules. Where the two differ, the brief wins first, then this skill's rules (accessibility floor, honesty rules, hard stops, and the reflex list with written reasons), then Anthropic's.
+
 ## Paths in this skill
 
-Every `references/...` and `scripts/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-design/scripts/slop-scan.mjs src/` or `node path/to/frontend-design/scripts/render.mjs http://localhost:3000`. All three need Node 18 or later. Only `render.mjs` needs anything more: a browser library that is already installed.
+Every `references/...` and `scripts/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-taste/scripts/slop-scan.mjs src/` or `node path/to/frontend-taste/scripts/render.mjs http://localhost:3000`. All three need Node 18 or later. Only `render.mjs` needs anything more: a browser library that is already installed.
 
 ## Before you start: calibrate
 
@@ -37,7 +41,7 @@ Read references/taste-rules.md once per task. It lists the current generated-pag
 
 ### 0. Map my design (when the brief is thin)
 
-When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It must follow the hard rule above: ask, wait, record, and re-check with `--check` before going on. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to list the owner's always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), the three pages to study (Godly, Kitchen UI, Anthropic's frontend-design) and the tool for interactive graphics (Unicorn Studio), plus the best-fit specialist skills for the brief, and draft the design prompt, shows every other installable skill with a line on what it does so the person can add any, installs the full list after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
+When the person says "Map my design", or asks for a page with little more than a name, run the discovery interview in references/design-interview.md first. In two or three short rounds it gathers what is being made, for whom, the one action, the proof, the feel, the stack, and how much motion and 3D. It must follow the hard rule above: ask, wait, record, and re-check with `--check` before going on. It saves the answers to `design-brief.json`, runs `node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out design-prompt.md` to list the owner's always-installed core set (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), the two pages to study (Godly, Kitchen UI) and the tool for interactive graphics (Unicorn Studio), plus the best-fit specialist skills for the brief, and draft the design prompt, shows every other installable skill with a line on what it does so the person can add any, installs the full list after the person says yes, and then continues from step 1 with that prompt as the brief. Skip it when the brief already answers these questions.
 
 ### 1. Read the brief and the project
 
@@ -83,7 +87,7 @@ For a tech, SaaS, developer-tool, data, or AI product site, read references/saas
 
 ### 5. Write the design plan, then attack it
 
-Before any code, write a short plan. Read Anthropic's frontend-design skill first (in the core set to study; never install it, since it shares this skill's name and replaces it): its subject-first idea and its two-pass plan are what this step builds on.
+Before any code, write a short plan. Read Anthropic's frontend-design skill first (installed with the core set): its subject-first idea and its two-pass plan are what this step builds on.
 
 - **Mode:** Persuade, Operate, Read, or Experience (step 1), and what that means for how bold to be.
 - **Specialist skill:** the skill picked in step 3 and the method it adds, or "none" with the reason.

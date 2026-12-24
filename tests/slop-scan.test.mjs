@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, '..', 'skills', 'frontend-design', 'scripts', 'slop-scan.mjs');
+const script = join(here, '..', 'skills', 'frontend-taste', 'scripts', 'slop-scan.mjs');
 const scanPaths = (...paths) => JSON.parse(execFileSync('node', [script, ...paths, '--json']).toString());
 const scan = (...files) => scanPaths(...files.map((f) => join(here, 'fixtures', f)));
 const ids = (r) => r.findings.filter((f) => !f.waived).map((f) => f.id);
@@ -96,7 +96,7 @@ test('judges motion by what the code does, not by words nearby', () => {
 });
 
 test('the code samples in motion-and-graphics.md pass the scanner', () => {
-  const doc = readFileSync(join(here, '..', 'skills', 'frontend-design', 'references', 'motion-and-graphics.md'), 'utf8');
+  const doc = readFileSync(join(here, '..', 'skills', 'frontend-taste', 'references', 'motion-and-graphics.md'), 'utf8');
   const dir = mkdtempSync(join(tmpdir(), 'samples-'));
   const samples = [...doc.matchAll(/```(html|jsx|js)\r?\n([\s\S]*?)```/g)];
   assert.ok(samples.length >= 6, `found ${samples.length} samples`);

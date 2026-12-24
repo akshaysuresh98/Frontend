@@ -113,7 +113,7 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
-- **Core set:** the seven repositories the owner installs for every brief (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), each with when to apply it and what it needs, plus three pages that are studied for every brief and cannot be installed: Godly (godly.design), browsed before any design direction; Kitchen UI (dqnamo.com/lab); and Anthropic's frontend-design skill, read before the plan, which shares this skill's name and so must never be installed.
+- **Core set:** the eight skills the owner installs for every brief (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), each with when to apply it and what it needs, plus two pages that are studied for every brief and cannot be installed: Godly (godly.design), browsed before any design direction, and Kitchen UI (dqnamo.com/lab).
 - **The tool for interactive graphics:** Unicorn Studio, with its setup steps when the brief asks for an interactive graphic. It runs in the person's own account.
 - **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
 - **Other skills you can add:** every other installable skill in the library, one line each on what it does. Show this list at the install step; any the person picks go in with `--add id,id` and get their install steps.

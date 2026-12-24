@@ -1,6 +1,6 @@
 # Frontend
 
-A design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
+Frontend Taste (`frontend-taste`), a design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
 
 It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with three optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
 
@@ -18,12 +18,18 @@ So the skill pairs **calibration** (a list of reflex patterns and concrete numbe
 Install it with the community skills installer:
 
 ```
-npx skills@latest add akshaysuresh98/Frontend --skill frontend-design
+npx skills@latest add akshaysuresh98/Frontend --skill frontend-taste
 ```
 
-Or copy `skills/frontend-design` into any skills folder your agent reads. You can also point an agent at `skills/frontend-design/SKILL.md` and ask it to follow it, with nothing installed.
+Or copy `skills/frontend-taste` into any skills folder your agent reads. You can also point an agent at `skills/frontend-taste/SKILL.md` and ask it to follow it, with nothing installed.
 
-To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
+**Updating from frontend-design.** Until 24 December 2026 this skill was called `frontend-design`, the same name as Anthropic's skill, which now installs with the core set. On a computer that has the old copy:
+
+1. Delete the old folder wherever it was installed: `.claude/skills/frontend-design` in a project, `~/.claude/skills/frontend-design` for all projects, and `.agents/skills/frontend-design` or `~/.agents/skills/frontend-design` if the installer or Codex put one there. In claude.ai, delete the old frontend-design skill in Settings, under Skills.
+2. Install this skill under its new name with the command above (in claude.ai, upload a ZIP of `skills/frontend-taste`).
+3. Install Anthropic's skill, which now has the folder to itself: `npx skills add anthropics/skills --skill frontend-design -a claude-code`. The Map my design router prints this step with the rest of the core set.
+
+To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
 
 Three tools have a fixed job in every design:
 
@@ -36,14 +42,14 @@ Three tools have a fixed job in every design:
 Or ask for design work as you normally would, for example:
 
 ```
-Use the frontend-design skill to build a personal portfolio for a GTM engineer. Read the portfolio-experience reference, use only verified work and outcomes, and make the case studies easy to inspect.
+Use the frontend-taste skill to build a personal portfolio for a GTM engineer. Read the portfolio-experience reference, use only verified work and outcomes, and make the case studies easy to inspect.
 ```
 
 The agent reads the brief and the code, writes a short design plan, builds the first screen, renders and scores it, fixes it, then finishes the rest and reports what it checked.
 
 ## How it works
 
-The skill runs ten steps, after an optional step 0 (the Map my design interview). The full detail is in [SKILL.md](skills/frontend-design/SKILL.md).
+The skill runs ten steps, after an optional step 0 (the Map my design interview). The full detail is in [SKILL.md](skills/frontend-taste/SKILL.md).
 
 1. **Read the brief and the project.** Goal, audience, key task, constraints, existing design system.
 2. **Audit before changing anything.** Record current routes, content, forms, and behavior so a redesign keeps them, and screenshot the current state if possible.
@@ -64,7 +70,7 @@ The skill runs ten steps, after an optional step 0 (the Map my design interview)
 - **Reflex:** a generated-page default. Allowed only with a written `design-reason`.
 - **Craft:** system drift, such as too many font sizes, radius values, or off-scale spacing.
 
-**Numbers instead of mood words.** From [taste-rules.md](skills/frontend-design/references/taste-rules.md):
+**Numbers instead of mood words.** From [taste-rules.md](skills/frontend-taste/references/taste-rules.md):
 
 - Type scale ratio 1.2 to 1.333, with 6 to 8 sizes per page.
 - Body text 17 to 20 px on marketing pages, 14 to 16 px in product UI, never under 12 px.
@@ -87,7 +93,7 @@ They need only Node 18 or later and are optional. The skill works without them.
 ### slop-scan.mjs: static scan
 
 ```
-node skills/frontend-design/scripts/slop-scan.mjs path/to/page.html [more paths] [--json] [--strict]
+node skills/frontend-taste/scripts/slop-scan.mjs path/to/page.html [more paths] [--json] [--strict]
 ```
 
 It reads HTML, CSS, JSX, TSX, Vue, Svelte, and Astro files (including Tailwind classes, fonts set in CSS custom properties, and next/font imports) and lists floor, reflex, and craft findings with the file, line, a sample, and a reason. Floor checks include blocked zoom, removed focus styles, missing `lang` or `alt`, text under 12 px, type sized only in `vw`, and blocked paste. Craft checks include too many sizes or radii, off-scale spacing, `transition: all`, and images without a size. It also checks GSAP and Unicorn Studio code: motion that ignores the reduced-motion setting, debug markers left on, animated layout properties, graphics without a description, and scripts without a fixed version. `--json` prints machine-readable output. `--strict` exits with code 2 when floor findings or unwaived reflex findings remain, which suits a CI check.
@@ -115,7 +121,7 @@ floor 1 · reflex 10 · craft 1 · waived 0
 ### route-skills.mjs: the Map my design router
 
 ```
-node skills/frontend-design/scripts/route-skills.mjs design-brief.json [--check] [--host claude-code|claude-ai|codex] [--global] [--add id,id] [--prompt-out design-prompt.md] [--json]
+node skills/frontend-taste/scripts/route-skills.mjs design-brief.json [--check] [--host claude-code|claude-ai|codex] [--global] [--add id,id] [--prompt-out design-prompt.md] [--json]
 ```
 
 It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints the core set and at most three more skills to install (with the reason, license, audit date, and exact install steps for the host), the other skills you can add with `--add`, the pages to study, the setup for Unicorn Studio when the brief asks for an interactive graphic, the repositories to read for patterns only, and a design prompt drafted from the answers. It stops when a required answer is missing (exit code 4) or a value is not one it knows (exit code 1). For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
@@ -123,7 +129,7 @@ It reads the interview answers in `design-brief.json`, scores every repository i
 ### render.mjs: screenshots and measurements
 
 ```
-node skills/frontend-design/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
+node skills/frontend-taste/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
 ```
 
 For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page, after scrolling through it once so lazy images and scroll reveals are in the picture), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images, canvases or gradients that needs a check by eye, text still invisible after scrolling, anything that keeps moving with reduced motion on, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
@@ -141,7 +147,7 @@ Frontend/
 ├── LICENSE                            GNU GPL v3.0
 ├── .github/workflows/test.yml         runs the tests on Linux, macOS and Windows for every push
 ├── skills/
-│   └── frontend-design/
+│   └── frontend-taste/
 │       ├── SKILL.md                   entry point agents read: calibration and the ten steps
 │       ├── references/
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
@@ -212,6 +218,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 10:** the install step also lists every other installable skill with a one-line description; `--add id,id` puts the ones you pick into the install list with their steps. Read-only repositories are never offered.
 - **Milestone 11:** three tools with a fixed job: Godly is browsed before any design direction, GSAP joins the core set for animation, and Unicorn Studio makes interactive graphics, with a new reference (motion-and-graphics.md) whose code was run in Chrome. An audit in the same round fixed the problems it found: the interview gate did nothing, and so seemed passed, when the installer linked the skill folder instead of copying it; the add list offered a skill that replaced this one; four repositories were installed without naming the skill; full-page screenshots left lazy images and scroll reveals blank; the gate accepted empty answers and ignored mistyped ones; one gallery link led to a gambling site; and two tests failed on Windows. The tests now run on Linux, macOS and Windows for every push. See docs/research/landscape.md.
 - **Milestone 12:** the three skills a December 2026 MakeUseOf test recommended are now part of the workflow. break-ui (Emil Kowalski) joins the core set and runs in step 9 on every screen that shows data, before anyone else sees it. Anthropic's frontend-design is read before every plan as a page to study, since installing it would replace this skill. Impeccable is picked for redesigns and offered when a working page still looks generic. The plan step gained the article's same-answer test, the content step its plain-words rules, and the review step its last pass that takes one decoration away.
+- **Milestone 13:** the skill is renamed Frontend Taste (`frontend-taste`), so Anthropic's frontend-design no longer shares its folder and now installs first in the core set. Frontend Taste leads the work and uses Anthropic's skill as its base. If you installed the skill before this change, see "Updating from frontend-design" in Quick start.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

@@ -5,7 +5,7 @@ The skill is a universal design methodology. Keep it useful across coding agents
 ## Core rules
 
 - Keep the canonical skill in the portable Agent Skills format: a folder whose name matches the required name field, with a SKILL.md using the required name and description metadata.
-- Keep everything the skill reads inside `skills/frontend-design`. Installers copy only that folder, so a link to `docs/` or the repository root breaks after install.
+- Keep everything the skill reads inside `skills/frontend-taste`. Installers copy only that folder, so a link to `docs/` or the repository root breaks after install.
 - Keep the core instructions model-agnostic and tool-optional. Mention browser, screenshot, image, or registry tools as capabilities to use when available, never as a required provider.
 - Prefer universal Markdown documentation. Add an agent-specific adapter only when it solves a real compatibility gap that the skill format cannot address.
 - Preserve the distinction between hard usability or accessibility failures and aesthetic choices.
@@ -15,7 +15,7 @@ The skill is a universal design methodology. Keep it useful across coding agents
 - Do not add third-party code, images, rules, datasets, or distinctive text without reviewing the exact source, license, dependency, and attribution requirements.
 - Record upstream sources and review dates for any future research-driven guidance.
 - Run code samples in a browser before adding them, with reduced motion on and off. The samples in references/motion-and-graphics.md must also pass scripts/slop-scan.mjs, which a test checks.
-- Never list a skill named `frontend-design` as installable: it would replace this one. Give the exact skill names for every installable repository.
+- Never list a skill named `frontend-taste` as installable: it would replace this one. Give the exact skill names for every installable repository.
 
 ## Tests
 
