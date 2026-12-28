@@ -1,0 +1,32 @@
+name: Sakta render check (temporary)
+
+# Temporary, on the sakta-render-check branch only: renders the made-up Sakta test page in the Chrome already
+# on the runner and uploads the pictures. Needs no secrets. The branch is deleted once the pictures are saved.
+on:
+  push:
+    branches: [sakta-render-check]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install a browser library (uses the Chrome already on the runner)
+        run: npm install -g playwright-core
+      - name: Capture the page
+        run: PW_PATH="$(npm root -g)/playwright-core" node sakta-check/capture.mjs
+      - name: Run the skill's own render check
+        run: node skills/frontend-taste/scripts/render.mjs sakta-check/index.html --out shots/render --widths 1440,390 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sakta-shots
+          path: shots
+          retention-days: 3
