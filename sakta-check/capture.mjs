@@ -18,8 +18,11 @@ async function run(name, viewport, motion) {
   await p.goto(page_url, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   const shot = (n, full = false) => p.screenshot({ path: `${out}/${name}-${n}.png`, fullPage: full });
-  await sleep(150); await shot('01-load');
-  await sleep(1600); await shot('02-compact');
+  await shot('01-load');
+  // let the one-time demo finish (it ends compact), or settle when motion is reduced
+  await sleep(motion === 'reduce' ? 400 : 6500); await shot('02-settled');
+  log.push(`${name} state after load: ${await p.$eval('#hero-host .island', (e) => e.dataset.state)}`);
+  if (await p.$eval('#hero-host .island', (e) => e.dataset.state) !== 'expanded') {
   // stop the demo, open the island, tick once
   const tap = async (sel, label) => {
     const hit = await p.evaluate((s) => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); const x = b.x + b.width / 2, y = b.y + b.height / 2;
@@ -28,8 +31,12 @@ async function run(name, viewport, motion) {
     try { await p.click(sel, { timeout: 3000 }); log.push(`${name} ${label}: real click worked`); }
     catch { log.push(`${name} ${label}: REAL CLICK BLOCKED, used a script click to go on`); await p.evaluate((s) => document.querySelector(s).click(), sel); }
   };
-  await tap('#hero-host .toggle', 'open island'); await sleep(900); await shot('03-open');
+  await tap('#hero-host .toggle', 'open island'); }
+  await sleep(900); await shot('03-open');
+  log.push(`${name} state before tick: ${await p.$eval('#hero-host .island', (e) => e.dataset.state)}`);
   await tap('#hero-host [data-tick]', 'tick'); await sleep(250); await shot('04-tick-mid'); await sleep(900); await shot('05-ticked');
+  log.push(`${name} count after tick: ${await p.$eval('#hero-host [data-count]', (e) => e.textContent)}`);
+  await tap('#hero-host .toggle', 'close island'); await sleep(800); await shot('05b-closed');
   // measurements
   const m = await p.evaluate(() => {
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
