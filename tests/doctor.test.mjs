@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,9 @@ const doctor = join(here, '..', 'skills', 'frontend-taste', 'scripts', 'doctor.m
 const run = (cwd, home, ...extra) => spawnSync('node', [doctor, '--home', home, '--json', ...extra], { cwd, encoding: 'utf8' });
 
 function setup() {
-  const root = mkdtempSync(join(tmpdir(), 'doctor-'));
+  // On macOS the temp folder is reached through a link (/var is /private/var), and the working folder is reported
+  // by its real path, so use the real path throughout.
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'doctor-')));
   const project = join(root, 'project');
   const home = join(root, 'home');
   // An old copy of this skill in the project, still called frontend-design.
