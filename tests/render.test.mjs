@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -59,4 +59,28 @@ test('--motion saves a screenshot per stop beside the first set, wherever the fl
   const report = JSON.parse(readFileSync(join(out, 'report-motion.json'), 'utf8'));
   assert.equal(report.reducedMotion, false);
   assert.ok(!('movesWithReducedMotion' in report.widths['390']), 'movement is expected here, so it is not reported');
+});
+
+test('--steps clicks, scrolls, resizes and saves a named picture per state, and reports a click that a person could not make', { timeout: 180000 }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'render-'));
+  const r = spawnSync('node', [script, join(here, 'fixtures', 'steps.html'), '--steps', join(here, 'fixtures', 'steps.json'), '--out', out, '--widths', '390'], { encoding: 'utf8' });
+  if (stoppedWithoutBrowser(r)) return;
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of ['390-step-01-panel-open.png', '390-step-02-the-end.png', '390-step-03-narrow.png']) assert.ok(existsSync(join(out, f)), f);
+  const steps = JSON.parse(readFileSync(join(out, 'report.json'), 'utf8')).widths['390'].steps;
+  assert.equal(steps.length, 10);
+  assert.equal(steps[8].ok, true, 'the page still fits after the window narrows');
+  assert.equal(steps[0].ok, true, 'the open button is clicked');
+  assert.equal(steps[2].ok, false); assert.match(steps[2].note, /covers it/);
+  assert.equal(steps[3].ok, false); assert.match(steps[3].note, /nothing on the page matches/);
+  assert.match(r.stdout, /2 of 10 steps failed/);
+});
+
+test('--steps with a file that is not a list of steps stops with a clear message', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'steps-'));
+  const bad = join(dir, 'bad.json');
+  writeFileSync(bad, JSON.stringify([{ tap: '#x' }]));
+  const r = spawnSync('node', [script, join(here, 'fixtures', 'clean.html'), '--steps', bad, '--out', dir], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /--steps must be a JSON list of steps/);
 });

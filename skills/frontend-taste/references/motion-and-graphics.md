@@ -88,7 +88,7 @@ On a phone, or with reduced motion on, nothing is pinned and the section reads a
 
 ### Rules
 
-1. **Everything that moves goes inside `gsap.matchMedia()`** with `(prefers-reduced-motion: no-preference)`, as above. GSAP does not check the setting for you.
+1. **Everything that moves goes inside `gsap.matchMedia()`** with `(prefers-reduced-motion: no-preference)`, as above. GSAP does not check the setting for you. Put any width condition in the same call, for example `(min-width: 961px) and (prefers-reduced-motion: no-preference)`. Never decide once at load with `matchMedia(...).matches` or `innerWidth`: a pin set up for a wide window stays on when the window narrows, and never starts when it widens. The scan reports that as `width-read-once`.
 2. **The page must be complete without the script.** Hide things from the script with `gsap.from()`, never in the stylesheet. Then a blocked script leaves a plain page, not a blank one.
 3. **Fade content with `opacity`, not `autoAlpha`.** `autoAlpha` also sets `visibility: hidden`, so until the reveal runs, the Tab key skips the links inside, and screen readers and find-in-page cannot reach the text. Keep `autoAlpha` for things that really are closed, such as a menu.
 4. **Content near the end of the page can stay invisible for good.** A trigger such as `top 75%` may sit further down than the page can scroll, so it never fires. Write `clamp(top 75%)`, and call `ScrollTrigger.refresh()` when the trigger is created after the page has loaded (a route change, a tab, loaded content). `clamp()` alone is not enough in that case.

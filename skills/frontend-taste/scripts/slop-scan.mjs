@@ -293,6 +293,12 @@ function scanFile(file, findings, system) {
   if (/scrollTrigger/i.test(code)) for (const m of code.matchAll(/\bmarkers\s*:\s*true\b/g)) {
     add('gsap-markers', 'floor', m.index, m[0], 'ScrollTrigger debug markers are on, so visitors see them. Remove markers before hand-off.');
   }
+  // A pin or scroll effect set up once for the width at load breaks when the window is resized past the breakpoint.
+  if (/ScrollTrigger/.test(code) && !/gsap\s*\.\s*matchMedia\s*\(|ScrollTrigger\s*\.\s*matchMedia\s*\(/.test(code)) {
+    for (const m of code.matchAll(/\bmatchMedia\s*\(\s*['"`][^'"`]*(?:min|max)-width[^'"`]*['"`]\s*\)\s*\.\s*matches\b|\binnerWidth\s*[<>]=?\s*\d+/g)) {
+      add('width-read-once', 'craft', m.index, m[0], 'The scroll effect is set up for the window width at load, so it breaks when the window is resized past that width (a pin that stays on a phone, or never starts on a wide screen). Set it up inside gsap.matchMedia() with the width condition, so it undoes and redoes itself.');
+    }
+  }
   for (const m of code.matchAll(/\b(?:gsap|tl|timeline)\s*\.\s*(?:to|from|fromTo)\s*\(/g)) {
     const vars = callArguments(code, m.index + m[0].length - 1);
     const layout = vars.match(/[{,]\s*(width|height|top|left|right|bottom|margin[a-z]*|padding[a-z]*)\s*:/i);

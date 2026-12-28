@@ -1,0 +1,42 @@
+# render-on-github.yml: the GitHub backup for the visual check (references/visual-qa.md, "Render on GitHub").
+# Use it only when no browser can open the page here, and only after the person's yes, which names the repo and
+# says whether it is public. Copy it to .github/workflows/ on a temporary branch named design-render-<something>,
+# with the page and render.mjs under .design-review/ (see the reference for the layout). Nothing goes on main.
+#
+# It renders with the Chrome already on GitHub's machine (no browser download), at the width sweep, still and
+# moving, then commits the pictures back to the same branch. Downloading a run's artifacts is blocked in some
+# environments; a commit is not. A push made with the run's own token starts no new run.
+name: Render a page (temporary)
+
+on:
+  push:
+    branches: ['design-render-*']
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install a browser library (it uses the Chrome already on the machine)
+        run: npm install -g playwright-core
+      - name: Render still, then moving
+        run: |
+          page=".design-review/page/index.html"
+          steps=""; [ -f .design-review/steps.json ] && steps="--steps .design-review/steps.json"
+          node .design-review/render.mjs "$page" --out .design-review/shots --widths sweep $steps || true
+          node .design-review/render.mjs "$page" --out .design-review/shots --widths 1440,390 --motion $steps || true
+      - name: Save the pictures on this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .design-review/shots
+          git commit -q -m "Rendered pictures (temporary)" || echo "nothing to commit"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"

@@ -1,0 +1,36 @@
+[
+  {
+    "click": "#open"
+  },
+  {
+    "shot": "panel-open"
+  },
+  {
+    "click": "#covered"
+  },
+  {
+    "click": "#no-such-thing"
+  },
+  {
+    "scroll": "#end",
+    "offset": -200
+  },
+  {
+    "shot": "the end"
+  },
+  {
+    "press": "Escape"
+  },
+  {
+    "wait": 100
+  },
+  {
+    "resize": [
+      320,
+      700
+    ]
+  },
+  {
+    "shot": "narrow"
+  }
+]

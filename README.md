@@ -139,10 +139,14 @@ Lists every `frontend-design` and `frontend-taste` folder in `.claude/skills` an
 ### render.mjs: screenshots and measurements
 
 ```
-node skills/frontend-taste/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
+node skills/frontend-taste/scripts/render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390|sweep] [--state "#pricing"] [--scheme dark] [--motion] [--steps steps.json]
 ```
 
 For each width it saves `<width>-fold.png` (the first screen) and `<width>-full.png` (the whole page, after scrolling through it once so lazy images and scroll reveals are in the picture), plus `report.json` with measurements: horizontal overflow, smallest rendered text, number of font sizes, fonts that are not available, low-contrast text (any CSS color format, including OKLCH, with transparency blended in), text over images, canvases or gradients that needs a check by eye, text still invisible after scrolling, anything that keeps moving with reduced motion on, controls under 24 px, images without a size, broken images, console errors, failed requests, whether the first heading and first action fit the first screen, and how many all-caps labels render. The measurements are prompts for review, not verdicts; the agent still has to look at the screenshots.
+
+`--widths sweep` renders 11 widths from 320 to 1920, which catches the layouts that break between the usual three. `--steps steps.json` then walks the page through its states at each width from a fresh load: a JSON list of `{"click": selector}`, `{"hover": selector}`, `{"press": key}`, `{"scroll": selector or px, "offset": px}`, `{"resize": [width, height]}`, `{"wait": ms}` and `{"shot": name}` steps, saving `<width>-step-<nn>-<name>.png` for each shot. A click that something else covers is reported as one a person could not make, and a resize that leaves the page wider than the window is reported too. Use it for menus, dialogs, a demo people tap, and each state of a pinned section, which a full-page picture shows only as a long blank gap.
+
+When no browser can start here, `scripts/render-on-github.yml` renders the page on GitHub's machines instead, on a temporary branch, and only after the person's yes (references/visual-qa.md, "Render on GitHub, after a yes").
 
 The normal run asks the page for reduced motion, so everything must be visible and still. Add `--motion` for a page that animates: it saves one screenshot per screen on the way down (`<width>-motion-1.png` and so on) and `report-motion.json` beside the first set.
 
@@ -178,7 +182,8 @@ Frontend/
 │           ├── doctor.mjs             finds and, with --clean, removes old copies from before the rename
 │           ├── skill-catalog.json     machine copy of the skill library that the router reads
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
-│           └── render.mjs             screenshots at three widths, still or moving, plus measurements (uses an installed browser library)
+│           ├── render.mjs             screenshots at three widths or a sweep, still or moving, states by steps, plus measurements (uses an installed browser library)
+│           └── render-on-github.yml   workflow that renders a page on GitHub's machines, on a temporary branch, after the person's yes
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
 │   ├── route-skills.test.mjs          router picks, the interview gate, install steps per host, drafted prompt, catalog matches the library
@@ -236,6 +241,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 14:** an audit round and new sources. Every install is pinned to the commit that was read and a fixed installer version; SKILL.md gained one order for when rules disagree and a security section; every core skill still installs, but only Anthropic's frontend-design is read on every brief. The library gained No Slop UI, no-slop-design, design-anti-slop, affectUI, Cinetic and transitions.dev, read-only Remotion skills, Inspora as a gallery beside Godly, and 12 animation and graphics libraries kept as project dependencies, never skills. Skills that do the same job are grouped so only one is picked. A project's PRD can answer most of the interview, which still asks what it leaves open. The scanner now reads Tailwind v4 @theme sizes and class lists built with cn(), clsx() and template literals, and doctor.mjs finds old copies from before the rename.
 - **Milestone 15:** fixes from the first full test (a made-up SaaS page and its launch film): a page check for when no browser can render (code checks, a provisional score, never a pass), a launch-video section in references/motion-and-graphics.md, a fallback for reading Godly and Inspora as text, the router's printed list now says when each skill is read, and Cinetic's real setup needs and a rule for music it cannot clear.
 - **Milestone 16:** fixes from the second test (a Dynamic Island to-do page and its film): rich motion now picks Emil Kowalski's motion skills (animate, choreograph, review-animations) with transitions.dev alongside; a new `product-demo` need for a live demo of the product built in the page's own code, apart from Unicorn Studio's visual effects; a written `design-reason` can now waive a craft finding (never a floor one); when no browser works, the person is asked for phone and computer screenshots, which then count as the rendered check; and the macOS test run has its own workflow, so a newer push no longer cancels it while it waits for a Mac.
+- **Milestone 17:** fixes from checking the second test page in a real browser. `render.mjs` gains `--steps` (clicks, hovers, key presses, scrolling to a point in a pinned section, resizing the open window, and a named picture per state), `--widths sweep` (11 widths from 320 to 1920), and a note in its report when a page has a pinned section. The visual check now says to sweep the widths and resize both ways before calling a page responsive, that a full-page picture draws a pinned section as a blank gap that is not a fault, and how to render on GitHub when no browser works, after a yes that names the repo and whether it is public, with the clean-up of the temporary branch. The scan reports `width-read-once`: a scroll effect set up for the window width at load instead of inside `gsap.matchMedia()`.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

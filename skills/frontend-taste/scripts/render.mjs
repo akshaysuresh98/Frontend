@@ -3,6 +3,7 @@
 //
 // Usage:
 //   node render.mjs <url-or-html-file> [--out ./design-review] [--widths 1440,768,390] [--state "#pricing"] [--scheme dark] [--motion]
+//                   [--steps steps.json]   (--widths sweep renders 11 widths from 320 to 1920)
 //
 // Output, in --out:
 //   <width>-fold.png   the first screen at that width (what people see before scrolling)
@@ -13,6 +14,18 @@
 // moves as it does for most visitors, and the files sit beside the first set: <width>-motion-fold.png,
 // <width>-motion-1.png, -2.png and so on (one per screen while scrolling), <width>-motion-full.png and
 // report-motion.json. Run both for any page with GSAP or a Unicorn Studio scene.
+//
+// --steps steps.json walks the page through its states at each width, after the measurements, from a fresh
+// load: a JSON list of steps, each one of
+//   {"click": "#menu-button"}  a real click, as a person makes it (a click something else covers is reported)
+//   {"hover": ".card"}  {"press": "Escape"}  {"wait": 600}  (milliseconds)
+//   {"scroll": "#pricing", "offset": 600}  scroll so that element's top is offset px above the screen's top
+//   {"scroll": 1200}  scroll to that many px from the top
+//   {"resize": [390, 844]}  change the window size while the page is open (a scroll effect set up once for a
+//                          wide window often breaks when the window narrows; check both ways)
+//   {"shot": "menu-open"}  save <width><-motion>-step-<nn>-menu-open.png
+// Use it for menus, dialogs, a demo people click, and each state of a pinned, scroll-driven section: a
+// full-page picture shows a pinned section as a long blank gap that nobody sees while scrolling.
 //
 // It uses a browser library that is already installed (playwright, playwright-core, puppeteer or
 // puppeteer-core) and never installs anything. If none is found, or it cannot start a browser, it exits
@@ -30,13 +43,13 @@
 
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
-const usage = 'Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390] [--state "#anchor"] [--scheme light|dark] [--motion]';
+const usage = 'Usage: node render.mjs <url-or-html-file> [--out dir] [--widths 1440,768,390|sweep] [--state "#anchor"] [--scheme light|dark] [--motion] [--steps steps.json]';
 if (args.includes('-h') || args.includes('--help')) { console.log(usage); process.exit(0); }
 const target = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && args[i - 1] !== '--motion'));
 if (!target) {
@@ -44,11 +57,23 @@ if (!target) {
   process.exit(1);
 }
 const outDir = resolve(opt('--out', './design-review'));
-const widths = opt('--widths', '1440,768,390').split(',').map((w) => parseInt(w, 10)).filter(Boolean);
+// --widths sweep: the widths between the usual three, where layouts break most (a 6/6 split with a big heading
+// just above a breakpoint, a phone wider or narrower than 390).
+const SWEEP = '320,375,414,600,768,900,1024,1180,1280,1440,1920';
+const widthsArg = opt('--widths', '1440,768,390');
+const widths = (widthsArg === 'sweep' ? SWEEP : widthsArg).split(',').map((w) => parseInt(w, 10)).filter(Boolean);
 const heights = { default: 900, 768: 1024, 390: 844, 375: 812 };
 const state = opt('--state', '');
 const scheme = opt('--scheme', 'light') === 'dark' ? 'dark' : 'light';
 const motion = args.includes('--motion');
+const stepsFile = opt('--steps', '');
+let steps = [];
+if (stepsFile) {
+  try { steps = JSON.parse(readFileSync(resolve(stepsFile), 'utf8')); } catch (e) { console.error(`render: could not read --steps ${stepsFile}: ${e.message}`); process.exit(1); }
+  const known = ['click', 'hover', 'press', 'wait', 'scroll', 'resize', 'shot'];
+  const bad = Array.isArray(steps) ? steps.filter((st) => !st || typeof st !== 'object' || !Object.keys(st).some((k) => known.includes(k))) : [steps];
+  if (!Array.isArray(steps) || bad.length) { console.error(`render: --steps must be a JSON list of steps, each with one of ${known.join(', ')}. Not understood: ${JSON.stringify(bad[0])}`); process.exit(1); }
+}
 const tag = motion ? '-motion' : '';
 const reducedMotion = motion ? 'no-preference' : 'reduce';
 const MAX_STOPS = 12; // screenshots per width with --motion
@@ -278,19 +303,78 @@ function measure() {
   };
 }
 
+// What sits on top at the middle of an element, for a click that something else covers.
+const coverOf = (sel) => {
+  const e = document.querySelector(sel); if (!e) return null;
+  const b = e.getBoundingClientRect(); const x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const top = document.elementFromPoint(x, y);
+  if (!top || top === e || e.contains(top)) return null;
+  return `${top.tagName.toLowerCase()}${top.id ? '#' + top.id : ''}${typeof top.className === 'string' && top.className ? '.' + top.className.trim().split(/\s+/).join('.') : ''}`;
+};
+
+// Walk the page through the states listed in --steps, from a fresh load.
+async function runSteps(page, w) {
+  const results = [];
+  await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+  await page.evaluate(async () => { if (document.fonts) await document.fonts.ready; return true; });
+  await pause(400);
+  let n = 0;
+  for (const st of steps) {
+    const r = { step: st, ok: true };
+    try {
+      if (st.click) {
+        const found = await page.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; e.scrollIntoView({ block: 'center' }); return true; }, st.click);
+        if (!found) { r.ok = false; r.note = 'nothing on the page matches this selector'; }
+        else {
+          await pause(150);
+          const cover = await page.evaluate(coverOf, st.click);
+          if (cover) { r.ok = false; r.note = `a person could not click it: ${cover} covers it`; }
+          else await Promise.race([page.click(st.click), pause(5000).then(() => { throw new Error('the click did not finish in 5 s'); })]);
+        }
+      } else if (st.hover) {
+        await page.hover(st.hover);
+      } else if (st.press) {
+        await page.keyboard.press(st.press);
+      } else if (st.wait) {
+        await pause(Math.min(Number(st.wait) || 0, 10000));
+      } else if (st.resize) {
+        const [rw, rh] = Array.isArray(st.resize) ? st.resize : [st.resize, heights[st.resize] || heights.default];
+        if (page.setViewportSize) await page.setViewportSize({ width: rw, height: rh }); else await page.setViewport({ width: rw, height: rh });
+        await pause(800);
+        r.overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+        if (r.overflow) { r.ok = false; r.note = `the page is wider than the window after resizing to ${rw} px`; }
+      } else if (st.scroll !== undefined) {
+        await page.evaluate(({ to, offset }) => {
+          if (typeof to === 'number') { scrollTo(0, to); return; }
+          const e = document.querySelector(to); if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY + (offset || 0));
+        }, { to: st.scroll, offset: st.offset || 0 });
+        await pause(500);
+      }
+      if (st.shot) {
+        n += 1;
+        const name = String(st.shot).replace(/[^a-z0-9-]+/gi, '-').slice(0, 40);
+        r.file = `${w}${tag}-step-${String(n).padStart(2, '0')}-${name}.png`;
+        await page.screenshot({ path: join(outDir, r.file) });
+      }
+    } catch (e) { r.ok = false; r.note = String(e.message || e).split('\n')[0]; }
+    results.push(r);
+  }
+  return results;
+}
+
 async function main() {
   const found = loadLibrary();
   if (!found) {
     console.error('render: no browser library found (playwright, playwright-core, puppeteer, puppeteer-core).');
     console.error('To enable screenshots once: npm install -g playwright-core (it uses your installed Chrome or Edge; no browser download).');
-    console.error('Use the agent\'s own browser or screenshot tool instead. If none can open the page, follow "When nothing can render" in references/visual-qa.md.');
+    console.error('Use the agent\'s own browser or screenshot tool instead. If none can open the page, offer "Render on GitHub, after a yes" in references/visual-qa.md, then "When nothing can render".');
     process.exit(3);
   }
   let session;
   try { session = await openBrowser(found); } catch (e) {
     console.error(`render: ${found.name} is installed, but ${String(e.message || e)}`);
     console.error('Install Google Chrome or Microsoft Edge, or set CHROME_PATH to a Chrome or Chromium executable, or use the agent\'s own browser tool.');
-    console.error('If no browser can open the page, follow "When nothing can render" in references/visual-qa.md.');
+    console.error('If no browser can open the page, offer "Render on GitHub, after a yes" in references/visual-qa.md, then "When nothing can render".');
     process.exit(3);
   }
   mkdirSync(outDir, { recursive: true });
@@ -314,6 +398,8 @@ async function main() {
       await page.screenshot({ path: join(outDir, `${w}${tag}-full.png`), fullPage: true });
       report.widths[w] = { ...(await page.evaluate(measure)), scrollStops: stops, consoleErrors, failedRequests };
       if (!motion) report.widths[w].movesWithReducedMotion = await keepsMoving(page);
+      report.widths[w].pinnedSections = await page.evaluate(() => document.querySelectorAll('.pin-spacer, [data-pin]').length);
+      if (steps.length) report.widths[w].steps = await runSteps(page, w);
       await page.closeAll();
     }
   } finally {
@@ -343,7 +429,11 @@ async function main() {
     if (r.consoleErrors.length) flags.push(`${r.consoleErrors.length} console errors`);
     if (r.failedRequests.length) flags.push(`${r.failedRequests.length} failed requests`);
     if (!r.title) flags.push('no page title');
+    if (r.pinnedSections) flags.push('a pinned or sticky section: the full-page picture shows it as a long blank gap that is not there while scrolling, so judge it from --steps or --motion pictures');
+    const failedSteps = r.steps ? r.steps.filter((x) => !x.ok) : [];
+    if (failedSteps.length) flags.push(`${failedSteps.length} of ${r.steps.length} steps failed: ${failedSteps.map((x) => `${JSON.stringify(x.step)} (${x.note})`).join('; ')}`);
     console.log(`${w}px: ${r.screens} screens tall. ${flags.length ? flags.join('; ') : 'no measured problems'}`);
+    if (r.steps) console.log(`${w}px steps: ${r.steps.length - failedSteps.length} of ${r.steps.length} ran, ${r.steps.filter((x) => x.file).length} pictures (${w}${tag}-step-*.png).`);
   }
   console.log(`Screenshots and ${reportName} in ${outDir}. Now look at every screenshot before judging.`);
   if (!existsSync(join(outDir, `${widths[0]}${tag}-fold.png`))) process.exit(1);

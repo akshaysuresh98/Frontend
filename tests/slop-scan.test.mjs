@@ -142,3 +142,12 @@ test('a written reason waives a craft finding that comes from the subject, such 
   assert.ok(radii, 'the radius count is still reported');
   assert.ok(radii.waived, 'and the written reason waives it');
 });
+
+test('flags a scroll effect set up for the width at load, and not one set up with gsap.matchMedia', () => {
+  assert.ok(ids(scan('width-once.html')).includes('width-read-once'));
+  const dir = mkdtempSync(join(tmpdir(), 'scan-'));
+  const fixed = readFileSync(join(here, 'fixtures', 'width-once.html'), 'utf8')
+    .replace(/const wide[\s\S]*?\n(?=<\/script>)/, "gsap.matchMedia().add('(min-width: 961px)', () => { ScrollTrigger.create({ trigger: '#s', pin: true, end: '+=800' }); });\n");
+  writeFileSync(join(dir, 'fixed.html'), fixed);
+  assert.ok(!ids(scanPaths(join(dir, 'fixed.html'))).includes('width-read-once'));
+});
