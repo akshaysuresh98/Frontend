@@ -313,7 +313,7 @@
       ],
       "group": "video",
       "for": "launch films, product ads, software demos and kinetic type as video, directed, timed, scored and reviewed",
-      "requires": "the cinetic skill builds on Remotion, whose licence is free for individuals and companies of up to 3 people; larger companies need a Remotion company licence. The studio needs Python with numpy, scipy, skia-python and OpenCV. Sounds in its catalog carry their own terms and credits"
+      "requires": "the cinetic skill builds on Remotion, whose licence is free for individuals and companies of up to 3 people; larger companies need a Remotion company licence. The studio's scripts need Python 3.10+ and FFmpeg; NumPy for timing and its renderer; skia-python and uharfbuzz only for its lettering (skia-python fails to load on many headless Linux machines, so draw frames with Pillow or cairo there); OpenCV only for its effects tools. Use music only when its terms are checked; otherwise silence or generated sound. Sounds in its catalog carry their own terms and credits"
     },
     {
       "id": "transitions-dev",
