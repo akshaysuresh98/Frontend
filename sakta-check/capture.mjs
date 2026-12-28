@@ -21,8 +21,15 @@ async function run(name, viewport, motion) {
   await sleep(150); await shot('01-load');
   await sleep(1600); await shot('02-compact');
   // stop the demo, open the island, tick once
-  await p.click('#hero-host .toggle'); await sleep(900); await shot('03-open');
-  await p.click('#hero-host [data-tick]'); await sleep(250); await shot('04-tick-mid'); await sleep(900); await shot('05-ticked');
+  const tap = async (sel, label) => {
+    const hit = await p.evaluate((s) => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      return { at: [Math.round(x), Math.round(y)], stack: document.elementsFromPoint(x, y).slice(0, 4).map((n) => n.tagName + '.' + (n.className && n.className.baseVal === undefined ? n.className : '')) }; }, sel);
+    log.push(`${name} ${label} hit-test ${JSON.stringify(hit)}`);
+    try { await p.click(sel, { timeout: 3000 }); log.push(`${name} ${label}: real click worked`); }
+    catch { log.push(`${name} ${label}: REAL CLICK BLOCKED, used a script click to go on`); await p.evaluate((s) => document.querySelector(s).click(), sel); }
+  };
+  await tap('#hero-host .toggle', 'open island'); await sleep(900); await shot('03-open');
+  await tap('#hero-host [data-tick]', 'tick'); await sleep(250); await shot('04-tick-mid'); await sleep(900); await shot('05-ticked');
   // measurements
   const m = await p.evaluate(() => {
     const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
@@ -40,7 +47,7 @@ async function run(name, viewport, motion) {
   await p.evaluate(() => scrollTo(0, 0)); await sleep(400);
   await shot('08-full', true);
   // dialog
-  await p.click('header [data-open]'); await sleep(400); await shot('09-dialog');
+  await tap('header [data-open]', 'waitlist'); await sleep(400); await shot('09-dialog');
   await ctx.close();
 }
 await run('desktop', { width: 1440, height: 900 }, 'no-preference');
