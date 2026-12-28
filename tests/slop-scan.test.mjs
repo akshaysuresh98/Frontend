@@ -135,3 +135,10 @@ test('a written reason waives a reflex found inside class helpers, never a floor
   assert.ok(r.findings.find((f) => f.id === 'caps-labels').waived);
   assert.ok(r.findings.filter((f) => f.tier === 'floor').every((f) => !f.waived));
 });
+
+test('a written reason waives a craft finding that comes from the subject, such as a device frame', () => {
+  const r = scan('device-radii.html');
+  const radii = r.findings.find((f) => f.id === 'radius-values');
+  assert.ok(radii, 'the radius count is still reported');
+  assert.ok(radii.waived, 'and the written reason waives it');
+});

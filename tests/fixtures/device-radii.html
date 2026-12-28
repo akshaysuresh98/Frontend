@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Device frame</title>
+<style>
+/* design-reason: radius-values: the phone frame and its Dynamic Island keep Apple's own corner radii */
+:root{--r:8px}
+body{font:400 1.125rem/1.5 system-ui;color:#000;background:#fff}
+.btn{border-radius:var(--r)}
+.pill{border-radius:999px}
+.phone{border-radius:62px 62px 0 0}
+.screen{border-radius:50px 50px 0 0}
+.island{border-radius:19px}
+.island.open{border-radius:46px}
+.icon{border-radius:2px}
+</style></head>
+<body><main><h1>Device frame</h1><p>A test page.</p><a class="btn" href="#">Go</a></main></body></html>

@@ -403,3 +403,16 @@ test('the printed list says when each installed skill is read, as the prompt doe
   assert.match(r.stdout, /\n  read: every brief, before the plan/);
   assert.match(r.stdout, /\n  read: step 9, on screens that show data/);
 });
+
+test('a motion-led landing page gets Emil\'s motion skills and transitions.dev; a product demo needs no Unicorn Studio', () => {
+  const brief = JSON.parse(readFileSync(join(here, 'fixtures', 'briefs', 'plain-landing.json'), 'utf8'));
+  Object.assign(brief, { motion: 'rich', needs: ['product-demo'] });
+  const file = join(mkdtempSync(join(tmpdir(), 'ft-')), 'brief.json');
+  writeFileSync(file, JSON.stringify(brief));
+  const r = JSON.parse(execFileSync('node', [router, file, '--json']).toString());
+  const emil = r.installs.find((i) => i.id === 'emil-skills');
+  assert.ok(emil, 'Emil\'s skills are picked');
+  for (const s of ['animate', 'choreograph', 'review-animations']) assert.ok(emil.skills.includes(s), s);
+  assert.ok(r.installs.some((i) => i.id === 'transitions-dev'), 'transitions.dev comes with them');
+  assert.ok(!r.coreTools.some((t) => t.wanted), 'a product demo is built in code, so Unicorn Studio is not wanted');
+});

@@ -70,7 +70,7 @@ The skill runs ten steps, after an optional step 0 (the Map my design interview)
 
 - **Floor:** blocks delivery. Unreadable or low-contrast text, broken or inaccessible controls, severe overflow, or a redesign that drops required content or behavior.
 - **Reflex:** a generated-page default. Allowed only with a written `design-reason`.
-- **Craft:** system drift, such as too many font sizes, radius values, or off-scale spacing.
+- **Craft:** system drift, such as too many font sizes, radius values, or off-scale spacing. Fix it, or write a `design-reason` when the subject itself causes it (a device's own corners, for example).
 
 **Numbers instead of mood words.** From [taste-rules.md](skills/frontend-taste/references/taste-rules.md):
 
@@ -155,7 +155,8 @@ Frontend/
 ├── README.md                          this file
 ├── CONTRIBUTING.md                    rules for extending the skill
 ├── LICENSE                            GNU GPL v3.0
-├── .github/workflows/test.yml         runs the tests on Linux, macOS and Windows for every push
+├── .github/workflows/test.yml         runs the tests on Linux and Windows for every push
+├── .github/workflows/test-macos.yml   runs them on macOS for every push to main, without being cancelled by the next push
 ├── skills/
 │   └── frontend-taste/
 │       ├── SKILL.md                   entry point agents read: calibration and the ten steps
@@ -193,6 +194,7 @@ Frontend/
 │       ├── moving.html                a page that keeps moving and hides a line, which the render script must report
 │       ├── tailwind.tsx               small text, a gradient and an arrow written in Tailwind
 │       ├── clean.html                 page that must pass, including a design-reason waiver
+│       ├── device-radii.html          a phone frame whose corner radii a written reason waives (a craft finding)
 │       ├── quiet.html                 page that must pass: fragment links, fluid type with rem, replaced focus style
 │       ├── engineering.html           viewport-only type, transition all, unsized image, blocked paste, font in a custom property
 │       └── component.tsx              Tailwind outline-none and transition-all, next/font imports
@@ -233,6 +235,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 13:** the skill is renamed Frontend Taste (`frontend-taste`), so Anthropic's frontend-design no longer shares its folder and now installs first in the core set. Frontend Taste leads the work and uses Anthropic's skill as its base. If you installed the skill before this change, see "Updating from frontend-design" in Quick start.
 - **Milestone 14:** an audit round and new sources. Every install is pinned to the commit that was read and a fixed installer version; SKILL.md gained one order for when rules disagree and a security section; every core skill still installs, but only Anthropic's frontend-design is read on every brief. The library gained No Slop UI, no-slop-design, design-anti-slop, affectUI, Cinetic and transitions.dev, read-only Remotion skills, Inspora as a gallery beside Godly, and 12 animation and graphics libraries kept as project dependencies, never skills. Skills that do the same job are grouped so only one is picked. A project's PRD can answer most of the interview, which still asks what it leaves open. The scanner now reads Tailwind v4 @theme sizes and class lists built with cn(), clsx() and template literals, and doctor.mjs finds old copies from before the rename.
 - **Milestone 15:** fixes from the first full test (a made-up SaaS page and its launch film): a page check for when no browser can render (code checks, a provisional score, never a pass), a launch-video section in references/motion-and-graphics.md, a fallback for reading Godly and Inspora as text, the router's printed list now says when each skill is read, and Cinetic's real setup needs and a rule for music it cannot clear.
+- **Milestone 16:** fixes from the second test (a Dynamic Island to-do page and its film): rich motion now picks Emil Kowalski's motion skills (animate, choreograph, review-animations) with transitions.dev alongside; a new `product-demo` need for a live demo of the product built in the page's own code, apart from Unicorn Studio's visual effects; a written `design-reason` can now waive a craft finding (never a floor one); when no browser works, the person is asked for phone and computer screenshots, which then count as the rendered check; and the macOS test run has its own workflow, so a newer push no longer cancels it while it waits for a Mac.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

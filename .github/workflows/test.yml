@@ -26,9 +26,8 @@ jobs:
           # The oldest version the scripts promise to support.
           - os: ubuntu-latest
             node: 18
-          # One Mac is enough. GitHub can run short of them, and a job that never gets one counts as failed.
-          - os: macos-latest
-            node: 26
+          # The Mac run is its own workflow (test-macos.yml): GitHub's Mac machines can take a long time to
+          # become free, and while one waited here, each new push cancelled the whole run.
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

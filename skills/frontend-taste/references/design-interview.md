@@ -73,7 +73,7 @@ Copy this into the brief's working notes and tick items off as answers arrive. T
 2. How much motion: none, subtle (feedback and small transitions), rich (sequenced animation), or a scroll story (the page unfolds as you scroll)?
 3. Should there be 3D on the page: no, maybe, or yes?
 4. Do you also need static pieces: a poster, social graphics, or a sharing image?
-5. Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), comparing live prototypes, shadcn components, screens for an AI product (chat, agent runs, approvals), a video, a Lottie animation to play, an animated GIF, or a drawn 2D canvas?
+5. Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a visual effect that reacts to the cursor or scroll: light, glass, liquid, depth), a live demo of the product itself that people can click, comparing live prototypes, shadcn components, screens for an AI product (chat, agent runs, approvals), a video, a Lottie animation to play, an animated GIF, or a drawn 2D canvas?
 6. Languages, accessibility needs, deadline, or other limits?
 
 Skip a question only when the person has already answered it, or when you found the answer and they confirmed it. Most briefs need two or three rounds.
@@ -100,7 +100,7 @@ Save the answers as `design-brief.json` in the project root (or the folder the p
   "motion": "none | subtle | rich | scroll-story | unsure",
   "threeD": "no | maybe | yes",
   "staticAssets": false,
-  "needs": ["forms", "dialogs", "data-tables", "diagram", "illustration", "interactive-graphics", "mood-images", "prototype-variants", "components-shadcn", "design-system", "ai-product-ui", "video", "lottie", "gif", "canvas-graphics"],
+  "needs": ["forms", "dialogs", "data-tables", "diagram", "illustration", "interactive-graphics", "product-demo", "mood-images", "prototype-variants", "components-shadcn", "design-system", "ai-product-ui", "video", "lottie", "gif", "canvas-graphics"],
   "host": "claude-code | claude-ai | codex",
   "sources": { "deliverable": "user", "subject": "user", "audience": "confirmed", "theme": "pick-for-me" },
   "languages": "",
@@ -124,7 +124,7 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
 - **Core set:** the eight skills the owner installs for every brief (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), each with when to apply it and what it needs, plus three pages that are studied for every brief and cannot be installed: Godly (godly.design) and Inspora (inspora.design), browsed before any design direction, and Kitchen UI (dqnamo.com/lab). All eight install; only Anthropic's frontend-design is read on every brief, and the rest are read when the brief or a step calls for them.
-- **The tool for interactive graphics:** Unicorn Studio, with its setup steps when the brief asks for an interactive graphic. It runs in the person's own account.
+- **The tool for interactive graphics:** Unicorn Studio, with its setup steps when the brief asks for an interactive graphic. It runs in the person's own account. A live demo of the product's own interface (`product-demo`) is not a Unicorn Studio scene: it is built in the page's own code, so it needs no account.
 - **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host. At most one per group, so two skills that do the same job (two direction workflows, two slop reviews) never both go in.
 - **Libraries for this brief:** code the project adds as a dependency (for example Lottie Web to play a Lottie file, gifenc for an animated GIF, Motion Canvas for a video), each with its licence and an install command pinned to the version that was checked. These are not skills and are never installed as skills; add one only after the person says yes. If the project already uses an animation library (Motion, Anime.js, Shifty, TweenJS), it keeps that one instead of adding GSAP beside it.
 - **Other skills you can add:** every other installable skill in the library, one line each on what it does. Show this list at the install step; any the person picks go in with `--add id,id` and get their install steps.

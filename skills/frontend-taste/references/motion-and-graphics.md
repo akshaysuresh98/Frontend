@@ -11,6 +11,7 @@ Checked on 2026-12-22 against GSAP 3.15.1 and Unicorn Studio 2.6.6. Every code s
 | Hover, press, focus, a menu or a tooltip opening | CSS transitions. No library |
 | Steps that play in order, a section driven by scroll or pinned, text revealed line by line, an SVG that draws or morphs, a layout that rearranges, a drag with momentum | GSAP |
 | A live picture that reacts to the cursor or scroll: light, glass, liquid, grain, depth on a photo, lettering with a material | Unicorn Studio |
+| A live demo of the product's own interface: a widget people can click, a list they can tick, a control that changes state | Build it in the page's code: HTML, CSS and SVG, with GSAP for sequences and transitions.dev for state changes; two.js or Konva when it is drawn on a canvas. Not Unicorn Studio, whose scenes are visual effects, not working interfaces. Label sample data, and give it a still version for reduced motion |
 | An object people turn around and inspect | three.js, with threejs-skills from references/skill-library.md |
 | A small line figure that reacts | Hairline, from references/skill-library.md |
 | A picture that has no reason to react | A still image or a short muted video. It costs far less |

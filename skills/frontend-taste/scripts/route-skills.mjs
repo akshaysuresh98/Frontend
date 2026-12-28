@@ -48,7 +48,7 @@ export const REQUIRED_QUESTIONS = [
   { field: 'motion', round: 3, question: 'How much motion: none, subtle, rich, or a scroll story?' },
   { field: 'threeD', round: 3, question: 'Should there be 3D on the page: no, maybe, or yes?' },
   { field: 'staticAssets', round: 3, question: 'Do you also need static pieces: a poster, social graphics, or a sharing image?' },
-  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), live prototypes to compare, shadcn components, screens for an AI product (chat, agent runs), a video, a Lottie animation, an animated GIF, or a drawn 2D canvas? "Nothing else" is a fine answer.' },
+  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a visual effect that reacts to the cursor or scroll: light, glass, liquid, depth), a live demo of the product itself that people can click, live prototypes to compare, shadcn components, screens for an AI product (chat, agent runs), a video, a Lottie animation, an animated GIF, or a drawn 2D canvas? "Nothing else" is a fine answer.' },
 ];
 export const ANSWER_SOURCES = new Set(['user', 'confirmed', 'pick-for-me']);
 
@@ -76,7 +76,7 @@ export const VALUES = {
   stack: ['html', 'react', 'next', 'vue', 'nuxt', 'svelte', 'astro', 'other', 'unsure'],
   motion: ['none', 'subtle', 'rich', 'scroll-story', 'unsure'],
   threeD: ['no', 'maybe', 'yes'],
-  needs: ['forms', 'dialogs', 'data-tables', 'diagram', 'illustration', 'interactive-graphics', 'mood-images', 'prototype-variants', 'components-shadcn', 'design-system', 'ai-product-ui', 'video', 'lottie', 'gif', 'canvas-graphics'],
+  needs: ['forms', 'dialogs', 'data-tables', 'diagram', 'illustration', 'interactive-graphics', 'product-demo', 'mood-images', 'prototype-variants', 'components-shadcn', 'design-system', 'ai-product-ui', 'video', 'lottie', 'gif', 'canvas-graphics'],
   host: ['claude-code', 'claude-ai', 'codex'],
 };
 
@@ -139,7 +139,8 @@ export function score(brief) {
   // Motion.
   if (b.motion === 'scroll-story') add('gsap-skills', 10, 'the page tells its story through scroll');
   if (b.motion === 'rich') add('gsap-skills', 7, 'the page needs sequenced animation beyond what CSS handles well');
-  if (['rich', 'scroll-story'].includes(b.motion)) add('emil-skills', 4, 'rich motion needs a strict bar for timing and feel', ['emil-design-eng', 'review-animations']);
+  if (['rich', 'scroll-story'].includes(b.motion)) add('emil-skills', 6, 'rich motion needs a strict bar for timing, order and feel', ['emil-design-eng', 'animate', 'choreograph', 'review-animations']);
+  if (has(b, 'product-demo')) add('emil-skills', 4, 'a live demo of the product must feel like the real interface', ['animate', 'gestures']);
   if (b.motion === 'subtle' && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('emil-skills', 2, 'interface motion should feel instant and purposeful', ['emil-design-eng']);
 
   // Product feel and prototypes.
@@ -177,6 +178,8 @@ export function score(brief) {
 
   // Interface motion, video and drawn graphics.
   if (['subtle', 'rich'].includes(b.motion) && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('transitions-dev', 6, 'interface states need quick, consistent transitions on one token scale', ['transitions-dev', 'transitions-polish']);
+  if (['rich', 'scroll-story'].includes(b.motion) && WEB.has(b.deliverable) && !['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('transitions-dev', 5, 'a motion-led page still needs quick, consistent transitions for its controls and states', ['transitions-dev', 'transitions-polish']);
+  if (has(b, 'product-demo')) add('transitions-dev', 3, 'a live product demo changes state (ticks, counts, swaps) on every click', ['transitions-dev']);
   if (has(b, 'design-system')) add('transitions-dev', 3, 'a design system needs motion for every component state', ['transitions-ds']);
   if (has(b, 'video')) add('cinetic', 8, 'the brief asks for a video: Cinetic directs, animates and reviews films', ['cinetic-studio', 'cinetic']);
   if (has(b, 'canvas-graphics')) add('two-js', 8, 'the page needs a drawn, animated 2D graphic', ['two-js']);
@@ -256,6 +259,14 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
     if (entry.group && installs.some((i) => catalog.entries.find((e) => e.id === i.id).group === entry.group)) continue;
     installs.push(describe(entry, { ...r, skills: r.skills.length ? r.skills : skillsFor(entry, b) }, h, global));
     picked++;
+  }
+  // Rich motion: transitions.dev comes with Emil's motion skills without using up a pick. It is a set of small
+  // CSS transitions for the page's controls, and the two together cover how things move and how states change.
+  const motionLed = ['rich', 'scroll-story'].includes(b.motion);
+  const trans = ranked.find((r) => r.id === 'transitions-dev');
+  if (motionLed && trans && trans.score >= PICK_THRESHOLD && installs.some((i) => i.id === 'emil-skills') && !installs.some((i) => i.id === 'transitions-dev')) {
+    const entry = catalog.entries.find((e) => e.id === 'transitions-dev');
+    installs.push(describe(entry, { ...trans, reasons: [...trans.reasons, "comes with Emil's motion skills for rich motion, without using up a pick"], skills: [...trans.skills] }, h, global));
   }
   // Skills the person chose to add from the list of other available skills.
   const unknownAdds = [];

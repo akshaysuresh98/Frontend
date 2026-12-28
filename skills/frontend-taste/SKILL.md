@@ -143,7 +143,7 @@ Build the system, not one-off values: put the tokens in CSS custom properties (o
 
 This loop is not optional. Run it after the first screen and again after the full page.
 
-1. **Static scan:** run `node <skill-folder>/scripts/slop-scan.mjs <files or folder>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`.
+1. **Static scan:** run `node <skill-folder>/scripts/slop-scan.mjs <files or folder>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`. Fix craft findings too; when one comes from the subject itself (a device's own corners, an app's real shapes), record a `design-reason` for it the same way. Floor findings take no reason.
 2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. After the full page, also run the stress pass in references/visual-qa.md (zoom, long text, empty and large data, keyboard only). Use, in order: `node <skill-folder>/scripts/render.mjs <url-or-file>` if Playwright or Puppeteer is installed (it uses the computer's own Chrome or Edge when the library has no browser of its own; `CHROME_PATH` picks one); otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers. The normal run asks the page for reduced motion, so everything must be visible and still. If the page uses GSAP or a Unicorn Studio scene, render again with `--motion` to see what most visitors see at each scroll position.
 3. **Look:** open and view every screenshot. Do not judge from the code or from the measurements alone.
 4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
@@ -151,7 +151,7 @@ This loop is not optional. Run it after the first screen and again after the ful
 
 Stop when there are no P0 or P1 findings and every rubric score is 4 or more, or after three rounds. If a fourth round seems needed, the direction is wrong: go back to step 5 rather than polishing.
 
-**If nothing can render the page,** still run the static scan, keep effects whose result you cannot predict out of the design (overlaps, blend modes, absolute positioning over text), and do not call the work finished. Do not judge layout from an HTML-to-PDF renderer such as WeasyPrint: it runs no JavaScript and misdraws CSS grid. Run the code checks in "When nothing can render" (references/visual-qa.md), give only a provisional score, and hand it off as "built, not visually checked", with the exact command or steps the user can run to check it.
+**If nothing can render the page,** still run the static scan, keep effects whose result you cannot predict out of the design (overlaps, blend modes, absolute positioning over text), and do not call the work finished. Do not judge layout from an HTML-to-PDF renderer such as WeasyPrint: it runs no JavaScript and misdraws CSS grid. Run the code checks in "When nothing can render" (references/visual-qa.md), ask the person to open the page on their phone and a computer and send screenshots, which then count as the rendered check, give only a provisional score until they do, and hand it off as "built, not visually checked", with the exact command or steps the user can run to check it.
 
 ### 9. Review and refine
 

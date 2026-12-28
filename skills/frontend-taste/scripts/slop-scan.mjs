@@ -13,7 +13,7 @@
 // It also checks GSAP code and Unicorn Studio scenes against references/motion-and-graphics.md. Scan the
 // whole page or project for those: a reduced-motion check in one file covers the others in the same run.
 //
-// A reflex finding is waived when the source holds a reason for it, in any comment:
+// A reflex or craft finding is waived when the source holds a reason for it, in any comment (floor findings never are):
 //   <!-- design-reason: caps-labels: the airline-ticket direction uses printed caps codes -->
 //   /* design-reason: mono-labels: the product is a terminal tool */
 //
@@ -177,7 +177,7 @@ function scanFile(file, findings, system) {
   const text = stripComments(raw);
   const rel = file;
   const add = (id, tier, index, sample, why) => {
-    findings.push({ id, tier, file: rel, line: lineOf(raw, index), sample: String(sample).slice(0, 90), why, waived: tier === 'reflex' && reasons.has(id) });
+    findings.push({ id, tier, file: rel, line: lineOf(raw, index), sample: String(sample).slice(0, 90), why, waived: tier !== 'floor' && reasons.has(id) });
   };
   const isMarkup = /\.(html?|jsx|tsx|vue|svelte|astro|mdx)$/i.test(file);
 
@@ -435,7 +435,7 @@ function main() {
   for (const f of files) for (const m of readFileSync(f, 'utf8').matchAll(/design-reason:\s*([a-z0-9-]+)\s*:/gi)) allReasons.add(m[1].toLowerCase());
   const before = findings.length;
   summarize(system, findings);
-  for (let i = before; i < findings.length; i++) if (findings[i].tier === 'reflex' && allReasons.has(findings[i].id)) findings[i].waived = true;
+  for (let i = before; i < findings.length; i++) if (findings[i].tier !== 'floor' && allReasons.has(findings[i].id)) findings[i].waived = true;
 
   const order = { floor: 0, reflex: 1, craft: 2 };
   findings.sort((a, b) => order[a.tier] - order[b.tier] || a.id.localeCompare(b.id));
