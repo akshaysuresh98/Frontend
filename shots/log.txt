@@ -1,0 +1,35 @@
+desktop open island hit-test {"at":[1036,428],"stack":["BUTTON.toggle","DIV.island","DIV.island-host","DIV.screen"]}
+desktop open island: real click worked
+desktop tick hit-test {"at":[1112,166],"stack":["DIV.island-host","DIV.screen","DIV.phone","DIV.hero-device"]}
+desktop tick: REAL CLICK BLOCKED, used a script click to go on
+desktop {"scrollW":1440,"innerW":1440,"island":{"x":911,"y":22,"w":250,"h":39},"tick":{"x":1085,"y":80,"w":55,"h":55},"toggle":{"x":911,"y":20,"w":250,"h":44},"phone":{"x":816,"y":-1,"w":440,"h":369},"h1":{"x":100,"y":-134,"w":608,"h":393},"small":["A brand 94x34"],"htmlClass":"js-pin"}
+desktop waitlist hit-test {"at":[1265,72],"stack":["BUTTON.btn main","DIV.wrap bar","HEADER.","BODY."]}
+desktop waitlist: real click worked
+desktop-reduced open island hit-test {"at":[1036,429],"stack":["BUTTON.toggle","DIV.island","DIV.island-host","DIV.screen"]}
+desktop-reduced open island: real click worked
+desktop-reduced tick hit-test {"at":[1112,435],"stack":["DIV.island-host","DIV.screen","DIV.phone","DIV.hero-device"]}
+desktop-reduced tick: REAL CLICK BLOCKED, used a script click to go on
+desktop-reduced {"scrollW":1440,"innerW":1440,"island":{"x":911,"y":22,"w":250,"h":39},"tick":{"x":1085,"y":80,"w":55,"h":55},"toggle":{"x":911,"y":20,"w":250,"h":44},"phone":{"x":816,"y":-1,"w":440,"h":369},"h1":{"x":100,"y":-134,"w":608,"h":393},"small":["A brand 94x34"],"htmlClass":"no-pin"}
+desktop-reduced waitlist hit-test {"at":[1265,72],"stack":["BUTTON.btn main","DIV.wrap bar","HEADER.","BODY."]}
+desktop-reduced waitlist: real click worked
+phone open island hit-test {"at":[195,648],"stack":["BUTTON.toggle","DIV.island","DIV.island-host","DIV.screen"]}
+phone open island: real click worked
+phone tick hit-test {"at":[256,666],"stack":["DIV.island-host","DIV.screen","DIV.phone","DIV.hero-device"]}
+phone tick: REAL CLICK BLOCKED, used a script click to go on
+phone {"scrollW":390,"innerW":390,"island":{"x":95,"y":25,"w":201,"h":31},"tick":{"x":234,"y":80,"w":44,"h":44},"toggle":{"x":95,"y":18,"w":201,"h":44},"phone":{"x":16,"y":3,"w":358,"h":301},"h1":{"x":16,"y":-389,"w":358,"h":137},"small":["A brand 94x34"],"htmlClass":"no-pin"}
+phone waitlist hit-test {"at":[299,94],"stack":["BUTTON.btn main","DIV.wrap bar","HEADER.","BODY."]}
+phone waitlist: real click worked
+phone-reduced open island hit-test {"at":[195,652],"stack":["BUTTON.toggle","DIV.island","DIV.island-host","DIV.screen"]}
+phone-reduced open island: real click worked
+phone-reduced tick hit-test {"at":[256,666],"stack":["DIV.island-host","DIV.screen","DIV.phone","DIV.hero-device"]}
+phone-reduced tick: REAL CLICK BLOCKED, used a script click to go on
+phone-reduced {"scrollW":390,"innerW":390,"island":{"x":95,"y":25,"w":201,"h":31},"tick":{"x":234,"y":80,"w":44,"h":44},"toggle":{"x":95,"y":18,"w":201,"h":44},"phone":{"x":16,"y":3,"w":358,"h":301},"h1":{"x":16,"y":-389,"w":358,"h":137},"small":["A brand 94x34"],"htmlClass":"no-pin"}
+phone-reduced waitlist hit-test {"at":[299,94],"stack":["BUTTON.btn main","DIV.wrap bar","HEADER.","BODY."]}
+phone-reduced waitlist: real click worked
+tablet open island hit-test {"at":[384,651],"stack":["BUTTON.toggle","DIV.island","DIV.island-host","DIV.screen"]}
+tablet open island: real click worked
+tablet tick hit-test {"at":[460,667],"stack":["DIV.island-host","DIV.screen","DIV.phone","DIV.hero-device"]}
+tablet tick: REAL CLICK BLOCKED, used a script click to go on
+tablet {"scrollW":768,"innerW":768,"island":{"x":259,"y":21,"w":250,"h":39},"tick":{"x":433,"y":80,"w":55,"h":55},"toggle":{"x":259,"y":19,"w":250,"h":44},"phone":{"x":164,"y":-2,"w":440,"h":369},"h1":{"x":16,"y":-392,"w":736,"h":127},"small":["A brand 94x34"],"htmlClass":"no-pin"}
+tablet waitlist hit-test {"at":[677,72],"stack":["BUTTON.btn main","DIV.wrap bar","HEADER.","BODY."]}
+tablet waitlist: real click worked
