@@ -204,14 +204,16 @@ dialog p{color:var(--stone);margin-bottom:1.5rem}
   .session-notes{grid-template-columns:1fr}
   .close h2,.close .side{grid-column:1 / -1}
   nav a:not(.keep){display:none}
+  /* one-hour blocks are too narrow for a task's words below 961 px: show the list as cards, three to a row */
+  .hours{display:none}
+  .blocks{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .block{grid-column:auto / span 2 !important;grid-row:auto !important}
 }
 @media (max-width:640px){
   .grid12{column-gap:12px}
   nav{display:none}
   .bar .btn{margin-inline-start:auto}
-  .hours{display:none}
   .blocks{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .block{grid-column:auto / span 2 !important;grid-row:auto !important}
   .facts{grid-template-columns:1fr}
   .bar8 .end{font-size:.875rem}
 }
