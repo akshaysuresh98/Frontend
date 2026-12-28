@@ -1,6 +1,6 @@
 ---
 name: frontend-taste
-description: Frontend Taste designs, builds, redesigns, or reviews web interfaces to a senior-designer standard, with a deliberate visual direction, concrete taste rules, crafted interactions, GSAP animation, Unicorn Studio interactive graphics, a vetted library of specialist skills to learn from first, and a required render-and-critique loop. Say "Map my design" to start with a short discovery interview that picks and installs the best-fit skills and drafts the design prompt. Use when asked to build or improve a website, landing page, personal portfolio, SaaS or product site, web app screen, dashboard, component, form, diagram, illustration, animation, scroll-driven page, or interactive graphic, or to make a page look better, more premium, or less generic. When Anthropic's frontend-design skill is also installed, this skill leads the work and uses that one as its base.
+description: Frontend Taste designs, builds, redesigns, or reviews web interfaces to a senior-designer standard, with a deliberate visual direction, concrete taste rules, crafted interactions, GSAP animation, Unicorn Studio interactive graphics, a vetted library of specialist skills to learn from first, and a required render-and-critique loop. Bigger jobs run as a studio team of specialist agents (brand, design, design system, motion, animation, review, testing, production). Say "Map my design" to start with a short discovery interview that picks and installs the best-fit skills and drafts the design prompt. Use when asked to build or improve a website, landing page, personal portfolio, SaaS or product site, web app screen, dashboard, component, form, diagram, illustration, animation, scroll-driven page, or interactive graphic, or to make a page look better, more premium, or less generic. When Anthropic's frontend-design skill is also installed, this skill leads the work and uses that one as its base.
 license: GPL-3.0-only
 ---
 
@@ -44,6 +44,17 @@ Many skills can be loaded at once (the core set, the picks for the brief, librar
 
 Every core skill is installed, as the owner asked. Only Anthropic's frontend-design is read on every brief; break-ui is read at step 9 on screens with data; the rest are read when the brief or a step calls for them. The router's prompt says which, so the instructions loaded for a plain page stay short.
 
+## The studio team
+
+A bigger job runs like a small design studio: you are the lead, and up to ten specialists work for you. They are the brand strategist, art director, design systems designer, builder, motion designer, animator, graphic artist, design critic, quality tester and producer. Their job descriptions are in `agents/`, and references/team.md has the process: seven stages, who makes and who checks each one, and what must exist before the next one starts. It runs the ten steps below with more hands; it replaces none of them.
+
+- **Use it** for a new page or product, a redesign, or when the person says "use the team". **Skip it** for a component, a fix or any narrow request.
+- **Size it first.** After the interview, run `node <skill-folder>/scripts/team.mjs plan design-brief.json`. It picks solo, small (about 3 helper runs) or full (about 10), says why, and prints who may write which file. Tell the person the number of helpers in the same message that asks about the installs, because each helper uses tokens of its own.
+- **One page has one maker: you.** Only separate explorations, separate pieces and reviews go to separate agents. Never give two agents the same file at the same time.
+- **Only you talk to the person.** Specialists never ask them anything, install anything, or count as their yes.
+- **Whoever made it does not review it.** Run `team.mjs gate <stage>` before the next stage. It fails on a missing picture, an out-of-date review, or a maker's own review.
+- **No helpers here?** In a claude.ai chat, take each role in turn in one session, and say in the hand-over that the reviews were not independent.
+
 ## Security: what may be installed or run
 
 Skills are instructions that run with the agent's permissions, so installing one is a trust decision.
@@ -56,7 +67,7 @@ Skills are instructions that run with the agent's permissions, so installing one
 
 ## Paths in this skill
 
-Every `references/...` and `scripts/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-taste/scripts/slop-scan.mjs src/` or `node path/to/frontend-taste/scripts/render.mjs http://localhost:3000`. All four need Node 18 or later. Only `render.mjs` needs anything more: a browser library that is already installed.
+Every `references/...`, `scripts/...` and `agents/...` path below is relative to this skill's own folder (the folder holding this SKILL.md), not the project you are working in. Run the scripts with that folder in the path, for example `node ~/.claude/skills/frontend-taste/scripts/slop-scan.mjs src/` or `node path/to/frontend-taste/scripts/render.mjs http://localhost:3000`. All of them need Node 18 or later. Only `render.mjs` needs anything more: a browser library that is already installed.
 
 ## Before you start: calibrate
 
@@ -120,7 +131,7 @@ Before any code, write a short plan. Read Anthropic's frontend-design skill firs
 - **Specialist skill:** the skill picked in step 3 and the method it adds, or "none" with the reason.
 - **Inspiration:** the principles noted in step 4, and which of them this page uses.
 - **Idea:** one sentence on what makes this product's page its own, drawn from its subject, audience, material, setting, or workflow.
-- **Three directions, then one:** sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief. When the house style in references/saas-tech-style.md applies, make all three directions variations within it (for example a different hero panel, type, or accent), not departures from it.
+- **Three directions, then one:** on a full-team job, art directors draw them as first-screen sketches and the person picks (references/team.md). Otherwise sketch three quite different directions in a line each, pick one, and say why it beats the other two for this brief. When the house style in references/saas-tech-style.md applies, make all three directions variations within it (for example a different hero panel, type, or accent), not departures from it.
 - **Tokens:** 4 to 6 named colors with hex values and jobs; one or two typefaces with roles and a type scale in px; a spacing scale; two or three radius values.
 - **Layout:** an ASCII wireframe of the first screen at desktop and phone width, and a one-line plan for each later section. State the alignment logic.
 - **The one bold move:** the single memorable thing. Everything else stays quiet.
@@ -146,7 +157,7 @@ This loop is not optional. Run it after the first screen and again after the ful
 1. **Static scan:** run `node <skill-folder>/scripts/slop-scan.mjs <files or folder>` (no dependencies). Resolve every floor finding. For each reflex finding, remove the pattern or record a `design-reason`. Fix craft findings too; when one comes from the subject itself (a device's own corners, an app's real shapes), record a `design-reason` for it the same way. Floor findings take no reason.
 2. **Render:** get screenshots at about 1440, 768, and 390 px wide, first screen and full page. After the full page, also run the stress pass in references/visual-qa.md (zoom, long text, empty and large data, keyboard only). Use, in order: `node <skill-folder>/scripts/render.mjs <url-or-file>` if Playwright or Puppeteer is installed (it uses the computer's own Chrome or Edge when the library has no browser of its own; `CHROME_PATH` picks one); otherwise the agent's own browser or screenshot tool; otherwise any preview the environment offers. The normal run asks the page for reduced motion, so everything must be visible and still. If the page uses GSAP or a Unicorn Studio scene, render again with `--motion` to see what most visitors see at each scroll position. Before you call the page responsive, also render with `--widths sweep` (320 to 1920) and resize the open page both ways with a `resize` step; give states that need a click or a scroll (a menu, a demo, each state of a pinned section) their own pictures with `--steps`. A pinned section shows as a long blank gap in a full-page picture; that is how the capture draws it, not a fault.
 3. **Look:** open and view every screenshot. Do not judge from the code or from the measurements alone.
-4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
+4. **Critique:** score the page with the rubric in references/visual-qa.md. When you can start a sub-agent, make it the design critic (agents/critic.md): give a fresh one only the brief, the plan, and the screenshots (not the code or your reasoning) and ask for the scores and the three changes that would most improve the page.
 5. **Fix:** make the three highest-impact fixes, then render again.
 
 Stop when there are no P0 or P1 findings and every rubric score is 4 or more, or after three rounds. If a fourth round seems needed, the direction is wrong: go back to step 5 rather than polishing.
@@ -192,11 +203,13 @@ Report the direction in one or two sentences, the specialist skill used (with it
 - references/interaction-craft.md: feedback timing, motion durations and easing, type-setting details, surfaces, theme, effortless forms, performance budgets, and the finish kit. Read while building and before hand-off.
 - references/motion-and-graphics.md: which tool to use when a page moves, how to use GSAP and Unicorn Studio so the page stays readable for everyone, with tested code, and how to make a launch video for the same product. Read when the plan includes animation, an interactive graphic or a film.
 - references/design-interview.md: the Map my design interview: rounds of questions, the brief file, routing, installing with the person's yes, and the drafted prompt. Read in step 0.
+- references/team.md: the studio team: the seven stages, who makes and checks each one, how to size the team, how to brief a specialist, who may write which file, and how the same roles work in one session. Read it when the job is bigger than a small change. agents/ holds one job description per specialist; open only the ones the plan names.
 - references/skill-library.md: the core set and the audited specialist skills (posters, GSAP animation, interaction and prototypes, three.js), how to pick one, how to audit it, and what each one teaches. Read in step 3.
 - references/reference-sites.md: how to use Godly, and where to find more references (product sites, portfolios, galleries, design systems, component libraries, type and color resources) and how to use them without copying.
 - references/design-methodology.md: the full brief-to-build process.
 - references/visual-qa.md: hard stops, the scored rubric, the render protocol, the stress pass, the critic brief, and the polish order.
 - references/accessibility-and-states.md: labels, keyboard and focus, hover and touch, the full set of states, forms, dialogs, announcements, zoom, translation, and failure handling. Read for any page with controls and for every component.
 - scripts/route-skills.mjs and scripts/skill-catalog.json: dependency-free router that maps the interview answers to skills, install steps for Claude Code, claude.ai, or Codex, and a drafted design prompt. It never installs anything itself.
+- scripts/team.mjs and scripts/team-roles.json: dependency-free planner for the studio team. `plan` sizes it from the brief, `brief` prints the message one specialist starts with and the skills it learns, `gate` checks what a stage left behind, `status` shows every stage. It starts nothing itself. `.claude-plugin/plugin.json` lets Claude Code list the specialists as agents of their own.
 - scripts/doctor.mjs: finds old copies of this skill from before the rename (frontend-design) and, with `--clean`, removes them, leaving Anthropic's frontend-design alone.
 - scripts/slop-scan.mjs: dependency-free static scan of HTML, CSS, and components (JSX, TSX, Vue, Svelte, Astro), including Tailwind classes and next/font imports. scripts/render.mjs: screenshots at three widths (or `--widths sweep`, 11 widths), states reached by `--steps` (click, scroll, resize), and measurements (contrast in any color format, missing fonts, small targets, text that never appeared, movement under reduced motion, console errors), plus `--motion` for animated pages, using a browser library that is already installed; it never installs anything and exits with code 3 when no browser can start. scripts/render-on-github.yml: the workflow for rendering on GitHub's machines after the person's yes.

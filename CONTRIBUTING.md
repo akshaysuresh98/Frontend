@@ -16,6 +16,7 @@ The skill is a universal design methodology. Keep it useful across coding agents
 - Record upstream sources and review dates for any future research-driven guidance.
 - Run code samples in a browser before adding them, with reduced motion on and off. The samples in references/motion-and-graphics.md must also pass scripts/slop-scan.mjs, which a test checks.
 - Never list a skill named `frontend-taste` as installable: it would replace this one. Every installable skill needs `pin`, the full commit you read; update it only after reading what changed. Install commands use a fixed installer version, never `@latest`. Code libraries are `kind: library` with a pinned `install` command, never installable as skills. Give the exact skill names for every installable repository.
+- The studio team's jobs are in `agents/`, the process in references/team.md, and the skills each one learns in `scripts/team-roles.json`. A new installable skill needs a specialist who learns it (a test checks). Keep agent descriptions under 220 characters, because Claude Code loads them in every session. Add a specialist only for work that explores alone, makes its own piece or reviews; work on the same page belongs to the page's one maker.
 
 ## Tests
 

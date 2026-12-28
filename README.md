@@ -2,7 +2,9 @@
 
 Frontend Taste (`frontend-taste`), a design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
 
-It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with four optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
+For bigger jobs it works like a small design studio: one lead and ten specialist agents, who follow a process learned from how Koto, Pentagram, Landor, Wolff Olins and others describe their own ([The studio team](#the-studio-team)).
+
+It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with five optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
 
 ## Why it exists
 
@@ -63,6 +65,46 @@ The skill runs ten steps, after an optional step 0 (the Map my design interview)
 8. **Render, look, critique, fix (required).** Static scan, screenshots at about 1440, 768, and 390 px (and a second set with the page moving, if it animates), score with the rubric, fix the three biggest problems, repeat.
 9. **Review and refine.** Behavior and accessibility first, then content and hierarchy, layout, type, and surface details.
 10. **Hand off clearly.** Direction, tokens, final scores, screenshots, what was checked at which widths, and any reflex pattern kept with its reason.
+
+## The studio team
+
+A component or a small fix needs one pair of hands. A new product needs somebody to find the idea, somebody to draw it, somebody to make it move, and somebody who did not make it to say what is wrong. So bigger jobs run as a team. You talk to one person, the lead. The lead talks to the rest.
+
+| Who | Does | Learns from the library |
+| --- | --- | --- |
+| **Lead** (creative director) | talks to you, decides, builds the page | this skill |
+| **Brand strategist** | finds the one idea and the words | Anthropic frontend-design, no-slop-design, design-anti-slop |
+| **Art director** | draws a direction as a real first screen; up to three work at once and cannot see each other's | Anthropic frontend-design, Taste Skill, Hallmark, canvas-design, Godly, Inspora |
+| **Design systems designer** | turns the chosen screen into tokens and component rules | Astryx, 21st.dev, No Slop UI, Carbon, Primer |
+| **Builder** | builds the second and third screen from those rules | No Slop UI, affectUI, Emil Kowalski's design engineering, GOV.UK, React Aria |
+| **Motion designer** | decides how the page itself moves and answers | GSAP, Emil's animate and choreograph, transitions.dev, Kitchen UI |
+| **Animator** | makes separate moving pieces: launch films, interactive graphics, 3D, GIFs | Cinetic, Unicorn Studio, three.js skills, two.js |
+| **Graphic artist** | makes still pieces: posters, sharing images, diagrams | canvas-design, Diagram Design, Hairline |
+| **Design critic** | judges the look from pictures only, and did not make it | the rubric, Impeccable, Unslop, Hallmark |
+| **Quality tester** | tries to break it at 11 widths, by keyboard, while it is resized, with awkward content | break-ui, Emil's fix-layout-shift and mobile-native |
+| **Producer** | project management: sizes the team, checks every stage, compares the result with what you asked | the team script |
+
+**The process** has seven stages, and none starts until the one before has passed: Brief, Idea, Direction, First screen, Whole page, Checks, Hand-over. You answer the interview, agree the installs and the team, and pick one of the directions. Each stage leaves a file behind, so you can open any of them.
+
+**Three sizes,** because every helper agent uses tokens of its own:
+
+| Size | Helper runs | For |
+| --- | --- | --- |
+| Solo | none | a component, one poster, a fix |
+| Small | about 3 | one page in a known direction |
+| Full | about 10 | a new product with no brand yet plus one more hard part, such as rich motion or a film |
+
+The lead tells you the number, and roughly how many tokens it means, before anything starts. In the trial one helper used about 230,000 tokens, so the full team is a big spend: about 2.3 million for ten helpers, against about 0.7 million for the small team of three. To choose yourself, say "use the full team", "small team", "work solo" or "use at most five helpers".
+
+**How to use it**
+
+```
+Use the frontend-taste skill to design a launch page for my product. Use the team.
+```
+
+In Claude Code you can also call one specialist by name, for example `@frontend-taste:critic` with a few screenshots, or ask for "the frontend-taste tester". They appear once the skill is installed; in a project folder, Claude Code asks you to trust the folder first. Their short descriptions add about 450 tokens to each session. In Codex, a general helper reads the same job description. In a claude.ai chat there are no helpers, so the same roles take turns in one conversation, and the hand-over says that the reviews were not independent.
+
+The process is in [team.md](skills/frontend-taste/references/team.md), the job descriptions are in [agents/](skills/frontend-taste/agents), and what each agency says, with links and dates, is in [agency-process.md](docs/research/agency-process.md). What happened when the team was tried for real is in [team-trial.md](docs/research/team-trial.md).
 
 ## The checks
 
@@ -128,6 +170,17 @@ node skills/frontend-taste/scripts/route-skills.mjs design-brief.json [--check] 
 
 It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints the core set and at most three more skills to install (with the reason, license, audit date, and exact install steps for the host), the other skills you can add with `--add`, the pages to study, the setup for Unicorn Studio when the brief asks for an interactive graphic, the repositories to read for patterns only, and a design prompt drafted from the answers. It stops when a required answer is missing (exit code 4) or a value is not one it knows (exit code 1). For Claude Code the steps are `npx skills@1.12.2 add <repo>#<commit> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
 
+### team.mjs: the studio team's producer
+
+```
+node skills/frontend-taste/scripts/team.mjs plan design-brief.json [--size solo|small|full] [--max-runs N] [--no-agents] [--page index.html]
+node skills/frontend-taste/scripts/team.mjs brief critic --stage checks
+node skills/frontend-taste/scripts/team.mjs gate checks
+node skills/frontend-taste/scripts/team.mjs status
+```
+
+`plan` reads the finished interview brief, decides who is needed and why the others are not, counts the helper runs, and saves the plan to `design-team/board.json`. `--max-runs` sets a ceiling: it gives up the least useful runs first, says which, and keeps the last critic longest. `brief` prints the message one specialist starts with: its job, what to read, the one or two skills to learn, and the only files it may write. `gate` looks at what a stage left behind and stops with exit code 6 when something is missing: a picture at any of the 11 widths, a review older than the page, a review by the maker, a score under 4, or a motion score under 4 when you asked for rich motion. It starts, installs and changes nothing itself.
+
 ### doctor.mjs: old copies after the rename
 
 ```
@@ -164,7 +217,10 @@ Frontend/
 ├── skills/
 │   └── frontend-taste/
 │       ├── SKILL.md                   entry point agents read: calibration and the ten steps
+│       ├── .claude-plugin/plugin.json lets Claude Code list the ten specialists as agents
+│       ├── agents/                    one job description per specialist of the studio team
 │       ├── references/
+│       │   ├── team.md                the studio team: seven stages, who makes and checks each, sizes, files, reviews
 │       │   ├── taste-rules.md         reflex list and numeric rules for type, color, spacing, layout, copy, imagery, motion
 │       │   ├── landing-pages.md       first-screen test and section anatomy for product pages
 │       │   ├── portfolio-experience.md portfolio narrative, evidence, motion, and recruiter usability
@@ -179,6 +235,8 @@ Frontend/
 │       │   └── design-methodology.md  full brief-to-build process
 │       └── scripts/
 │           ├── route-skills.mjs       maps interview answers to skills, install steps and a drafted design prompt
+│           ├── team.mjs               sizes the team, writes each specialist's brief, checks each stage
+│           ├── team-roles.json        which library skills each specialist learns
 │           ├── doctor.mjs             finds and, with --clean, removes old copies from before the rename
 │           ├── skill-catalog.json     machine copy of the skill library that the router reads
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
@@ -187,6 +245,8 @@ Frontend/
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
 │   ├── route-skills.test.mjs          router picks, the interview gate, install steps per host, drafted prompt, catalog matches the library
+│   ├── team.test.mjs                  job descriptions, team sizes, briefs, and every way a stage gate must fail
+│   ├── helpers.mjs                    front matter check shared by two tests
 │   ├── doctor.test.mjs                finds old copies after the rename and leaves Anthropic's frontend-design alone
 │   ├── skill-structure.test.mjs       every reference and script the skill names exists inside the skill folder; frontmatter is valid
 │   ├── render.test.mjs                render script: usage, screenshots, hidden text and movement, or a clean exit 3 without a browser
@@ -205,6 +265,8 @@ Frontend/
 │       └── component.tsx              Tailwind outline-none and transition-all, next/font imports
 └── docs/
     └── research/
+        ├── agency-process.md          how agencies describe their process, how teams of agents fail, and what was concluded
+        ├── team-trial.md             the first run with real helper agents: what they found, what it cost, what is unproven
         └── landscape.md               source and license audit, and the research behind each change
 ```
 
@@ -242,6 +304,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 15:** fixes from the first full test (a made-up SaaS page and its launch film): a page check for when no browser can render (code checks, a provisional score, never a pass), a launch-video section in references/motion-and-graphics.md, a fallback for reading Godly and Inspora as text, the router's printed list now says when each skill is read, and Cinetic's real setup needs and a rule for music it cannot clear.
 - **Milestone 16:** fixes from the second test (a Dynamic Island to-do page and its film): rich motion now picks Emil Kowalski's motion skills (animate, choreograph, review-animations) with transitions.dev alongside; a new `product-demo` need for a live demo of the product built in the page's own code, apart from Unicorn Studio's visual effects; a written `design-reason` can now waive a craft finding (never a floor one); when no browser works, the person is asked for phone and computer screenshots, which then count as the rendered check; and the macOS test run has its own workflow, so a newer push no longer cancels it while it waits for a Mac.
 - **Milestone 17:** fixes from checking the second test page in a real browser. `render.mjs` gains `--steps` (clicks, hovers, key presses, scrolling to a point in a pinned section, resizing the open window, and a named picture per state), `--widths sweep` (11 widths from 320 to 1920), and a note in its report when a page has a pinned section. The visual check now says to sweep the widths and resize both ways before calling a page responsive, that a full-page picture draws a pinned section as a blank gap that is not a fault, and how to render on GitHub when no browser works, after a yes that names the repo and whether it is public, with the clean-up of the temporary branch. The scan reports `width-read-once`: a scroll effect set up for the window width at load instead of inside `gsap.matchMedia()`.
+- **Milestone 18:** the studio team. Ten specialist agents (brand strategist, art director, design systems designer, builder, motion designer, animator, graphic artist, design critic, quality tester, producer) and a lead follow a seven-stage process, built on what about 30 agency pages and articles say about their own work and on what is known about teams of agents. Each specialist learns the fitting skills from the library; every installable skill now belongs to at least one of them. `team.mjs` sizes the team to the job, writes the briefs and checks every stage. In Claude Code the specialists load as agents of their own. In a first trial of six helper runs, the critic and the tester found the faults that the skill alone had missed on an earlier page; what is still unproven is in docs/research/team-trial.md. The install steps for claude.ai now say to zip the skill's folder itself, as its current documentation asks.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
 

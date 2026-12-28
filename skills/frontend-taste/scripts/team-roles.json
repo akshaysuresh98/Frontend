@@ -1,0 +1,63 @@
+{
+  "about": "Which library skills each specialist of the studio team learns, read by team.mjs. The jobs themselves are in agents/<id>.md. skills lists catalog ids (skill-catalog.json) in reading order, with the exact skill names that role needs from that repository; every installable skill in the catalog belongs to at least one role, and a test checks it. study and libraries are read for patterns or used as code, never installed as skills. references are this skill's own files.",
+  "roles": [
+    {
+      "id": "brand-strategist", "title": "Brand strategist", "covers": "branding: what to say and why",
+      "references": ["references/landing-pages.md", "references/taste-rules.md"],
+      "skills": { "frontend-design-anthropic": ["frontend-design"], "no-slop-design": ["no-slop-design"], "design-anti-slop": ["design-anti-slop"] },
+      "study": [], "libraries": []
+    },
+    {
+      "id": "art-director", "title": "Art director", "covers": "branding and design: how it looks",
+      "references": ["references/taste-rules.md", "references/reference-sites.md"],
+      "skills": { "frontend-design-anthropic": ["frontend-design"], "taste-skill": ["design-taste-frontend"], "no-slop-design": ["no-slop-design"], "hallmark": ["hallmark"], "ui-ux-pro-max": ["ui-ux-pro-max"], "canvas-design": ["canvas-design"], "emil-skills": ["ui-research", "prototype", "learn-taste"] },
+      "study": ["godly", "inspora"], "libraries": []
+    },
+    {
+      "id": "design-systems", "title": "Design systems designer", "covers": "design system: tokens, components, states",
+      "references": ["references/taste-rules.md", "references/interaction-craft.md"],
+      "skills": { "astryx": ["astryx"], "21st-dev": ["21st", "21st-registry", "21st-design-sync"], "no-slop-ui": ["no-slop-ui"], "transitions-dev": ["transitions-ds"] },
+      "study": ["carbon", "primer-react", "awesome-design-systems"], "libraries": []
+    },
+    {
+      "id": "builder", "title": "Builder", "covers": "building the pages and screens",
+      "references": ["references/interaction-craft.md", "references/accessibility-and-states.md"],
+      "skills": { "no-slop-ui": ["no-slop-ui"], "affectui": ["affectui"], "astryx": ["astryx"], "21st-dev": ["21st", "21st-ai"], "emil-skills": ["emil-design-eng"] },
+      "study": ["govuk-frontend", "react-spectrum", "radix-primitives", "vercel-guidelines", "vercel-agent-skills", "frontend-craft"], "libraries": []
+    },
+    {
+      "id": "motion-designer", "title": "Motion designer", "covers": "motion: how the page itself moves and answers",
+      "references": ["references/motion-and-graphics.md", "references/interaction-craft.md"],
+      "skills": { "gsap-skills": ["gsap-core", "gsap-scrolltrigger", "gsap-timeline", "gsap-react", "gsap-frameworks", "gsap-plugins", "gsap-utils", "gsap-performance"], "emil-skills": ["animate", "choreograph", "gestures"], "transitions-dev": ["transitions-dev", "transitions-polish", "transitions-ui-generation"] },
+      "study": ["kitchen-ui"], "libraries": ["motion", "animejs", "shifty", "tweenjs", "ola"]
+    },
+    {
+      "id": "animator", "title": "Animator", "covers": "animation: films, interactive graphics, 3D and other separate moving pieces",
+      "references": ["references/motion-and-graphics.md"],
+      "skills": { "cinetic": ["cinetic-studio", "cinetic"], "threejs-skills": ["threejs-fundamentals", "threejs-materials", "threejs-lighting", "threejs-interaction", "threejs-performance", "threejs-react-three-fiber", "threejs-asset-pipeline"], "two-js": ["two-js"], "21st-dev": ["21st-video"] },
+      "study": ["unicorn-studio", "remotion-skills"], "libraries": ["motion-canvas", "manim", "lottie-web", "gifenc", "lume", "konva"]
+    },
+    {
+      "id": "graphic-artist", "title": "Graphic artist", "covers": "posters, sharing images, diagrams, illustration",
+      "references": ["references/taste-rules.md"],
+      "skills": { "canvas-design": ["canvas-design"], "diagram-design": ["diagram-design"], "hairline": ["hairline-create", "hairline-adopt"], "two-js": ["two-js"] },
+      "study": ["inspora"], "libraries": []
+    },
+    {
+      "id": "critic", "title": "Design critic", "localOnly": true, "covers": "judging the look, without having made it",
+      "references": ["references/visual-qa.md", "references/taste-rules.md"],
+      "skills": { "impeccable": ["impeccable"], "design-anti-slop": ["design-anti-slop"], "unslop": ["unslop"], "hallmark": ["hallmark"], "emil-skills": ["review-animations"] },
+      "study": [], "libraries": []
+    },
+    {
+      "id": "tester", "title": "Quality tester", "covers": "trying to break it at every size",
+      "references": ["references/visual-qa.md", "references/accessibility-and-states.md"],
+      "skills": { "break-ui": ["break-ui"], "emil-skills": ["fix-layout-shift", "mobile-native"] },
+      "study": ["vercel-guidelines", "govuk-frontend"], "libraries": []
+    },
+    {
+      "id": "producer", "title": "Producer", "covers": "project management: the plan, the gates, the check against the ask",
+      "references": ["references/team.md"], "skills": {}, "study": [], "libraries": []
+    }
+  ]
+}

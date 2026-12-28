@@ -207,7 +207,7 @@ const skillsFor = (entry, b) => entry.skills.filter((s) => !ADAPTERS[s] || ADAPT
 const folderOf = (entry, skill) => (entry.folders && entry.folders[skill]) || skill;
 
 // Where a skill's folder sits in its repository. A skill can sit at the top of the repository itself.
-const pathOf = (entry, skill) => (entry.skillsPath === '.' ? '.' : `${entry.skillsPath}/${folderOf(entry, skill)}`);
+export const pathOf = (entry, skill) => (entry.skillsPath === '.' ? '.' : `${entry.skillsPath}/${folderOf(entry, skill)}`);
 
 // Every command installs the commit recorded in the catalog (pin), never whatever the repository holds today.
 export function installSteps(entry, skills, host = 'claude-code', global = false) {
@@ -217,7 +217,7 @@ export function installSteps(entry, skills, host = 'claude-code', global = false
     const folders = skills.map((s) => (pathOf(entry, s) === '.' ? 'the top folder' : pathOf(entry, s))).join(', ');
     return [
       `Download ${url}/archive/${entry.pin}.zip (the checked commit) and unzip it.`,
-      `Zip each skill folder on its own (${folders}), with its SKILL.md at the top of the ZIP.`,
+      `Zip each skill folder on its own (${folders}): zip the folder itself, named after the skill, not the files inside it.`,
       'In claude.ai, open Settings, find Skills (under Capabilities on most plans), and upload each ZIP. Custom skills need a plan with code execution turned on.',
     ];
   }

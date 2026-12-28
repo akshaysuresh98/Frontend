@@ -1,0 +1,8 @@
+{
+  "name": "frontend-taste",
+  "version": "2.0.0",
+  "description": "Frontend Taste with its studio team: specialist agents for brand, design, design systems, motion, animation, graphics, review, testing and production.",
+  "author": { "name": "Akshay Suresh" },
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/akshaysuresh98/Frontend"
+}
