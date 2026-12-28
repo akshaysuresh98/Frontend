@@ -324,16 +324,32 @@ test('every install command is pinned to a checked commit and a fixed installer 
   assert.ok(root.steps.some((s) => /^rsync -a --exclude \.git \/tmp\/no-slop-ui\/ ~\/\.agents\/skills\/no-slop-ui\/$/.test(s)));
 });
 
-test('no @latest anywhere the skill tells an agent what to run', () => {
-  const skillDir = join(scripts, '..');
-  const files = ['SKILL.md', ...readdirSync(join(skillDir, 'references')).map((f) => join('references', f))].map((f) => join(skillDir, f));
-  files.push(join(here, '..', 'README.md'));
-  for (const f of files) {
-    for (const line of readFileSync(f, 'utf8').split('\n')) {
-      if (/\b(?:npx|npm|pnpm|yarn|bunx)\b[^`]*@latest/.test(line)) assert.fail(`${f}: ${line.trim().slice(0, 100)}`);
+// Every Markdown file in the skill, and the README: an agent may copy any command it finds there.
+export function unpinnedCommands(text) {
+  const bad = [];
+  for (const line of text.split('\n')) {
+    if (/\b(?:npx|npm|pnpm|yarn|bunx)\b[^`]*@latest/.test(line)) bad.push(line.trim());
+    // A skills install must name the installer version and a full commit, for this repository's own skill too.
+    for (const m of line.matchAll(/`?npx\s+(skills(?:@\S+)?)\s+add\s+(\S+)[^`]*`?/g)) {
+      const [, cli, source] = m;
+      if (cli !== 'skills@1.12.2') bad.push(m[0]);
+      else if (!/#[0-9a-f]{40}$/.test(source) && !/^(?:akshaysuresh98\/Frontend|owner\/repo#<commit>|<repo>#<commit>)/.test(source)) bad.push(m[0]);
     }
   }
+  return bad;
+}
+
+const markdownUnder = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? markdownUnder(join(dir, d.name)) : d.name.endsWith('.md') ? [join(dir, d.name)] : []));
+
+test('no unpinned install command anywhere the skill tells an agent what to run', () => {
+  const files = [...markdownUnder(join(here, '..', 'skills')), join(here, '..', 'README.md')];
+  assert.ok(files.some((f) => f.endsWith('skill-library.md')));
+  for (const f of files) assert.deepEqual(unpinnedCommands(readFileSync(f, 'utf8')), [], f);
   for (const e of catalog.entries.filter((x) => x.install)) assert.doesNotMatch(e.install, /@latest/, e.id);
+  // The check itself catches the forms that slipped through before.
+  assert.equal(unpinnedCommands('for example `npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code`.').length, 1);
+  assert.equal(unpinnedCommands('`npx skills add cloudai-x/threejs-skills`').length, 1);
+  assert.equal(unpinnedCommands('`npx skills@latest add a/b`').length, 2);
 });
 
 // The 14 animation and graphics libraries are code for the project, never skills to install.

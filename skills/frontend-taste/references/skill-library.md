@@ -99,7 +99,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
   3. Let image do about nine tenths of the work and text one tenth: a few essential words treated as part of the composition, not paragraphs.
   4. Favor precise, repeated forms and a disciplined grid. Refine on the second pass by tightening what exists, not by adding more.
 - **Conflicts and cautions:** its bundled fonts include faces on this skill's reflex list (for example Bricolage Grotesque); choose type from the subject as taste-rules.md says. Its output is an image, so for a web page take the method, not the format: real text stays real HTML text, with contrast and alt text. Use this skill's render loop and rubric instead of its own polish framing.
-- **Install (only with the user's agreement):** the Anthropic skills repository, or the plugin marketplace in Claude Code.
+- **Install (only with the user's agreement):** the router prints the pinned command: `npx skills@1.12.2 add anthropics/skills#c82f95bc9d46711013adb11f692bcd915f559ce0 --skill canvas-design -a claude-code`. Not the plugin marketplace, which cannot be pinned to a commit.
 
 ### gsap-skills (GreenSock, official)
 
@@ -113,7 +113,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
   4. ScrollTrigger: register the plugin once; attach a trigger to a timeline or top-level tween, never to a child inside a timeline; choose scrub or toggle actions, not both; create triggers top to bottom; refresh after content, images, or fonts change the layout; remove the debug markers before shipping.
   5. In React, create animations inside `useGSAP()` (or a `gsap.context()` cleaned up on unmount); in Vue and Svelte, scope selectors to the component and revert on unmount.
 - **Conflicts and cautions:** four, all covered in references/motion-and-graphics.md. It recommends `autoAlpha` for fades; for content that appears on scroll use `opacity`, because `autoAlpha` hides links from the Tab key and text from screen readers until the reveal runs. A trigger near the end of the page may never fire, so use `clamp()` and refresh. Leave `text-wrap: balance` off a heading that SplitText splits. And if the project already uses another animation library, stay with that one. Every plugin is free, for commercial sites too ([standard license](https://gsap.com/community/standard-license/), read 2026-12-22); the one use it rules out is a no-code animation tool that competes with Webflow.
-- **Install (only with the user's agreement):** the router prints one command per skill, for example `npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code`.
+- **Install (only with the user's agreement):** the router prints one command per skill, for example `npx skills@1.12.2 add greensock/gsap-skills#aed9cfd3277740755f6bfc1155c7aa645403b760 --skill gsap-scrolltrigger -a claude-code`.
 
 ### emil-design-eng and its siblings (Emil Kowalski)
 
@@ -127,7 +127,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
   4. Polish is the sum of unseen details; review motion slowed down, and review again the next day.
 - **Conflicts and cautions:** none with this skill's floor; interaction-craft.md section 2 already restates its core numbers. Some siblings (`write-swift`, `animate-expo`) are for native apps and out of scope for web work. Its default is to flag rather than approve; keep that bar.
 - **break-ui** from this repository is in the core set (above), installed on its own for every brief. Its method: list every value a screen shows with its source and length limit; build one worst-case dataset from real naming patterns or the real schema limit, never random strings (a 61-character company email, "Jo", a name with a suffix, a missing optional field, a count of exactly 1, zero items, 1,000 rows); swap it in where the demo data enters, never by editing the markup; check the real column width, 320 px, 200 percent zoom, and dark mode and right-to-left where the product has them; report each break with its cause and fix; fix only what is picked, then flip through every state again.
-- **Install (only with the user's agreement):** the router prints one command per skill, for example `npx skills add emilkowalski/skills --skill emil-design-eng -a claude-code`, or use the plugin marketplace in Claude Code.
+- **Install (only with the user's agreement):** the router prints one command per skill, for example `npx skills@1.12.2 add emilkowalski/skills#82d613b20ae1ef6e8c1951232d8f8edabf784f95 --skill emil-design-eng -a claude-code`. Not the plugin marketplace, which cannot be pinned to a commit.
 
 ### threejs-skills (CloudAI-X)
 
@@ -140,7 +140,7 @@ Do this once per task, and keep it short (a few minutes, not a full read of ever
   3. Measure before optimizing: draw calls, GPU memory, fill rate, and per-frame CPU work. Instance or merge repeated meshes, cap the device pixel ratio, and compress models and textures (Draco or meshopt, KTX2) before loading.
   4. In React, use React Three Fiber with its frame loop and loading hooks rather than a hand-made render loop.
 - **Conflicts and cautions:** a 3D scene is heavy. It must not delay the first screen's text or action, needs a static poster image as a fallback and for reduced motion, must pause when off screen, and must leave keyboard and screen-reader access to the same content (portfolio-experience.md section 5 and interaction-craft.md section 7 apply). Test on a phone.
-- **Install (only with the user's agreement):** `npx skills add cloudai-x/threejs-skills`, or copy its `skills/` folders into the agent's skills folder.
+- **Install (only with the user's agreement):** the router prints one pinned command per skill, for example `npx skills@1.12.2 add CloudAI-X/threejs-skills#0e181866f095b5f06d005133876e926515390d95 --skill threejs-fundamentals -a claude-code`. Copying folders by hand means checking out that commit first.
 
 ## Every other repository the skill draws on
 
