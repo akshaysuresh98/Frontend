@@ -4,6 +4,16 @@ When the person says **"Map my design"** (or "design with me", "start a design b
 
 Do not run it when the brief already answers these questions, or for a narrow task ("fix the spacing on this card"). Then go straight to the workflow.
 
+## Starting from a PRD or the software itself
+
+When the project has a product requirements document, a spec, a README, or working code, read those first: what the software does, who uses it, its screens, its data, its stack, and any brand or design system. Then:
+
+1. Fill in every required answer the documents settle, and note where each came from ("PRD, section 2").
+2. Show all of them to the person in one round as statements to confirm or correct ("The PRD says operators compare many releases at once; is that the audience?"), and add the questions the documents leave open. A confirmed answer is marked `confirmed`; an open one is asked like any other.
+3. Never mark an answer from a document as `user` or `confirmed` before the person says it is right. The documents shorten the interview; they never replace it.
+
+With the confirmed brief, the router picks skills, libraries and pages to study. Add any skill the router listed as "other" when the documents show a need the answers do not capture (for example `--add affectui` for a product with agent screens), and say which part of the document led to it.
+
 ## The gate (read this first, every time)
 
 The interview is a gate, not a suggestion. Earlier versions let the agent fill in answers and move on; that is the failure this section prevents.
@@ -63,7 +73,7 @@ Copy this into the brief's working notes and tick items off as answers arrive. T
 2. How much motion: none, subtle (feedback and small transitions), rich (sequenced animation), or a scroll story (the page unfolds as you scroll)?
 3. Should there be 3D on the page: no, maybe, or yes?
 4. Do you also need static pieces: a poster, social graphics, or a sharing image?
-5. Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), comparing live prototypes, shadcn components?
+5. Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), comparing live prototypes, shadcn components, screens for an AI product (chat, agent runs, approvals), a video, a Lottie animation to play, an animated GIF, or a drawn 2D canvas?
 6. Languages, accessibility needs, deadline, or other limits?
 
 Skip a question only when the person has already answered it, or when you found the answer and they confirmed it. Most briefs need two or three rounds.
@@ -90,7 +100,7 @@ Save the answers as `design-brief.json` in the project root (or the folder the p
   "motion": "none | subtle | rich | scroll-story | unsure",
   "threeD": "no | maybe | yes",
   "staticAssets": false,
-  "needs": ["forms", "dialogs", "data-tables", "diagram", "illustration", "interactive-graphics", "mood-images", "prototype-variants", "components-shadcn", "design-system"],
+  "needs": ["forms", "dialogs", "data-tables", "diagram", "illustration", "interactive-graphics", "mood-images", "prototype-variants", "components-shadcn", "design-system", "ai-product-ui", "video", "lottie", "gif", "canvas-graphics"],
   "host": "claude-code | claude-ai | codex",
   "sources": { "deliverable": "user", "subject": "user", "audience": "confirmed", "theme": "pick-for-me" },
   "languages": "",
@@ -113,9 +123,10 @@ node <skill-folder>/scripts/route-skills.mjs design-brief.json --prompt-out desi
 
 It reads `scripts/skill-catalog.json` (the machine copy of references/skill-library.md), scores every repository against the answers, and prints:
 
-- **Core set:** the eight skills the owner installs for every brief (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), each with when to apply it and what it needs, plus two pages that are studied for every brief and cannot be installed: Godly (godly.design), browsed before any design direction, and Kitchen UI (dqnamo.com/lab).
+- **Core set:** the eight skills the owner installs for every brief (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui), each with when to apply it and what it needs, plus three pages that are studied for every brief and cannot be installed: Godly (godly.design) and Inspora (inspora.design), browsed before any design direction, and Kitchen UI (dqnamo.com/lab). All eight install; only Anthropic's frontend-design is read on every brief, and the rest are read when the brief or a step calls for them.
 - **The tool for interactive graphics:** Unicorn Studio, with its setup steps when the brief asks for an interactive graphic. It runs in the person's own account.
-- **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host.
+- **Skills to install for this brief:** up to three more repositories, each with the reason it fits, its license and audit date, and the exact install steps for the host. At most one per group, so two skills that do the same job (two direction workflows, two slop reviews) never both go in.
+- **Libraries for this brief:** code the project adds as a dependency (for example Lottie Web to play a Lottie file, gifenc for an animated GIF, Motion Canvas for a video), each with its licence and an install command pinned to the version that was checked. These are not skills and are never installed as skills; add one only after the person says yes. If the project already uses an animation library (Motion, Anime.js, Shifty, TweenJS), it keeps that one instead of adding GSAP beside it.
 - **Other skills you can add:** every other installable skill in the library, one line each on what it does. Show this list at the install step; any the person picks go in with `--add id,id` and get their install steps.
 - **Read for patterns only:** design-system code and repositories without a confirmed license. These are never installed.
 - **Considered, not picked:** what scored too low, so the person can ask for one anyway.
@@ -129,9 +140,9 @@ Installing a skill adds someone else's instructions to the person's agent, so it
 
 Connecting Unicorn Studio is its own yes too, and only when the brief wants an interactive graphic. Tell them what it costs and that they sign in themselves, in their own browser (references/motion-and-graphics.md section 3). Never ask for a password or a key in the chat.
 
-- **Claude Code (terminal or desktop):** after the yes, run the printed commands, for example `npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code`. They install into the project's `.claude/skills/`; add `--global` to the router (or `-g` to each command) to install for every project. If a new skill does not show up, start a new session.
-- **Codex:** the router prints `git clone` and copy commands into `~/.agents/skills/`.
-- **claude.ai:** a skill cannot install other skills from inside a chat. Give the person the printed steps (download the repository, zip each skill folder, upload it in Settings under Skills) and carry on: step 3 of SKILL.md can still read the skill straight from GitHub, so the design does not wait on the upload.
+- **Claude Code (terminal or desktop):** after the yes, run the printed commands, for example `npx skills@1.12.2 add greensock/gsap-skills#aed9cfd3277740755f6bfc1155c7aa645403b760 --skill gsap-scrolltrigger -a claude-code`. Each command names the installer version and the exact commit that was checked, so a later change upstream never reaches the person unread. They install into the project's `.claude/skills/`; add `--global` to the router (or `-g` to each command) to install for every project. If a new skill does not show up, start a new session.
+- **Codex:** the router prints `git clone`, a checkout of the checked commit, and copy commands into `~/.agents/skills/`.
+- **claude.ai:** a skill cannot install other skills from inside a chat. Give the person the printed steps (download the checked commit as a ZIP, zip each skill folder, upload it in Settings under Skills) and carry on: step 3 of SKILL.md can still read the skill straight from GitHub, so the design does not wait on the upload.
 - If they say no, or an install fails, carry on the same way: read the skill from its repository in step 3. Installation helps later sessions; it is not needed for this one.
 
 Never install a repository marked read-only, never run a repository's own scripts, and never install anything the router did not list without asking.

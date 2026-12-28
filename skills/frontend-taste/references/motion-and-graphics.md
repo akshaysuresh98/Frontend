@@ -14,6 +14,8 @@ Checked on 2026-12-22 against GSAP 3.15.1 and Unicorn Studio 2.6.6. Every code s
 | An object people turn around and inspect | three.js, with threejs-skills from references/skill-library.md |
 | A small line figure that reacts | Hairline, from references/skill-library.md |
 | A picture that has no reason to react | A still image or a short muted video. It costs far less |
+| Quick, consistent transitions for interface states (dropdowns, modals, toasts, number changes) | CSS, with transitions.dev's free transitions and token scale, from references/skill-library.md |
+| A Lottie file a designer supplies, an animated GIF, a drawn 2D canvas, or a video rendered from code | The matching library in references/skill-library.md: Lottie Web, gifenc, two.js or Konva, Motion Canvas, Manim, or Cinetic for a full film |
 
 - **Most pages need one of these at most.** Motion or a live graphic is the page's one bold move (step 5 of SKILL.md) or it stays out. "None" is a good answer.
 - **Say what it shows.** Before building, write one sentence: what this movement or graphic tells people about the subject, and what makes it respond. If the sentence would fit any product, change the idea.

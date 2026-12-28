@@ -2,7 +2,9 @@
 
 Reviewed 2026-12-16; every link was opened again on 2026-12-22. Step 4 of the skill asks for a look at Godly and then three strong references before any design work. Specialist skills and every GitHub repository the skill draws on are in references/skill-library.md. This file lists where to find them and how to use them. Everything here is for studying structure, hierarchy, evidence, behavior, and craft. Nothing here is a template to reproduce. Sites and repos change, so check that what you open is current.
 
-## Start with Godly
+## Start with Godly and Inspora
+
+[Inspora](https://www.inspora.design) is the owner's second gallery: a hand-picked archive of current work across web, branding, product, motion, illustration, 3D and print, with websites and logos on their own pages (`/websites`, `/logos`). Use it the same way as Godly below. Featured work belongs to its creators and the site publishes no licence, so take principles from it, never pieces.
 
 [Godly](https://godly.design) is the owner's chosen gallery. Browse it before setting any design direction, for every new design or redesign. It collects current websites, each with a full-page picture at desktop and phone size and a link to the live site.
 

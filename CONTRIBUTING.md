@@ -15,7 +15,7 @@ The skill is a universal design methodology. Keep it useful across coding agents
 - Do not add third-party code, images, rules, datasets, or distinctive text without reviewing the exact source, license, dependency, and attribution requirements.
 - Record upstream sources and review dates for any future research-driven guidance.
 - Run code samples in a browser before adding them, with reduced motion on and off. The samples in references/motion-and-graphics.md must also pass scripts/slop-scan.mjs, which a test checks.
-- Never list a skill named `frontend-taste` as installable: it would replace this one. Give the exact skill names for every installable repository.
+- Never list a skill named `frontend-taste` as installable: it would replace this one. Every installable skill needs `pin`, the full commit you read; update it only after reading what changed. Install commands use a fixed installer version, never `@latest`. Code libraries are `kind: library` with a pinned `install` command, never installable as skills. Give the exact skill names for every installable repository.
 
 ## Tests
 

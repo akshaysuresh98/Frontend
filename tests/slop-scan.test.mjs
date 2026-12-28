@@ -113,3 +113,25 @@ test('reads Tailwind sizes and gradients and an arrow in a nested span; hidden t
 test('strict mode fails on open reflex findings', () => {
   assert.throws(() => execFileSync('node', [script, join(here, 'fixtures', 'reflex.html'), '--strict'], { stdio: 'ignore' }), (e) => e.status === 2);
 });
+
+// Modern stacks: Tailwind v4 @theme scales, arbitrary values, class helpers and template literals.
+test('reads Tailwind v4 @theme sizes and arbitrary values', () => {
+  const r = scan('tailwind-v4.css');
+  const vw = r.findings.filter((f) => f.id === 'vw-only-type');
+  assert.equal(vw.length, 1, 'only --text-hero is viewport-only; the clamp() with rem is fine');
+  assert.match(vw[0].sample, /--text-hero/);
+  assert.ok(r.findings.some((f) => f.id === 'reflex-fonts' && /Space Grotesk/.test(f.sample)), 'a font set in @theme still counts');
+});
+
+test('reads class lists built with cn(), clsx() and template literals', () => {
+  const found = ids(scan('class-helpers.tsx'));
+  for (const id of ['caps-labels', 'purple-blue-gradient', 'small-text', 'vw-only-type']) assert.ok(found.includes(id), `expected ${id}, got ${found.join(', ')}`);
+  const caps = scan('class-helpers.tsx').findings.find((f) => f.id === 'caps-labels');
+  assert.match(caps.sample, /^3 all-caps labels/, 'uppercase in clsx(), a template literal and a responsive md: prefix all count');
+});
+
+test('a written reason waives a reflex found inside class helpers, never a floor finding', () => {
+  const r = scan('class-helpers-reason.tsx');
+  assert.ok(r.findings.find((f) => f.id === 'caps-labels').waived);
+  assert.ok(r.findings.filter((f) => f.tier === 'floor').every((f) => !f.waived));
+});

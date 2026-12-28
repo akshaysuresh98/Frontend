@@ -1,0 +1,7 @@
+/* Tailwind v4 keeps its scale in an @theme block of custom properties. */
+@import "tailwindcss";
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --text-hero: 9vw;
+  --text-body: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+}

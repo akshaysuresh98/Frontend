@@ -143,3 +143,25 @@ What changed in the skill, in its own words: the plan step tests the plan by ima
 ## Eighth change: the skill is renamed Frontend Taste (2026-12-24)
 
 The owner renamed the skill Frontend Taste (folder and name `frontend-taste`; the GitHub repository keeps its name) and asked for Anthropic's frontend-design to be installed. The shared name was the only reason it could not be: two skills with one name share a folder, so the second install replaced the first. Anthropic's skill now installs first in the core set. Frontend Taste says in its description and in a section of SKILL.md that it leads the work when both are loaded and uses Anthropic's skill as its base; where they differ, the brief wins, then Frontend Taste's rules. A test keeps any installable skill from carrying the name frontend-taste. The README says how to remove an old `frontend-design` copy of this skill before installing the two.
+
+## Ninth review: libraries, more skills, Inspora, and the owner's audit plan (2026-12-28)
+
+The owner sent 14 animation and graphics libraries, 10 skill repositories from a screenshot (then "remove duplicates"), Inspora, Cinetic and transitions.dev, and an audit plan. Every repository was cloned and read at the commit given in skills/frontend-taste/references/skill-library.md.
+
+- **Libraries:** Motion, Anime.js, Shifty, TweenJS, Ola, Lottie Web, two.js, Konva, Lume, Motion Canvas, Manim and gifenc are MIT. They are code a project adds, so they are catalogued as libraries with pinned install commands and suggested only when a brief asks for their job. two.js also ships a user skill (`two-js`), which is installable. Motion's repository has two skills, but they are for working on Motion itself. Remotion's skills repository has no licence file, and Remotion asks companies of more than 3 people for a company licence, so its skills are read-only. AffectUI was in both lists; it is one entry.
+- **Skills:** six of the ten (Impeccable, UI UX Pro Max, Taste Skill, Hallmark, Emil Kowalski's skills, Anthropic's skills) were already in the library. New: No Slop UI (MIT), no-slop-design (MIT), design-anti-slop (MIT by its README, no LICENSE file; the owner's list cut its author's name short, and it is prathameshagrawal/design-anti-slop), affectUI (MIT; Pro items paid), Cinetic (MIT; builds on Remotion) and transitions.dev (its own licence: free for personal and commercial use, no redistribution of the library; Pro and its agent paid).
+- **Duplicates removed:** the five core skills that were described twice (in the core table and again in the repository list) now appear once, with the unique facts merged into the core section. Skills that do the same job are grouped (direction, slop review, video) and the router picks at most one per group.
+- **Inspora:** a hand-picked gallery with no licence for the work it shows, no account needed to browse and no agent integration. It sits beside Godly as a page to study.
+
+The audit plan, checked against the repository:
+
+| Claim | Finding | Done |
+| --- | --- | --- |
+| P0: installs are unpinned | Right. One `@latest` in the README, and every router command took the repository's current state | Installer fixed at 1.12.2 and every skill pinned to a full commit (the installer honours `owner/repo#commit`; tested). Libraries carry versions. A test bans `@latest` and unpinned commands. A security section in SKILL.md and README |
+| P0: no confirmation gate | Partly wrong: installs already waited for a yes and the router lists only catalogued sources | Stated as an explicit allowlist and read-before-running rule; offline mode written down |
+| P1: no precedence order | Partly right: the order existed in two places and put the brief above the accessibility floor | One order in SKILL.md, floor first, the other two places point to it |
+| P1: split the core into required and optional | Conflicts with the owner's "mandatory irrespective of the context" (2026-12-22) | Every core skill still installs; only Anthropic's frontend-design is read on every brief, break-ui at step 9, the rest when a brief or step calls for them. The router's prompt says which |
+| P1: GPL scope unclear | Right | A plain-language note in the README on what the GPL covers and which linked tools cost money |
+| P2: scanner misses modern patterns | Right for class helpers and Tailwind v4: caps labels in cn(), clsx() and template literals, and viewport-only sizes in @theme and text-[12vw] were missed | Fixed, with fixtures and tests. CI already ran on every push and pull request |
+| P2: screenshot tool should fail gracefully | Already true: render.mjs stops with code 3 and lists what it tried; the claim named slop-scan, which needs no browser | No change |
+| P2: one command to clean up after the rename | Right, with a trap: a folder called frontend-design can now be Anthropic's skill, so deleting every such folder would remove it | doctor.mjs tells the two apart and removes only old copies with `--clean` |

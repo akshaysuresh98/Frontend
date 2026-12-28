@@ -48,7 +48,7 @@ export const REQUIRED_QUESTIONS = [
   { field: 'motion', round: 3, question: 'How much motion: none, subtle, rich, or a scroll story?' },
   { field: 'threeD', round: 3, question: 'Should there be 3D on the page: no, maybe, or yes?' },
   { field: 'staticAssets', round: 3, question: 'Do you also need static pieces: a poster, social graphics, or a sharing image?' },
-  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), live prototypes to compare, shadcn components? "Nothing else" is a fine answer.' },
+  { field: 'needs', round: 3, question: 'Anything else it must handle: forms, dialogs, data tables, a diagram, illustration, an interactive graphic (a live visual that reacts to the cursor or scroll), live prototypes to compare, shadcn components, screens for an AI product (chat, agent runs), a video, a Lottie animation, an animated GIF, or a drawn 2D canvas? "Nothing else" is a fine answer.' },
 ];
 export const ANSWER_SOURCES = new Set(['user', 'confirmed', 'pick-for-me']);
 
@@ -76,7 +76,7 @@ export const VALUES = {
   stack: ['html', 'react', 'next', 'vue', 'nuxt', 'svelte', 'astro', 'other', 'unsure'],
   motion: ['none', 'subtle', 'rich', 'scroll-story', 'unsure'],
   threeD: ['no', 'maybe', 'yes'],
-  needs: ['forms', 'dialogs', 'data-tables', 'diagram', 'illustration', 'interactive-graphics', 'mood-images', 'prototype-variants', 'components-shadcn', 'design-system'],
+  needs: ['forms', 'dialogs', 'data-tables', 'diagram', 'illustration', 'interactive-graphics', 'mood-images', 'prototype-variants', 'components-shadcn', 'design-system', 'ai-product-ui', 'video', 'lottie', 'gif', 'canvas-graphics'],
   host: ['claude-code', 'claude-ai', 'codex'],
 };
 
@@ -85,6 +85,8 @@ export function unknownValues(brief) {
   return Object.entries(VALUES).flatMap(([field, allowed]) => list(field === 'needs' ? needsOf(brief) : brief[field]).filter((v) => !allowed.includes(v)).map((value) => ({ field, value, allowed })));
 }
 
+// The skills installer, at the version these install commands were tested with. Never @latest.
+export const SKILLS_CLI = 'skills@1.12.2';
 const MAX_INSTALLS = 3;
 const PICK_THRESHOLD = 5;
 const WEB = new Set(['landing-page', 'saas-site', 'portfolio', 'web-app', 'dashboard', 'component', 'other']);
@@ -165,6 +167,20 @@ export function score(brief) {
   if (!b.mood.length && !b.brand && !b.references.length && WEB.has(b.deliverable)) add('ui-ux-pro-max', 3, 'there is no brand, mood or reference yet, so a structured starting point helps');
   if (has(b, 'components-shadcn') && REACT.has(b.stack)) add('21st-dev', 5, 'the project uses React and shadcn components (needs a 21st.dev account)');
 
+  // Operational screens, AI products and direction for a new product.
+  if (b.deliverable === 'dashboard') add('no-slop-ui', 7, 'a dashboard needs readable hierarchy, real states and restraint');
+  if (b.deliverable === 'web-app' && (has(b, 'data-tables') || has(b, 'forms'))) add('no-slop-ui', 6, 'an app screen with tables or forms needs operational clarity');
+  if (has(b, 'ai-product-ui')) add('affectui', REACT.has(b.stack) ? 9 : 3, REACT.has(b.stack) ? 'the product has AI screens (chat, agent runs, approvals) and the stack is React' : 'the product has AI screens, but affectUI is React only');
+  if (!b.brand && !has(b, 'design-system') && ['landing-page', 'saas-site', 'portfolio'].includes(b.deliverable) && !b.isRedesign) add('no-slop-design', 6, 'a new product with no fixed brand needs a deliberate direction before any pixels');
+  if (has(b, 'mood-images')) add('taste-skill', 1, 'Taste Skill works straight from mood images');
+  if (b.isRedesign) add('design-anti-slop', 4, 'it audits generated pages layer by layer');
+
+  // Interface motion, video and drawn graphics.
+  if (['subtle', 'rich'].includes(b.motion) && ['web-app', 'component', 'dashboard'].includes(b.deliverable)) add('transitions-dev', 6, 'interface states need quick, consistent transitions on one token scale', ['transitions-dev', 'transitions-polish']);
+  if (has(b, 'design-system')) add('transitions-dev', 3, 'a design system needs motion for every component state', ['transitions-ds']);
+  if (has(b, 'video')) add('cinetic', 8, 'the brief asks for a video: Cinetic directs, animates and reviews films', ['cinetic-studio', 'cinetic']);
+  if (has(b, 'canvas-graphics')) add('two-js', 8, 'the page needs a drawn, animated 2D graphic', ['two-js']);
+
   return [...out.values()].map((e) => ({ ...e, skills: [...e.skills] })).sort((a, z) => z.score - a.score || a.id.localeCompare(z.id));
 }
 
@@ -187,31 +203,36 @@ const ADAPTERS = { 'gsap-react': REACT, 'gsap-frameworks': OTHER_FRAMEWORKS };
 const skillsFor = (entry, b) => entry.skills.filter((s) => !ADAPTERS[s] || ADAPTERS[s].has(b.stack));
 const folderOf = (entry, skill) => (entry.folders && entry.folders[skill]) || skill;
 
+// Where a skill's folder sits in its repository. A skill can sit at the top of the repository itself.
+const pathOf = (entry, skill) => (entry.skillsPath === '.' ? '.' : `${entry.skillsPath}/${folderOf(entry, skill)}`);
+
+// Every command installs the commit recorded in the catalog (pin), never whatever the repository holds today.
 export function installSteps(entry, skills, host = 'claude-code', global = false) {
   const g = global ? ' -g' : '';
   const url = `https://github.com/${entry.repo}`;
-  if (host === 'claude-code' && Array.isArray(entry.claudeCode)) return entry.claudeCode.map((c) => (global ? c : `${c}${/plugin install/.test(c) ? ' --scope project' : ''}`));
   if (host === 'claude-ai') {
-    const folders = skills.map((s) => `${entry.skillsPath}/${folderOf(entry, s)}`).join(', ');
+    const folders = skills.map((s) => (pathOf(entry, s) === '.' ? 'the top folder' : pathOf(entry, s))).join(', ');
     return [
-      `Download ${url} as a ZIP (Code, then Download ZIP) and unzip it.`,
+      `Download ${url}/archive/${entry.pin}.zip (the checked commit) and unzip it.`,
       `Zip each skill folder on its own (${folders}), with its SKILL.md at the top of the ZIP.`,
       'In claude.ai, open Settings, find Skills (under Capabilities on most plans), and upload each ZIP. Custom skills need a plan with code execution turned on.',
     ];
   }
   if (host === 'codex') {
     // A skill's folder must carry the skill's own name, so rename it on the way in where the two differ.
-    const copies = skills.map((s) => `cp -R /tmp/${entry.id}/${entry.skillsPath}/${folderOf(entry, s)} ~/.agents/skills/${folderOf(entry, s) === s ? '' : s}`);
-    return [`git clone --depth 1 ${url} /tmp/${entry.id}`, 'mkdir -p ~/.agents/skills', ...copies];
+    const copies = skills.map((s) => (pathOf(entry, s) === '.'
+      ? `rsync -a --exclude .git /tmp/${entry.id}/ ~/.agents/skills/${s}/`
+      : `cp -R /tmp/${entry.id}/${pathOf(entry, s)} ~/.agents/skills/${folderOf(entry, s) === s ? '' : s}`));
+    return [`git clone --filter=blob:none ${url} /tmp/${entry.id}`, `git -C /tmp/${entry.id} checkout --quiet ${entry.pin}`, 'mkdir -p ~/.agents/skills', ...copies];
   }
   // Claude Code: the skills CLI, one skill per command so a missing name fails loudly. Always name the skill:
   // without a name, an agent's run installs every skill in the repository.
-  return skills.map((s) => `npx skills add ${entry.repo} --skill ${s} -a claude-code${g}`);
+  return skills.map((s) => `npx ${SKILLS_CLI} add ${entry.repo}#${entry.pin} --skill ${s} -a claude-code${g}`);
 }
 
 const describe = (entry, r, h, global) => ({
   ...r, name: entry.name, for: entry.for, repo: entry.repo, license: entry.license, audited: entry.audited,
-  core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null,
+  core: Boolean(entry.core), needsAccount: Boolean(entry.needsAccount), requires: entry.requires || null, apply: entry.apply || null, read: entry.read || null, pin: entry.pin,
   steps: installSteps(entry, r.skills, h, global),
 });
 
@@ -231,6 +252,8 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
     if (picked >= MAX_INSTALLS || r.score < PICK_THRESHOLD) break;
     const entry = catalog.entries.find((e) => e.id === r.id);
     if (!entry || !entry.installable || entry.core) continue;
+    // One pick per group: two skills that do the same job would give two sets of rules for one page.
+    if (entry.group && installs.some((i) => catalog.entries.find((e) => e.id === i.id).group === entry.group)) continue;
     installs.push(describe(entry, { ...r, skills: r.skills.length ? r.skills : skillsFor(entry, b) }, h, global));
     picked++;
   }
@@ -252,7 +275,36 @@ export function pick(brief, { host, global = false, add = [] } = {}) {
   });
   const considered = ranked.filter((r) => ![...installs, ...coreTools].some((i) => i.id === r.id)).map((r) => ({ id: r.id, score: r.score, reasons: r.reasons }));
   const coreReferences = catalog.coreReferences.map((id) => catalog.entries.find((e) => e.id === id)).filter((e) => e && e.coreReference).map((e) => ({ id: e.id, name: e.name, url: e.url, for: e.for, apply: e.apply, requires: e.requires }));
-  return { host: h, installs, others, unknownAdds, coreReferences, coreTools, readOnly: readOnly(b).filter((e) => !e.core && !e.coreReference), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
+  return { host: h, installs, others, unknownAdds, coreReferences, coreTools, libraries: libraries(b), keepIfPresent: keepIfPresent(b), readOnly: readOnly(b).filter((e) => !e.core && !e.coreReference && e.kind !== 'library'), considered, unresolved: catalog.unresolved || [], houseStyle: b.deliverable === 'saas-site' };
+}
+
+// Code libraries a brief calls for. They are dependencies of the project, never skills: each is added only after
+// the person says yes, with the version the catalog records.
+export function libraries(brief) {
+  const b = normalize(brief);
+  const out = [];
+  const add = (id, reason) => {
+    const e = catalog.entries.find((x) => x.id === id && x.kind === 'library');
+    if (e && !out.some((o) => o.id === id)) out.push({ id, name: e.name, package: e.package, install: e.install, license: e.license, repo: e.repo, for: e.for, reason });
+  };
+  if (has(b, 'video')) {
+    add('motion-canvas', 'the brief asks for a video; Motion Canvas renders explainer videos from TypeScript (MIT)');
+    if (REACT.has(b.stack)) add('remotion-skills', 'the brief asks for a video and the stack is React; Remotion is free for individuals and companies of up to 3 people, larger companies need its company licence');
+    if (has(b, 'diagram')) add('manim', 'the video explains a diagram, maths or an algorithm');
+  }
+  if (has(b, 'lottie')) add('lottie-web', 'the brief has a Lottie animation to play');
+  if (has(b, 'gif')) add('gifenc', 'the brief needs an animated GIF');
+  if (has(b, 'canvas-graphics')) { add('two-js', 'a drawn, animated 2D graphic'); if (has(b, 'interactive-graphics') || has(b, 'diagram')) add('konva', 'people drag, resize or select shapes on the canvas'); }
+  if (has(b, 'interactive-graphics') && has(b, 'data-tables')) add('ola', 'live numbers should glide to their new value');
+  if (b.threeD === 'yes' && b.stack === 'html') add('lume', 'a 3D scene in a page with no framework (an alpha release; three.js stays the default)');
+  return out;
+}
+
+// Animation libraries to keep if the project already uses one, instead of adding GSAP beside it.
+export function keepIfPresent(brief) {
+  const b = normalize(brief);
+  if (b.motion === 'none') return [];
+  return ['motion', 'animejs', 'shifty', 'tweenjs'].map((id) => catalog.entries.find((e) => e.id === id)).filter(Boolean).map((e) => ({ id: e.id, name: e.name, package: e.package, useWhen: e.useWhen }));
 }
 
 const MOTION_STEPS = {
@@ -268,7 +320,8 @@ export function draftPrompt(brief, result) {
   const unknown = (v) => (v && String(v).trim() && !/^(unsure|not sure|unknown)$/i.test(String(v).trim()) ? v : 'not decided; propose one and say why');
   // An answer the agent chose after "pick for me" stays in the prompt, but never passes as the person's own.
   const answer = (field, v = b[field]) => (v && v === unknown(v) && pickedForThem(b, field) ? `${v} (your pick: they said "pick for me")` : v);
-  const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${i.score >= PICK_THRESHOLD ? `This brief needs it: ${i.reasons.slice(1).join('; ')}. Learn it first (step 3).` : `Apply it here only if it fits: ${i.apply}.`}`);
+  // Every core skill is installed; only the ones marked to be read on every brief are read up front.
+  const coreLines = result.installs.filter((i) => i.core).map((i) => `- ${i.name}, from ${i.repo}: installed for every brief. ${/^every brief/.test(i.read || '') ? `Read it on every brief: ${i.apply}.` : i.score >= PICK_THRESHOLD ? `This brief needs it: ${i.reasons.slice(1).join('; ')}. Learn it first (step 3).` : `Apply it here only if it fits: ${i.apply}.`}`);
   const toolLines = (result.coreTools || []).map((t) => `- ${t.name}, ${t.url}: ${t.wanted ? `${t.reasons.join('; ')}, so make it there, not with another library. It needs ${t.requires}.` : `only if the plan's one bold move turns out to be an interactive graphic.`}`);
   const picked = result.installs.filter((i) => !i.core && !i.chosen);
   const chosen = result.installs.filter((i) => i.chosen);
@@ -307,7 +360,7 @@ export function draftPrompt(brief, result) {
     line('Constraints', b.constraints),
     line('Deadline', b.deadline),
     '',
-    '## Core set (always installed; Frontend Taste stays in charge of the process)',
+    '## Core set (all installed; Frontend Taste stays in charge of the process; only skills marked "read it on every brief" are read up front, the rest when the brief or a step calls for them)',
     ...coreLines,
     ...(result.coreReferences || []).map((r) => `- ${r.name}, ${r.url}: always studied, never installed or copied. ${r.apply[0].toUpperCase()}${r.apply.slice(1)}.`),
     ...(toolLines.length ? ['', '## Tools (in the person\'s own account; ask before connecting)', ...toolLines] : []),
@@ -315,10 +368,12 @@ export function draftPrompt(brief, result) {
     '## Specialist skills picked for this brief (learn first, step 3)',
     ...skills,
     ...(chosen.length ? ['', '## Skills the person chose to add', ...chosen.map((i) => `- ${i.name}, from ${i.repo}: ${i.for || 'added by the person'}. Audit it before using it.`)] : []),
+    ...(result.libraries && result.libraries.length ? ['', '## Libraries for this brief (add to the project only after the person says yes)', ...result.libraries.map((l) => `- ${l.name} (${l.package}, ${l.license}): ${l.reason}. Install with: ${l.install}`)] : []),
+    ...(result.keepIfPresent && result.keepIfPresent.length ? ['', '## Animation already in the project', `- If the project already uses ${result.keepIfPresent.map((k) => k.name).join(', ')}, keep it for its job instead of adding GSAP beside it. Two animation libraries on one page give two timing systems.`] : []),
     ...(reads.length ? ['', '## Read for patterns, do not install', ...reads] : []),
     '',
     '## How to work',
-    '- Look before you design: browse Godly (https://godly.design), note one principle from each of three to five entries, and only then write a direction.',
+    '- Look before you design: browse Godly (https://godly.design) and Inspora (https://www.inspora.design), note one principle from each of three to five entries, and only then write a direction.',
     b.motion in MOTION_STEPS ? MOTION_STEPS[b.motion] : MOTION_STEPS.more,
     '- Follow the ten steps of the Frontend Taste skill: write the plan with three directions, build the first screen alone, render at 1440, 768 and 390 px, score it, and fix it before building the rest.',
     '- Never invent customers, numbers, logos, quotes or features. Label sample data on the page.',
@@ -377,6 +432,10 @@ function main() {
   for (const t of result.coreTools) {
     console.log(`\n  [core tool] ${t.name}  ${t.url}\n  ${t.wanted ? `wanted: ${t.reasons.join('; ')}` : 'not needed for this brief so far'}\n  apply when: ${t.apply}\n  needs: ${t.requires}`);
     if (t.wanted) { console.log('  connect it, after a separate yes:'); for (const s of t.setup) console.log(`    ${s}`); }
+  }
+  if (result.libraries.length) {
+    console.log('\nLibraries for this brief (project dependencies, not skills; add only after a yes):');
+    for (const l of result.libraries) console.log(`  ${l.name}  [${l.package}, ${l.license}]\n  why: ${l.reason}\n    ${l.install}`);
   }
   if (result.readOnly.length) {
     console.log('\nRead for patterns only (not installable, never installed):');

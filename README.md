@@ -2,7 +2,7 @@
 
 Frontend Taste (`frontend-taste`), a design skill for coding agents. It makes an agent choose a visual direction on purpose, build an interface people can use, and look at the rendered result before it calls the work done.
 
-It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with three optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
+It is one [Agent Skill](https://agentskills.io/specification) written in plain Markdown, with four optional helper scripts. It works with any agent that can read a skill folder. There are no model APIs, package installs, frameworks, or build steps in the core.
 
 ## Why it exists
 
@@ -18,16 +18,18 @@ So the skill pairs **calibration** (a list of reflex patterns and concrete numbe
 Install it with the community skills installer:
 
 ```
-npx skills@latest add akshaysuresh98/Frontend --skill frontend-taste
+npx skills@1.12.2 add akshaysuresh98/Frontend --skill frontend-taste
 ```
 
 Or copy `skills/frontend-taste` into any skills folder your agent reads. You can also point an agent at `skills/frontend-taste/SKILL.md` and ask it to follow it, with nothing installed.
 
 **Updating from frontend-design.** Until 24 December 2026 this skill was called `frontend-design`, the same name as Anthropic's skill, which now installs with the core set. On a computer that has the old copy:
 
+Run `node skills/frontend-taste/scripts/doctor.mjs` (or the copy inside your installed skill) to see what is there, and `--clean` to remove old copies of this skill. It tells this skill's old copy apart from Anthropic's skill of the same name, which it never touches, and it never removes anything without `--clean`. Or by hand:
+
 1. Delete the old folder wherever it was installed: `.claude/skills/frontend-design` in a project, `~/.claude/skills/frontend-design` for all projects, and `.agents/skills/frontend-design` or `~/.agents/skills/frontend-design` if the installer or Codex put one there. In claude.ai, delete the old frontend-design skill in Settings, under Skills.
 2. Install this skill under its new name with the command above (in claude.ai, upload a ZIP of `skills/frontend-taste`).
-3. Install Anthropic's skill, which now has the folder to itself: `npx skills add anthropics/skills --skill frontend-design -a claude-code`. The Map my design router prints this step with the rest of the core set.
+3. Install Anthropic's skill, which now has the folder to itself: `npx skills@1.12.2 add anthropics/skills#719bc4d770751e89b8937629f83a2f87bcdef070 --skill frontend-design -a claude-code`. The Map my design router prints this step with the rest of the core set.
 
 To start from a thin brief, say **Map my design**. The agent must ask, and wait for your answers to, two or three short rounds of questions (what it is, who it is for, the one action, the feel, the stack, motion and 3D), lists your always-installed core set (Anthropic's frontend-design, Astryx, Hallmark, 21st.dev, Hairline, Unslop, GSAP, break-ui) plus up to three skills picked for the brief, then every other skill in the library with a line on what it does so you can add any, shows you the install commands and installs them once you say yes, and drafts a design prompt from your answers before it starts designing.
 
@@ -126,6 +128,14 @@ node skills/frontend-taste/scripts/route-skills.mjs design-brief.json [--check] 
 
 It reads the interview answers in `design-brief.json`, scores every repository in `skill-catalog.json` against them, and prints the core set and at most three more skills to install (with the reason, license, audit date, and exact install steps for the host), the other skills you can add with `--add`, the pages to study, the setup for Unicorn Studio when the brief asks for an interactive graphic, the repositories to read for patterns only, and a design prompt drafted from the answers. It stops when a required answer is missing (exit code 4) or a value is not one it knows (exit code 1). For Claude Code the steps are `npx skills add <repo> --skill <name> -a claude-code`; for claude.ai they are upload steps, because a skill cannot install other skills from inside a chat; for Codex they are `git clone` and copy commands. It never installs anything itself: the agent asks you first.
 
+### doctor.mjs: old copies after the rename
+
+```
+node skills/frontend-taste/scripts/doctor.mjs [--clean] [--dir <skills folder>] [--json]
+```
+
+Lists every `frontend-design` and `frontend-taste` folder in `.claude/skills` and `.agents/skills`, in the current folder and the home folder. It recognises an old copy of this skill by its own scripts and words, and Anthropic's frontend-design by its name, and leaves Anthropic's alone. It exits with code 5 while old copies remain; `--clean` removes them (a link, not the folder it points to). claude.ai keeps skills online, so check Settings by hand there.
+
 ### render.mjs: screenshots and measurements
 
 ```
@@ -164,12 +174,14 @@ Frontend/
 │       │   └── design-methodology.md  full brief-to-build process
 │       └── scripts/
 │           ├── route-skills.mjs       maps interview answers to skills, install steps and a drafted design prompt
+│           ├── doctor.mjs             finds and, with --clean, removes old copies from before the rename
 │           ├── skill-catalog.json     machine copy of the skill library that the router reads
 │           ├── slop-scan.mjs          static scan for floor, reflex and craft findings (no dependencies)
 │           └── render.mjs             screenshots at three widths, still or moving, plus measurements (uses an installed browser library)
 ├── tests/
 │   ├── slop-scan.test.mjs             scanner tests: node --test tests/*.test.mjs
 │   ├── route-skills.test.mjs          router picks, the interview gate, install steps per host, drafted prompt, catalog matches the library
+│   ├── doctor.test.mjs                finds old copies after the rename and leaves Anthropic's frontend-design alone
 │   ├── skill-structure.test.mjs       every reference and script the skill names exists inside the skill folder; frontmatter is valid
 │   ├── render.test.mjs                render script: usage, screenshots, hidden text and movement, or a clean exit 3 without a browser
 │   └── fixtures/
@@ -219,9 +231,18 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short: keep the skill portable
 - **Milestone 11:** three tools with a fixed job: Godly is browsed before any design direction, GSAP joins the core set for animation, and Unicorn Studio makes interactive graphics, with a new reference (motion-and-graphics.md) whose code was run in Chrome. An audit in the same round fixed the problems it found: the interview gate did nothing, and so seemed passed, when the installer linked the skill folder instead of copying it; the add list offered a skill that replaced this one; four repositories were installed without naming the skill; full-page screenshots left lazy images and scroll reveals blank; the gate accepted empty answers and ignored mistyped ones; one gallery link led to a gambling site; and two tests failed on Windows. The tests now run on Linux, macOS and Windows for every push. See docs/research/landscape.md.
 - **Milestone 12:** the three skills a December 2026 MakeUseOf test recommended are now part of the workflow. break-ui (Emil Kowalski) joins the core set and runs in step 9 on every screen that shows data, before anyone else sees it. Anthropic's frontend-design is read before every plan as a page to study, since installing it would replace this skill. Impeccable is picked for redesigns and offered when a working page still looks generic. The plan step gained the article's same-answer test, the content step its plain-words rules, and the review step its last pass that takes one decoration away.
 - **Milestone 13:** the skill is renamed Frontend Taste (`frontend-taste`), so Anthropic's frontend-design no longer shares its folder and now installs first in the core set. Frontend Taste leads the work and uses Anthropic's skill as its base. If you installed the skill before this change, see "Updating from frontend-design" in Quick start.
+- **Milestone 14:** an audit round and new sources. Every install is pinned to the commit that was read and a fixed installer version; SKILL.md gained one order for when rules disagree and a security section; every core skill still installs, but only Anthropic's frontend-design is read on every brief. The library gained No Slop UI, no-slop-design, design-anti-slop, affectUI, Cinetic and transitions.dev, read-only Remotion skills, Inspora as a gallery beside Godly, and 12 animation and graphics libraries kept as project dependencies, never skills. Skills that do the same job are grouped so only one is picked. A project's PRD can answer most of the interview, which still asks what it leaves open. The scanner now reads Tailwind v4 @theme sizes and class lists built with cn(), clsx() and template literals, and doctor.mjs finds old copies from before the rename.
 
 Possible next steps: deeper skills for visual communication and interaction engineering, agent-specific setup notes, and worked before-and-after examples.
+
+## Security
+
+Skills run with the agent's permissions, so the skill treats installing one as a trust decision. It installs only what its library lists, pins every install to the commit that was read (`owner/repo#<commit>`) and a fixed installer version, never uses `@latest`, shows the full list with licences and paid parts, and waits for a yes. Libraries carry the version that was checked. The rules, references, scanner and router work with no network. The details are in SKILL.md, under "Security: what may be installed or run".
 
 ## License
 
 Released under the GNU General Public License version 3.0. Third-party projects named in the research notes keep their own licenses and are not bundled here.
+
+What it covers: the files in this repository (the skill's text, references and scripts). If you change them and share the result, the GPL applies to what you share. Pages and code an agent writes for you while following the skill are yours, like the output of any other GPL tool, unless you copy the skill's own text or scripts into them. This is a plain reading, not legal advice.
+
+The skills, libraries and services it points to keep their own terms, and some cost money: Unicorn Studio's paid plan for commercial sites, Remotion's company licence for companies of more than 3 people, paid tiers at 21st.dev, affectUI and transitions.dev. GSAP is free, also for commercial sites. Each entry in skills/frontend-taste/references/skill-library.md names its licence.

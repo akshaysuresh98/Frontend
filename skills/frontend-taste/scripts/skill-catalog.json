@@ -1,5 +1,5 @@
 {
-  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. This skill is called frontend-taste; no installable entry may carry that name, or installing it would replace this skill. installable: true means the repo is a set of agent skills with a confirmed license; it then needs skillsPath and skills (the exact names to install; folders maps a name to its folder where they differ). installable: false means read it for ideas or patterns only, never install it. core: true marks the owner's always-installed set, listed for every brief whatever the answers. coreReference: true marks a page in the owner's core set that cannot be installed; it is listed for every brief to study, never copied. coreTool: true marks a tool the owner chose that runs in the person's own account; it is listed for every brief, and its setup steps are shown when the brief asks for it. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
+  "about": "Machine-readable copy of references/skill-library.md, read by route-skills.mjs. Keep the two in step: tests/route-skills.test.mjs checks that every repo here is in the library file. This skill is called frontend-taste; no installable entry may carry that name, or installing it would replace this skill. installable: true means the repo is a set of agent skills with a confirmed license; it then needs skillsPath and skills (the exact names to install; folders maps a name to its folder where they differ). installable: false means it is never installed as a skill: read it for ideas or patterns only. kind: library marks code a project adds as a dependency (package, install), suggested per brief and added only after the person says yes. pin is the full commit every install command uses, so an upstream change never reaches a person unchecked; move it only after reading the new commit. group allows one pick per group per brief. read says when a core skill is read. core: true marks the owner's always-installed set, listed for every brief whatever the answers. coreReference: true marks a page in the owner's core set that cannot be installed; it is listed for every brief to study, never copied. coreTool: true marks a tool the owner chose that runs in the person's own account; it is listed for every brief, and its setup steps are shown when the brief asks for it. unresolved lists names the owner asked for that have no clear source yet; they are never installed.",
   "reviewed": "2026-12-22",
   "entries": [
     {
@@ -13,7 +13,8 @@
       "skills": [
         "canvas-design"
       ],
-      "for": "posters, covers, social graphics and other static art; a poster-like hero"
+      "for": "posters, covers, social graphics and other static art; a poster-like hero",
+      "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0"
     },
     {
       "id": "frontend-design-anthropic",
@@ -29,7 +30,9 @@
       "for": "Anthropic's own frontend design skill: ground the design in the subject, plan in two passes and test the plan against the generic default, spend boldness in one place, and write interface words plainly",
       "apply": "read it before writing the plan in step 5; Frontend Taste leads the process and this skill is its base. Where they differ, the brief wins, then Frontend Taste's rules",
       "requires": "nothing; it is one SKILL.md. Install it only after Frontend Taste is installed under its new name, because an older copy of Frontend Taste called frontend-design sits in the same folder and would be replaced",
-      "core": true
+      "core": true,
+      "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "read": "every brief, before the plan"
     },
     {
       "id": "gsap-skills",
@@ -52,7 +55,9 @@
       "for": "animation: sequences, scroll-driven and pinned sections, text splitting, SVG morphing, layout moves",
       "core": true,
       "apply": "use for any animation beyond a simple state change; hover, press and focus stay in CSS. Read references/motion-and-graphics.md first",
-      "requires": "the gsap package in the project (npm install gsap, plus @gsap/react in React); every plugin is free, also for commercial sites"
+      "requires": "the gsap package in the project (npm install gsap, plus @gsap/react in React); every plugin is free, also for commercial sites",
+      "pin": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "emil-skills",
@@ -74,7 +79,8 @@
         "mobile-native",
         "learn-taste"
       ],
-      "for": "how components feel, motion decisions, live prototypes and motion reviews (break-ui, from the same repository, is in the core set)"
+      "for": "how components feel, motion decisions, live prototypes and motion reviews (break-ui, from the same repository, is in the core set)",
+      "pin": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
     },
     {
       "id": "break-ui",
@@ -90,7 +96,9 @@
       "for": "feeding a finished screen realistic worst-case data (long names, unbreakable emails, missing fields, zero, one and a thousand items, non-Latin text) behind a Demo data / Worst case switch, then listing what broke with the fix for each",
       "core": true,
       "apply": "run it in step 9 on every screen that shows names, numbers, lists or other changing data, before anyone else sees it; it reports first and fixes only what the person picks. Skip it for posters and pages whose text is all fixed",
-      "requires": "nothing beyond the project; its Demo data / Worst case switch is for development only and must not ship"
+      "requires": "nothing beyond the project; its Demo data / Worst case switch is for development only and must not ship",
+      "pin": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "read": "step 9, on screens that show data"
     },
     {
       "id": "threejs-skills",
@@ -109,7 +117,8 @@
         "threejs-react-three-fiber",
         "threejs-asset-pipeline"
       ],
-      "for": "a real-time 3D object or scene on the page"
+      "for": "a real-time 3D object or scene on the page",
+      "pin": "0e181866f095b5f06d005133876e926515390d95"
     },
     {
       "id": "impeccable",
@@ -124,7 +133,9 @@
         "impeccable"
       ],
       "apply": "use it in step 9 on a redesign or a working page that still reads as generic; keep its fixes inside the brief, because it can add controls nobody asked for, and allow time, since a full run is slow",
-      "requires": "its own installer (npx impeccable install) also offers a design hook that scans every UI file the agent edits; add the hook only with the person's yes"
+      "requires": "its own installer (npx impeccable install) also offers a design hook that scans every UI file the agent edits; add the hook only with the person's yes",
+      "pin": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
+      "group": "slop-review"
     },
     {
       "id": "hallmark",
@@ -139,7 +150,9 @@
       "skills": [
         "hallmark"
       ],
-      "apply": "use its gates and themes inside this skill's workflow; it is a full design skill, so this skill stays in charge of the process"
+      "apply": "use its gates and themes inside this skill's workflow; it is a full design skill, so this skill stays in charge of the process",
+      "pin": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "unslop",
@@ -154,7 +167,9 @@
       "skills": [
         "unslop"
       ],
-      "apply": "use on any existing or generated screen that looks generic; credit Unslop (CC BY 4.0) if its text is adapted"
+      "apply": "use on any existing or generated screen that looks generic; credit Unslop (CC BY 4.0) if its text is adapted",
+      "pin": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "taste-skill",
@@ -162,7 +177,7 @@
       "repo": "Leonxlnx/taste-skill",
       "license": "MIT",
       "installable": true,
-      "audited": "reviewed 2026-12-16",
+      "audited": "commit 033b4aa, licence and skill name checked 2026-12-28",
       "for": "art direction from mood images or a reference set",
       "skillsPath": "skills",
       "skills": [
@@ -170,7 +185,9 @@
       ],
       "folders": {
         "design-taste-frontend": "taste-skill"
-      }
+      },
+      "pin": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "group": "direction"
     },
     {
       "id": "diagram-design",
@@ -178,12 +195,13 @@
       "repo": "cathrynlavery/diagram-design",
       "license": "MIT",
       "installable": true,
-      "audited": "reviewed 2026-12-16",
+      "audited": "commit 987b526, licence and skill name checked 2026-12-28",
       "for": "diagrams that explain a system, flow or comparison",
       "skillsPath": "skills",
       "skills": [
         "diagram-design"
-      ]
+      ],
+      "pin": "987b52658a9dd4f1677a9fdd44c26c41d259bda4"
     },
     {
       "id": "ui-ux-pro-max",
@@ -191,12 +209,130 @@
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "license": "MIT",
       "installable": true,
-      "audited": "reviewed 2026-12-16",
+      "audited": "commit 336a501, licence and skill name checked 2026-12-28",
       "for": "a structured starting point when there is no brand or mood yet",
       "skillsPath": ".claude/skills",
       "skills": [
         "ui-ux-pro-max"
-      ]
+      ],
+      "pin": "336a501bafa5d34c3d91f39b45d35636d410252b",
+      "group": "direction"
+    },
+    {
+      "id": "affectui",
+      "name": "affectUI",
+      "repo": "flohoeller/affectui",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 3106265, read 2026-12-28",
+      "pin": "3106265ae4c56d82969c841916c1c7d53015d8c2",
+      "skillsPath": "skills",
+      "skills": [
+        "affectui"
+      ],
+      "for": "React components and screens for AI products: agent runs, tool calls, approvals, chat composers, token and cost views",
+      "requires": "React 19; items are copied in with the shadcn CLI from affectui.com, which is live and not pinned. Some items are Pro and need a paid licence: use the free ones unless the person says otherwise"
+    },
+    {
+      "id": "two-js",
+      "name": "two.js skill",
+      "repo": "jonobr1/two.js",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit da978f3, read 2026-12-28",
+      "pin": "da978f364b29db5c044fad88c57ef875ae4f84b6",
+      "skillsPath": "skills",
+      "skills": [
+        "two-js"
+      ],
+      "kind": "library",
+      "package": "two.js",
+      "install": "npm install two.js@0.8.26",
+      "for": "2D vector graphics and motion drawn with SVG, Canvas or WebGL, from the library makers; the skill teaches the two.js API",
+      "useWhen": "a drawn, animated 2D graphic (shapes, lines, generative marks) where SVG by hand would be slow"
+    },
+    {
+      "id": "no-slop-ui",
+      "name": "No Slop UI",
+      "repo": "LeoStehlik/no-slop-ui",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 50a6a72, read 2026-12-28",
+      "pin": "50a6a729f009597b3d1b992af475c455bec777ba",
+      "skillsPath": ".",
+      "skills": [
+        "no-slop-ui"
+      ],
+      "for": "operational screens: dashboards, forms and tables with readable hierarchy, real states and restrained defaults",
+      "apply": "use its review checklist and fallbacks for dashboards, admin and settings screens; it defers to the project's own design system, as this skill does"
+    },
+    {
+      "id": "no-slop-design",
+      "name": "no-slop-design",
+      "repo": "agshinrajabov/no-slop-design",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit ae2ecc2, read 2026-12-28",
+      "pin": "ae2ecc20970ff982a7f2cc7b145d859e1df9ef21",
+      "skillsPath": ".",
+      "skills": [
+        "no-slop-design"
+      ],
+      "group": "direction",
+      "for": "a moodboard-first direction for a new product: expression register, one signature interaction, tokens from the brand hue",
+      "apply": "take its register (how loud), interaction-depth and moodboard steps into the plan; it is a full design workflow, so Frontend Taste keeps the process",
+      "requires": "its token build script needs Python 3"
+    },
+    {
+      "id": "design-anti-slop",
+      "name": "design-anti-slop",
+      "repo": "prathameshagrawal/design-anti-slop",
+      "license": "MIT (stated in its README; no LICENSE file)",
+      "installable": true,
+      "audited": "commit 5937afd, read 2026-12-28",
+      "pin": "5937afd3cd2fd271d0655bf166c1e115dc817f4c",
+      "skillsPath": "skills",
+      "skills": [
+        "design-anti-slop"
+      ],
+      "group": "slop-review",
+      "for": "auditing generated pages for slop in three layers (visual, structure, copy) and fixing the deepest layer first"
+    },
+    {
+      "id": "cinetic",
+      "name": "Cinetic",
+      "repo": "Leonxlnx/cinetic",
+      "license": "MIT",
+      "installable": true,
+      "audited": "commit 07e41b2, read 2026-12-28",
+      "pin": "07e41b240ad41e3831732b2257e491882b6c4ef3",
+      "skillsPath": "skills",
+      "skills": [
+        "cinetic-studio",
+        "cinetic"
+      ],
+      "group": "video",
+      "for": "launch films, product ads, software demos and kinetic type as video, directed, timed, scored and reviewed",
+      "requires": "the cinetic skill builds on Remotion, whose licence is free for individuals and companies of up to 3 people; larger companies need a Remotion company licence. The studio needs Python with numpy, scipy, skia-python and OpenCV. Sounds in its catalog carry their own terms and credits"
+    },
+    {
+      "id": "transitions-dev",
+      "name": "transitions.dev",
+      "repo": "Jakubantalik/transitions.dev",
+      "license": "Transitions.dev License: free for personal and commercial use; the library may not be redistributed as a product of its own; tooling MIT",
+      "installable": true,
+      "audited": "commit cc33d35, read 2026-12-28",
+      "pin": "cc33d357f8b58122b30d722fd08468a16ca30716",
+      "skillsPath": "skills",
+      "skills": [
+        "transitions-dev",
+        "transitions-polish",
+        "transitions-ds",
+        "transitions-ui-generation"
+      ],
+      "for": "ready CSS and React transitions for interface states (dropdowns, modals, toasts, number changes) on one motion-token scale",
+      "apply": "use its free transitions and token scale for state changes in apps and components; GSAP stays the tool for sequences and scroll",
+      "requires": "nothing for the free transitions; Pro transitions and its Motion Agent need a paid plan, and a company plan when used for a company"
     },
     {
       "id": "21st-dev",
@@ -217,7 +353,9 @@
         "21st-video"
       ],
       "requires": "a 21st.dev account; the person signs in with npx @21st-dev/cli login or makes an API key in their 21st settings, never pasted into chat. The skills are live copies of files hosted on 21st.dev, so they can change without a commit",
-      "apply": "use for React and shadcn component search and install only; publishing and video need the account"
+      "apply": "use for React and shadcn component search and install only; publishing and video need the account",
+      "pin": "d5a739a8848d30abf07126d31f82d048bc22314b",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "vercel-agent-skills",
@@ -304,12 +442,10 @@
       "skills": [
         "astryx"
       ],
-      "claudeCode": [
-        "claude plugin marketplace add meta/astryx",
-        "claude plugin install astryx@astryx"
-      ],
-      "requires": "the astryx CLI (npm install -D @astryxdesign/cli in the project, or npm i -g @astryxdesign/cli), React 19 and StyleX",
-      "apply": "build with Astryx only in a React project that has no design system of its own, or when the person asks for it"
+      "requires": "the astryx CLI (npm install -D @astryxdesign/cli in the project, or npm i -g @astryxdesign/cli), React 19 and StyleX. It also ships as a Claude Code plugin (claude plugin marketplace add meta/astryx), but that route cannot be pinned to a commit, so the router installs the skill from the pinned commit instead",
+      "apply": "build with Astryx only in a React project that has no design system of its own, or when the person asks for it",
+      "pin": "c60139722e88af05c3e05a4c67029416ec59618c",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "awesome-design-systems",
@@ -335,7 +471,9 @@
         "hairline-adopt"
       ],
       "requires": "figures run on the @lucasmarkes/hairline package",
-      "apply": "use when the page needs a small interactive line illustration or an SVG turned into one"
+      "apply": "use when the page needs a small interactive line illustration or an SVG turned into one",
+      "pin": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "read": "only when the brief or a step calls for it"
     },
     {
       "id": "godly",
@@ -388,6 +526,175 @@
           "codex mcp add unicorn-studio --url https://mcp.unicorn.studio/mcp"
         ]
       }
+    },
+    {
+      "id": "motion",
+      "name": "Motion (formerly Framer Motion)",
+      "repo": "motiondivision/motion",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 95c12c6, licence read 2026-12-28 (2026-12-15)",
+      "package": "motion",
+      "install": "npm install motion@15.0.3",
+      "for": "component animation in React, Vue or plain JavaScript: layout changes, gestures, exit animations",
+      "useWhen": "the project already uses it; otherwise CSS for states and GSAP for sequences"
+    },
+    {
+      "id": "lottie-web",
+      "name": "Lottie Web",
+      "repo": "airbnb/lottie-web",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit bede03d, licence read 2026-12-28 (2024-11-19)",
+      "package": "lottie-web",
+      "install": "npm install lottie-web@5.13.0",
+      "for": "playing After Effects animations exported as Lottie JSON",
+      "useWhen": "a designer supplies a Lottie file; it plays vector animation, it does not make one"
+    },
+    {
+      "id": "animejs",
+      "name": "Anime.js",
+      "repo": "juliangarnier/anime",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 271ec67, licence read 2026-12-28 (2026-12-16)",
+      "package": "animejs",
+      "install": "npm install animejs@5.1.0",
+      "for": "a small all-round animation engine for CSS, SVG and JavaScript values",
+      "useWhen": "the project already uses it; otherwise GSAP"
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "repo": "motion-canvas/motion-canvas",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 7b91435, licence read 2026-12-28 (2026-07-02)",
+      "package": "@motion-canvas/core",
+      "install": "npm install @motion-canvas/core@3.17.2 @motion-canvas/2d@3.17.2 @motion-canvas/vite-plugin@3.17.2",
+      "for": "explainer videos written in TypeScript and rendered from code",
+      "useWhen": "the brief asks for a video, chiefly explainers with diagrams"
+    },
+    {
+      "id": "manim",
+      "name": "Manim (Community)",
+      "repo": "ManimCommunity/manim",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 055931a, licence read 2026-12-28 (2026-12-27)",
+      "package": "manim",
+      "install": "pip install manim==0.22.1",
+      "for": "mathematical animations rendered to video with Python",
+      "useWhen": "the video explains maths or an algorithm; it needs Python, FFmpeg and LaTeX for formulas"
+    },
+    {
+      "id": "konva",
+      "name": "Konva",
+      "repo": "konvajs/konva",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 2e31c02, licence read 2026-12-28 (2026-12-24)",
+      "package": "konva",
+      "install": "npm install konva@10.14.0",
+      "for": "an interactive 2D canvas with shapes people drag, resize and select, such as editors and builders",
+      "useWhen": "the page is a canvas editor or diagram people manipulate"
+    },
+    {
+      "id": "tweenjs",
+      "name": "TweenJS (CreateJS)",
+      "repo": "CreateJS/TweenJS",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 6df2b9c, licence read 2026-12-28 (2021-03-27)",
+      "package": "@createjs/tweenjs",
+      "install": "npm install @createjs/tweenjs@2.0.0-beta.4",
+      "for": "tweening within the CreateJS suite",
+      "useWhen": "only to maintain a project that already uses CreateJS; not updated since 2021, and npm has only a 2.0 beta"
+    },
+    {
+      "id": "lume",
+      "name": "Lume",
+      "repo": "lume/lume",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 6336e36, licence read 2026-12-28 (2025-10-13)",
+      "package": "lume",
+      "install": "npm install lume@0.3.0-alpha.46",
+      "for": "3D scenes written as HTML custom elements, built on three.js",
+      "useWhen": "a small 3D scene in a page with no framework; still an alpha release"
+    },
+    {
+      "id": "gifenc",
+      "name": "gifenc",
+      "repo": "mattdesl/gifenc",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit 27db5b9, licence read 2026-12-28 (2024-09-19)",
+      "package": "gifenc",
+      "install": "npm install gifenc@1.0.3",
+      "for": "fast GIF encoding in the browser or Node",
+      "useWhen": "the brief needs an animated GIF, such as a sharing image or an email-safe animation"
+    },
+    {
+      "id": "shifty",
+      "name": "Shifty",
+      "repo": "jeremyckahn/shifty",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit cfef115, licence read 2026-12-28 (2026-12-06)",
+      "package": "shifty",
+      "install": "npm install shifty@3.0.9",
+      "for": "a tiny tweening engine for values over time",
+      "useWhen": "the project already uses it, or a tween must run without the DOM"
+    },
+    {
+      "id": "ola",
+      "name": "Ola",
+      "repo": "franciscop/ola",
+      "license": "MIT",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit b269059, licence read 2026-12-28 (2026-10-25)",
+      "package": "ola",
+      "install": "npm install ola@1.2.2",
+      "for": "smooth interpolation of numbers that change often, such as live counters",
+      "useWhen": "a live value should glide to its new number"
+    },
+    {
+      "id": "remotion-skills",
+      "name": "Remotion Agent Skills",
+      "repo": "remotion-dev/skills",
+      "license": "none published in the repository; Remotion itself is free for individuals and companies of up to 3 people, larger companies need a company licence",
+      "installable": false,
+      "kind": "library",
+      "audited": "commit f5a5c35, read 2026-12-28",
+      "package": "remotion",
+      "install": "npm install remotion@4.0.552",
+      "for": "making videos with React code; the skills are Remotion's own guide to it",
+      "useWhen": "the brief needs a video and the project is React; read the skills for patterns, since the repository publishes no licence"
+    },
+    {
+      "id": "inspora",
+      "name": "Inspora",
+      "repo": null,
+      "url": "https://www.inspora.design",
+      "license": "none; featured work belongs to its creators",
+      "installable": false,
+      "coreReference": true,
+      "audited": "site and About page read 2026-12-28",
+      "for": "a curated archive of current design work: websites, branding, product, motion, illustration, 3D and print, with logos and websites on their own pages",
+      "apply": "browse it with Godly before setting a direction, and write down one principle from each entry you keep; never copy a featured piece",
+      "requires": "nothing to install; saving needs an account, browsing does not"
     }
   ],
   "coreSet": [
@@ -403,6 +710,7 @@
   "unresolved": [],
   "coreReferences": [
     "godly",
+    "inspora",
     "kitchen-ui"
   ],
   "coreTools": [

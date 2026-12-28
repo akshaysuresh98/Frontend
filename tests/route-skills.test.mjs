@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync, existsSync, symlinkSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, existsSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -31,7 +31,7 @@ test('a scroll-story SaaS site in Next.js gets GSAP with ScrollTrigger and the R
   const gsap = r.installs.find((i) => i.id === 'gsap-skills');
   for (const s of ['gsap-core', 'gsap-scrolltrigger', 'gsap-react']) assert.ok(gsap.skills.includes(s), s);
   assert.ok(!gsap.skills.includes('gsap-frameworks'), 'the Vue and Svelte adapter is no use in Next.js');
-  assert.ok(gsap.steps.includes('npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -a claude-code'));
+  assert.ok(gsap.steps.includes('npx skills@1.12.2 add greensock/gsap-skills#aed9cfd3277740755f6bfc1155c7aa645403b760 --skill gsap-scrolltrigger -a claude-code'));
   assert.match(r.prompt, /gsap-skills[^\n]*This brief needs it: the page tells its story through scroll\. Learn it first/i);
   assert.equal(r.houseStyle, true);
   assert.match(r.prompt, /saas-tech-style\.md/);
@@ -83,7 +83,8 @@ test('--global adds -g, and the prompt is written to a file with the answers in 
 
 test('every repository in the catalog is listed in references/skill-library.md, and back', () => {
   const library = readFileSync(join(scripts, '..', 'references', 'skill-library.md'), 'utf8');
-  const inLibrary = new Set([...library.matchAll(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_-]+)/g)].map((m) => m[1].toLowerCase()));
+  // Repository names may hold dots (two.js, transitions.dev); a dot that ends a sentence is not part of one.
+  const inLibrary = new Set([...library.matchAll(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/g)].map((m) => m[1].replace(/\.+$/, '').toLowerCase()));
   const inCatalog = new Set(catalog.entries.filter((e) => e.repo).map((e) => e.repo.toLowerCase()));
   for (const e of catalog.entries.filter((x) => !x.repo)) assert.ok(library.includes(e.url), `${e.url} missing from skill-library.md`);
   for (const repo of inCatalog) assert.ok(inLibrary.has(repo), `${repo} missing from skill-library.md`);
@@ -188,21 +189,21 @@ test('the core set is listed for every brief and host, before the picks, and doe
 test('core installs carry when to apply them, what they need, and the right Claude Code route', () => {
   const r = run('plain-landing.json', '--host', 'claude-code');
   const by = Object.fromEntries(r.installs.map((i) => [i.id, i]));
-  assert.deepEqual(by.astryx.steps, ['claude plugin marketplace add meta/astryx', 'claude plugin install astryx@astryx --scope project']);
+  assert.deepEqual(by.astryx.steps, ['npx skills@1.12.2 add meta/astryx#c60139722e88af05c3e05a4c67029416ec59618c --skill astryx -a claude-code']);
   assert.match(by.astryx.apply, /React project/);
   assert.match(by.astryx.requires, /astryx CLI/);
   assert.equal(by['21st-dev'].needsAccount, true);
-  assert.ok(by.hairline.steps.includes('npx skills add lucasmarkes/hairline --skill hairline-create -a claude-code'));
-  assert.ok(by.hallmark.steps.includes('npx skills add nutlope/hallmark --skill hallmark -a claude-code'));
-  assert.match(r.prompt, /Core set \(always installed/);
+  assert.ok(by.hairline.steps.includes('npx skills@1.12.2 add lucasmarkes/hairline#034f4bf9902c6adcf3cf39d82f85e6010cb4e094 --skill hairline-create -a claude-code'));
+  assert.ok(by.hallmark.steps.includes('npx skills@1.12.2 add nutlope/hallmark#04977e15f3dfd6ee4b74c887dac3eb52665d6c92 --skill hallmark -a claude-code'));
+  assert.match(r.prompt, /Core set \(all installed/);
 });
 
-test('Godly and Kitchen UI are core references for every brief: studied, never installed, Godly first', () => {
+test('Godly, Inspora and Kitchen UI are core references for every brief: studied, never installed, Godly first', () => {
   for (const f of BRIEFS) {
     const r = run(`${f}.json`);
-    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.dqnamo.com/lab'], f);
-    assert.ok(![...r.installs, ...r.others].some((i) => /kitchen|godly/i.test(i.id)), f);
-    for (const site of [/godly\.design: always studied, never installed or copied/, /dqnamo\.com\/lab: always studied, never installed or copied/, /browse Godly .*only then write a direction/]) assert.match(r.prompt, site, f);
+    assert.deepEqual(r.coreReferences.map((x) => x.url), ['https://godly.design', 'https://www.inspora.design', 'https://www.dqnamo.com/lab'], f);
+    assert.ok(![...r.installs, ...r.others].some((i) => /kitchen|godly|inspora/i.test(i.id)), f);
+    for (const site of [/godly\.design: always studied, never installed or copied/, /dqnamo\.com\/lab: always studied, never installed or copied/, /browse Godly .*only then write a direction/, /inspora\.design: always studied, never installed or copied/]) assert.match(r.prompt, site, f);
     assert.deepEqual(r.unresolved, []);
   }
   assert.deepEqual(catalog.coreSet, CORE);
@@ -254,7 +255,7 @@ test('a skill the person adds gets its install steps; a read-only or unknown id 
   const r = run('plain-landing.json', '--host', 'claude-code', '--add', 'canvas-design,carbon,nope');
   const added = r.installs.find((i) => i.id === 'canvas-design');
   assert.ok(added && added.chosen);
-  assert.deepEqual(added.steps, ['npx skills add anthropics/skills --skill canvas-design -a claude-code']);
+  assert.deepEqual(added.steps, ['npx skills@1.12.2 add anthropics/skills#c82f95bc9d46711013adb11f692bcd915f559ce0 --skill canvas-design -a claude-code']);
   assert.deepEqual(r.unknownAdds, ['carbon', 'nope']);
   assert.ok(!r.others.some((o) => o.id === 'canvas-design'));
   assert.match(r.prompt, /Skills the person chose to add/);
@@ -269,7 +270,7 @@ test('break-ui is in the core set on its own, installed by name, and never twice
     assert.equal(breakUi.length, 1, `${f}: break-ui installed exactly once`);
     assert.equal(breakUi[0].id, 'break-ui');
     assert.ok(breakUi[0].core);
-    assert.deepEqual(breakUi[0].steps, ['npx skills add emilkowalski/skills --skill break-ui -a claude-code']);
+    assert.deepEqual(breakUi[0].steps, ['npx skills@1.12.2 add emilkowalski/skills#82d613b20ae1ef6e8c1951232d8f8edabf784f95 --skill break-ui -a claude-code']);
     assert.match(r.prompt, /break-ui \(Emil Kowalski\), from emilkowalski\/skills: installed for every brief\. Apply it here only if it fits: run it in step 9/, f);
   }
   const emil = catalog.entries.find((e) => e.id === 'emil-skills');
@@ -295,7 +296,7 @@ test('Anthropic frontend-design installs first in the core set under its own nam
     const a = r.installs[0];
     assert.equal(a.id, 'frontend-design-anthropic', host);
     assert.ok(a.core && a.skills.length === 1 && a.skills[0] === 'frontend-design', host);
-    if (host === 'claude-code') assert.deepEqual(a.steps, ['npx skills add anthropics/skills --skill frontend-design -a claude-code']);
+    if (host === 'claude-code') assert.deepEqual(a.steps, ['npx skills@1.12.2 add anthropics/skills#719bc4d770751e89b8937629f83a2f87bcdef070 --skill frontend-design -a claude-code']);
     assert.ok(!r.readOnly.some((x) => x.id === 'frontend-design-anthropic'), `${host}: listed once`);
     assert.match(r.prompt, /Use the Frontend Taste skill \(frontend-taste\) for this work/);
     assert.match(r.prompt, /Anthropic frontend-design, from anthropics\/skills: installed for every brief/);
@@ -304,4 +305,78 @@ test('Anthropic frontend-design installs first in the core set under its own nam
   assert.match(skillMd, /^name: frontend-taste$/m);
   assert.match(skillMd, /this skill leads the work/);
   assert.match(skillMd, /## Working with Anthropic's frontend-design/);
+});
+
+// Audit plan, P0 (2026-12-28): every install is pinned to the commit that was read, with a fixed installer.
+test('every install command is pinned to a checked commit and a fixed installer version', () => {
+  for (const e of catalog.entries.filter((x) => x.installable)) assert.match(e.pin || '', /^[0-9a-f]{40}$/, `${e.id} has a full commit pin`);
+  const everything = catalog.entries.filter((e) => e.installable && !e.core).map((e) => e.id).join(',');
+  for (const host of ['claude-code', 'codex', 'claude-ai']) {
+    for (const i of run('plain-landing.json', '--host', host, '--add', everything).installs) {
+      const joined = i.steps.join('\n');
+      assert.ok(joined.includes(i.pin), `${host} ${i.id}: uses its pin`);
+      assert.doesNotMatch(joined, /@latest|--depth 1/, `${host} ${i.id}: nothing floats`);
+      if (host === 'claude-code') for (const s of i.steps) assert.match(s, new RegExp(`^npx skills@1\\.12\\.2 add ${i.repo}#${i.pin} --skill [a-z0-9-]+ -a claude-code$`));
+    }
+  }
+  // A skill that sits at the top of its repository is copied whole, without the .git folder.
+  const root = run('plain-landing.json', '--host', 'codex', '--add', 'no-slop-ui').installs.find((i) => i.id === 'no-slop-ui');
+  assert.ok(root.steps.some((s) => /^rsync -a --exclude \.git \/tmp\/no-slop-ui\/ ~\/\.agents\/skills\/no-slop-ui\/$/.test(s)));
+});
+
+test('no @latest anywhere the skill tells an agent what to run', () => {
+  const skillDir = join(scripts, '..');
+  const files = ['SKILL.md', ...readdirSync(join(skillDir, 'references')).map((f) => join('references', f))].map((f) => join(skillDir, f));
+  files.push(join(here, '..', 'README.md'));
+  for (const f of files) {
+    for (const line of readFileSync(f, 'utf8').split('\n')) {
+      if (/\b(?:npx|npm|pnpm|yarn|bunx)\b[^`]*@latest/.test(line)) assert.fail(`${f}: ${line.trim().slice(0, 100)}`);
+    }
+  }
+  for (const e of catalog.entries.filter((x) => x.install)) assert.doesNotMatch(e.install, /@latest/, e.id);
+});
+
+// The 14 animation and graphics libraries are code for the project, never skills to install.
+test('libraries are suggested by need, with pinned versions, and never offered as skills', () => {
+  const libs = catalog.entries.filter((e) => e.kind === 'library');
+  assert.ok(libs.length >= 13);
+  for (const l of libs) {
+    assert.ok(l.package && l.install && l.license && l.useWhen, `${l.id} has package, install, licence and when to use it`);
+    if (l.id !== 'two-js') assert.equal(l.installable, false, `${l.id} is not a skill`);
+    assert.match(l.install, /(?:@|==)\d/, `${l.id} installs a fixed version`);
+  }
+  const plain = run('plain-landing.json');
+  assert.deepEqual(plain.libraries, [], 'a plain page needs no extra library');
+  assert.ok(!plain.others.some((o) => catalog.entries.find((e) => e.id === o.id).kind === 'library' && o.id !== 'two-js'));
+  const video = variant({ stack: 'next', needs: ['video', 'diagram'] }).out;
+  assert.deepEqual(video.libraries.map((l) => l.id), ['motion-canvas', 'remotion-skills', 'manim']);
+  assert.match(video.libraries[1].reason, /company licence/);
+  assert.ok(video.installs.some((i) => i.id === 'cinetic'), 'a video brief picks Cinetic');
+  assert.match(video.prompt, /## Libraries for this brief[\s\S]*Install with: npm install @motion-canvas\/core@3\.17\.2/);
+  const assets = variant({ needs: ['lottie', 'gif', 'canvas-graphics'] }).out;
+  assert.deepEqual(assets.libraries.map((l) => l.id), ['lottie-web', 'gifenc', 'two-js']);
+  assert.ok(assets.installs.some((i) => i.id === 'two-js'), 'two.js also brings its own skill');
+  assert.deepEqual(variant({ motion: 'none' }).out.keepIfPresent, []);
+  assert.ok(plain.keepIfPresent.some((k) => k.id === 'motion'), 'a project that already uses Motion keeps it');
+});
+
+test('the new skills are picked for their jobs, and only one per group', () => {
+  assert.ok(picks(variant({ deliverable: 'dashboard' }).out).some((i) => i.id === 'no-slop-ui'));
+  assert.ok(picks(variant({ deliverable: 'web-app', stack: 'react', needs: ['ai-product-ui'] }).out).some((i) => i.id === 'affectui'));
+  assert.ok(!picks(variant({ deliverable: 'web-app', stack: 'vue', needs: ['ai-product-ui'] }).out).some((i) => i.id === 'affectui'), 'affectUI is React only');
+  assert.ok(picks(variant({ deliverable: 'web-app', motion: 'subtle' }).out).some((i) => i.id === 'transitions-dev'));
+  // A new product with no brand that starts from mood images: two direction skills fit, one goes in.
+  const both = variant({ brand: '', sources: undefined, needs: ['mood-images'] }, { brand: 'user' }).out;
+  const direction = picks(both).filter((i) => ['taste-skill', 'no-slop-design', 'ui-ux-pro-max'].includes(i.id));
+  assert.equal(direction.length, 1, `one direction skill, got ${direction.map((d) => d.id).join(', ')}`);
+  const review = picks(run('redesign-app.json')).filter((i) => ['impeccable', 'design-anti-slop'].includes(i.id));
+  assert.deepEqual(review.map((r) => r.id), ['impeccable']);
+});
+
+test('only Anthropic frontend-design is read on every brief; every core skill still installs', () => {
+  const r = run('plain-landing.json');
+  assert.deepEqual(r.installs.filter((i) => i.core).map((i) => i.id), CORE);
+  const upFront = r.installs.filter((i) => /^every brief/.test(i.read || '')).map((i) => i.id);
+  assert.deepEqual(upFront, ['frontend-design-anthropic']);
+  assert.match(r.prompt, /Anthropic frontend-design, from anthropics\/skills: installed for every brief\. Read it on every brief/);
 });

@@ -63,6 +63,21 @@ function collect(path, out) {
   }
 }
 
+// Every class list in a file, with where it starts: class="..." and className="...", className={`...`},
+// and the string literals passed to the usual class helpers (cn, clsx, classnames, twMerge, cva, tv).
+export function classStrings(text) {
+  const out = [];
+  for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*(["'])([^"']*)\1/g)) out.push({ index: m.index + m[0].indexOf(m[2]), value: m[2] });
+  for (const m of text.matchAll(/\bclass(?:Name)?\s*=\s*\{\s*`([^`]*)`/g)) out.push({ index: m.index + m[0].indexOf(m[1]), value: m[1].replace(/\$\{[^}]*\}/g, ' ') });
+  for (const m of text.matchAll(/\b(?:cn|clsx|classnames|classNames|twMerge|twJoin|cva|tv)\s*\(/g)) {
+    const open = m.index + m[0].length - 1;
+    const close = closingBracket(text, open, Math.min(text.length, open + 2000));
+    const args = text.slice(open + 1, close > open ? close : open + 1);
+    for (const lit of args.matchAll(/(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g)) out.push({ index: open + 1 + lit.index + 1, value: lit[2].replace(/\$\{[^}]*\}/g, ' ') });
+  }
+  return out;
+}
+
 function lineOf(text, index) {
   let n = 1;
   for (let i = 0; i < index && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;
@@ -199,8 +214,9 @@ function scanFile(file, findings, system) {
     if (px < 12) add('small-text', 'floor', m.index, m[0], 'Text under 12px is hard to read; keep readable text at 14px or more and legal or meta text at 12px minimum.');
   }
   // A size made only of viewport units does not grow when a person zooms text. Mixing in rem fixes it.
-  for (const m of text.matchAll(/font-size\s*:\s*([^;}"\n]+)/gi)) {
-    const v = m[1];
+  // Also Tailwind's text-[12vw] and the text sizes a Tailwind v4 @theme block defines (--text-hero: 9vw).
+  for (const m of text.matchAll(/(?:font-size|--text-[a-z0-9-]+|--font-size-[a-z0-9-]+)\s*:\s*([^;}"\n]+)|\btext-\[([^\]\s]+)\]/gi)) {
+    const v = m[1] || m[2] || '';
     if (/[0-9]v(?:w|h|min|max)\b/i.test(v) && !/[0-9.](?:rem|em|px)\b/i.test(v)) {
       add('vw-only-type', 'floor', m.index, m[0].trim(), 'Font size set only in viewport units does not grow with browser text zoom. Add a rem part, for example clamp(2rem, 1rem + 4vw, 4.5rem).');
     }
@@ -238,7 +254,8 @@ function scanFile(file, findings, system) {
 
   // Uppercase labels.
   for (const m of text.matchAll(/text-transform\s*:\s*uppercase/gi)) system.caps.push({ file: rel, index: m.index, sample: m[0] });
-  for (const m of text.matchAll(/class(?:Name)?=["'][^"']*\buppercase\b[^"']*["']/g)) system.caps.push({ file: rel, index: m.index, sample: 'uppercase class' });
+  // Class lists, also when they are built with cn(), clsx(), twMerge(), cva() or a template literal.
+  for (const c of classStrings(text)) for (const u of c.value.matchAll(/(?:^|\s)(?:[a-z0-9-]+:)*uppercase(?=\s|$)/g)) system.caps.push({ file: rel, index: c.index + u.index, sample: 'uppercase class' });
 
   // Gradient-filled text.
   for (const m of text.matchAll(/(?:-webkit-)?background-clip\s*:\s*text|\bbg-clip-text\b/gi)) {
