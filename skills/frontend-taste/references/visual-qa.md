@@ -104,3 +104,17 @@ For each finding, state where it occurs, what the user experiences, and the smal
 ## When nothing can render
 
 Say so plainly. Run the static scan, review the code against references/taste-rules.md, avoid effects you cannot predict, and hand off as "built, not visually checked" with the command or steps the user can run to see it (for example `node scripts/render.mjs path/to/page.html` on a machine with Chrome and Playwright). Never report a visual check as passed when it did not happen.
+
+Try every real browser first: `render.mjs`, the agent's own browser or screenshot tool, and any preview the environment offers. A hosted page that the agent's browser refuses (a private page, a blocked site) counts as not rendered.
+
+Do not judge layout from an HTML-to-PDF or print renderer (WeasyPrint, wkhtmltopdf, a PDF export). They run no JavaScript and draw CSS grid, `gap`, `clamp()`, `color-mix()`, sticky headers and dialogs wrongly or not at all, so their pictures show faults the page does not have and hide ones it does. Use one only to look at type, colour and copy, and say so.
+
+In place of the rendered check, do these checks on the code and report each one:
+
+1. **Contrast:** work out the ratio for every text and background token pair in each theme (light and dark), and for text on any coloured panel. Body text at 4.5:1 or more.
+2. **Targets:** every link, button and field is at least 44 by 44 px by its CSS (height, padding and line height added up).
+3. **Narrow screens:** every grid and flex child that holds text has `min-width: 0`; no fixed width, `100vw` or long unbroken string can push past 320 px; each breakpoint says what moves where; buttons and nav links that must stay on one line have `white-space: nowrap`.
+4. **States:** focus is visible (`:focus-visible`), hover and pressed states exist, the reduced-motion block turns animation off, and any content drawn by script has a version that still makes sense before the script runs.
+5. **Type and space:** sizes are in `rem`, the scan's type-scale and radius counts are within the limits, and line lengths are set in `ch`.
+
+Then score only what the code can show. Give a provisional score, clearly labelled as not the score of record, and mark responsive composition, finish and interaction feel as "not seen". Do not call the page passed. In the hand-off, name what could not be checked and give the exact command or steps that render it on the person's own computer.

@@ -396,3 +396,10 @@ test('only Anthropic frontend-design is read on every brief; every core skill st
   assert.deepEqual(upFront, ['frontend-design-anthropic']);
   assert.match(r.prompt, /Anthropic frontend-design, from anthropics\/skills: installed for every brief\. Read it on every brief/);
 });
+
+test('the printed list says when each installed skill is read, as the prompt does', () => {
+  const r = runRaw('scroll-story-next.json');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /\n  read: every brief, before the plan/);
+  assert.match(r.stdout, /\n  read: step 9, on screens that show data/);
+});

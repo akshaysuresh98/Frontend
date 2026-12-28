@@ -283,13 +283,14 @@ async function main() {
   if (!found) {
     console.error('render: no browser library found (playwright, playwright-core, puppeteer, puppeteer-core).');
     console.error('To enable screenshots once: npm install -g playwright-core (it uses your installed Chrome or Edge; no browser download).');
-    console.error('Use the agent\'s own browser or screenshot tool instead, or report that no rendered check was possible.');
+    console.error('Use the agent\'s own browser or screenshot tool instead. If none can open the page, follow "When nothing can render" in references/visual-qa.md.');
     process.exit(3);
   }
   let session;
   try { session = await openBrowser(found); } catch (e) {
     console.error(`render: ${found.name} is installed, but ${String(e.message || e)}`);
     console.error('Install Google Chrome or Microsoft Edge, or set CHROME_PATH to a Chrome or Chromium executable, or use the agent\'s own browser tool.');
+    console.error('If no browser can open the page, follow "When nothing can render" in references/visual-qa.md.');
     process.exit(3);
   }
   mkdirSync(outDir, { recursive: true });

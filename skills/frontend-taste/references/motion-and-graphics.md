@@ -15,7 +15,7 @@ Checked on 2026-12-22 against GSAP 3.15.1 and Unicorn Studio 2.6.6. Every code s
 | A small line figure that reacts | Hairline, from references/skill-library.md |
 | A picture that has no reason to react | A still image or a short muted video. It costs far less |
 | Quick, consistent transitions for interface states (dropdowns, modals, toasts, number changes) | CSS, with transitions.dev's free transitions and token scale, from references/skill-library.md |
-| A Lottie file a designer supplies, an animated GIF, a drawn 2D canvas, or a video rendered from code | The matching library in references/skill-library.md: Lottie Web, gifenc, two.js or Konva, Motion Canvas, Manim, or Cinetic for a full film |
+| A Lottie file a designer supplies, an animated GIF, a drawn 2D canvas, or a video rendered from code | The matching library in references/skill-library.md: Lottie Web, gifenc, two.js or Konva, Motion Canvas, Manim, or Cinetic for a full film (section 5) |
 
 - **Most pages need one of these at most.** Motion or a live graphic is the page's one bold move (step 5 of SKILL.md) or it stays out. "None" is a good answer.
 - **Say what it shows.** Before building, write one sentence: what this movement or graphic tells people about the subject, and what makes it respond. If the sentence would fit any product, change the idea.
@@ -212,7 +212,20 @@ gsap.to(state, {
 
 Use the variable's exact name and stay inside its range; a wrong name only logs a warning. If the scene already reacts to scroll inside Unicorn Studio, do not drive it from GSAP as well. With a smooth-scrolling library, pass the position on with `UnicornStudio.setScroll(y)`.
 
-## 5. Check it
+## 5. A launch video for the same product
+
+When the brief asks for a film (a launch, a feature update, a product ad), make it after the page's first screen exists, so both share one direction.
+
+1. **Learn the method:** read Cinetic Studio (`cinetic-studio` in references/skill-library.md) in full. Its rules lead for the film; this skill's floor and honesty rules still apply.
+2. **Share the page's system:** the same product name, words, sample data, type family, colour tokens and the one bold move. Download the font file itself (an open-licensed TTF or OTF) to render the film; do not let the renderer fall back to another face.
+3. **Plan before drawing:** one sentence a viewer could repeat to a friend; a phrase carried through the cuts, where a change inside the phrase (a word replaced, a number changing) drives the next picture; one visual rule for the whole cut. Test it on mute: with the words hidden, something specific must still happen.
+4. **Keep it moving:** a card standing still on an empty ground is a slide, not a film. In every shot something carries the eye: the product's own change of state, the phrase reflowing, or the camera following an element into the next composition. Hold still only on purpose, for the end card (1 to 1.5 s).
+5. **Defaults when the brief is open:** 1920 by 1080 (or 1080 by 1920 when it is for phones first), 60 frames a second, 16 to 22 s for one feature, 22 to 32 s for a launch. One line of sans-serif type, regular or medium, about 5 to 8 percent of the short edge tall.
+6. **Render:** Motion Canvas or Remotion when the project has Node (check Remotion's licence), Cinetic's own scripts when they run, otherwise draw each frame with cairo, Pillow or a canvas and pipe the frames to FFmpeg. Sample time at frame centres.
+7. **Deliver a file that plays on phones:** H.264 High, yuv420p, BT.709 tags, `+faststart`, AAC stereo at 48 kHz; about -16 to -14 LUFS with true peak below -1 dBTP. Check the decoded frame count and duration, and look at frames from every shot, the joins and the end card before calling it done.
+8. **Honesty:** a made-up product and sample data are labelled on the end card; no invented customers, logos or numbers. Name the music or say the sound was generated.
+
+## 6. Check it
 
 1. **Scan** every file of the page in one run: `node <skill-folder>/scripts/slop-scan.mjs src/`. It reports motion that ignores the reduced-motion setting, debug markers left on, animated layout properties, scenes without a description, and unpinned scripts.
 2. **Render twice.** Plain `render.mjs` asks for reduced motion: everything must be visible and still. With `--motion` it moves as it does for most people and takes a screenshot at each stop on the way down. Look at both sets. Text reported as "still invisible after scrolling" is usually a reveal that never ran.

@@ -419,6 +419,7 @@ function main() {
     console.log(`\n  ${i.core ? '[core] ' : i.chosen ? '[added] ' : ''}${i.name}  [${i.repo}, ${i.license}, ${i.audited}]`);
     console.log(`  why: ${i.reasons.join('; ')}`);
     if (i.apply) console.log(`  apply when: ${i.apply}`);
+    if (i.read) console.log(`  read: ${i.read}`);
     if (i.requires) console.log(`  needs: ${i.requires}`);
     if (i.needsAccount) console.log('  note: needs an account with its service; the person signs in themselves');
     for (const s of i.steps) console.log(`    ${s}`);
