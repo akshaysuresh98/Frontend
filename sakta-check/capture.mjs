@@ -18,12 +18,6 @@ async function run(name, viewport, motion) {
   await p.goto(page_url, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   const shot = (n, full = false) => p.screenshot({ path: `${out}/${name}-${n}.png`, fullPage: full });
-  await shot('01-load');
-  // let the one-time demo finish (it ends compact), or settle when motion is reduced
-  await sleep(motion === 'reduce' ? 400 : 6500); await shot('02-settled');
-  log.push(`${name} state after load: ${await p.$eval('#hero-host .island', (e) => e.dataset.state)}`);
-  if (await p.$eval('#hero-host .island', (e) => e.dataset.state) !== 'expanded') {
-  // stop the demo, open the island, tick once
   const tap = async (sel, label) => {
     const hit = await p.evaluate((s) => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); const x = b.x + b.width / 2, y = b.y + b.height / 2;
       return { at: [Math.round(x), Math.round(y)], stack: document.elementsFromPoint(x, y).slice(0, 4).map((n) => n.tagName + '.' + (n.className && n.className.baseVal === undefined ? n.className : '')) }; }, sel);
@@ -31,6 +25,12 @@ async function run(name, viewport, motion) {
     try { await p.click(sel, { timeout: 3000 }); log.push(`${name} ${label}: real click worked`); }
     catch { log.push(`${name} ${label}: REAL CLICK BLOCKED, used a script click to go on`); await p.evaluate((s) => document.querySelector(s).click(), sel); }
   };
+  await shot('01-load');
+  // let the one-time demo finish (it ends compact), or settle when motion is reduced
+  await sleep(motion === 'reduce' ? 400 : 6500); await shot('02-settled');
+  log.push(`${name} state after load: ${await p.$eval('#hero-host .island', (e) => e.dataset.state)}`);
+  if (await p.$eval('#hero-host .island', (e) => e.dataset.state) !== 'expanded') {
+  // stop the demo, open the island, tick once
   await tap('#hero-host .toggle', 'open island'); }
   await sleep(900); await shot('03-open');
   log.push(`${name} state before tick: ${await p.$eval('#hero-host .island', (e) => e.dataset.state)}`);
