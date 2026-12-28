@@ -125,7 +125,7 @@ nav a:hover{color:var(--black)}
 .day{margin-top:clamp(2.5rem,1.5rem + 3vw,4rem);padding-block:2rem 3.5rem;border-top:1px solid var(--line-strong)}
 .hours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:.875rem;color:var(--stone);font-variant-numeric:tabular-nums}
 .hours span{padding:.25rem .5rem;border-left:1px solid var(--line-strong)}
-.blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(64px,auto);gap:8px 0;margin-top:.75rem}
+.blocks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(64px,auto);gap:8px 0;margin-top:.75rem}
 .block{margin-inline:4px;border:1px solid var(--black);border-radius:var(--r);padding:.6rem .75rem;font-size:1rem;font-weight:500;line-height:1.25;background:var(--white);display:flex;align-items:flex-start;gap:.5rem;
   transition:background-color 300ms var(--ease-out),border-color 300ms ease,opacity 300ms ease}
 .block .chk{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--black);margin-top:.12rem;display:grid;place-items:center}
@@ -464,25 +464,34 @@ dialog p{color:var(--stone);margin-bottom:1.5rem}
   // Pinned "three sizes" section with GSAP ScrollTrigger; static fallback otherwise.
   const stepsEl = document.getElementById('steps');
   const steps = [...stepsEl.children];
-  const wide = matchMedia('(min-width: 961px)').matches;
-  if (window.gsap && window.ScrollTrigger && !reduce && wide) {
+  // Set up for the window as it is now, and again whenever it crosses 961 px or the motion setting changes:
+  // a pin set up once for a wide window breaks when the window narrows, and the other way round.
+  const root = document.documentElement;
+  const staticSizes = () => { root.classList.remove('js-pin'); root.classList.add('no-pin'); };
+  if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    document.documentElement.classList.add('js-pin');
-    stageIsland.dataset.state = 'compact'; steps[0].classList.add('on');
-    let last = -1;
-    ScrollTrigger.create({
-      trigger: '#sizes', start: 'top top+=80', end: '+=1400', pin: '#sizes', anticipatePin: 1,
-      onUpdate: self => {
-        const i = Math.min(2, Math.floor(self.progress * 3));
-        if (i === last) return; last = i;
-        stageIsland.dataset.state = steps[i].dataset.state;
-        steps.forEach((s, k) => s.classList.toggle('on', k === i));
-      }
+    const mm = gsap.matchMedia();
+    mm.add({ pin: '(min-width: 961px) and (prefers-reduced-motion: no-preference)', still: '(max-width: 960px), (prefers-reduced-motion: reduce)' }, (ctx) => {
+      if (!ctx.conditions.pin) { staticSizes(); gsap.set('#fill', { scaleX: .62 }); return; }
+      root.classList.remove('no-pin'); root.classList.add('js-pin');
+      stageIsland.dataset.state = 'compact';
+      steps.forEach((s, k) => s.classList.toggle('on', k === 0));
+      let last = -1;
+      ScrollTrigger.create({
+        trigger: '#sizes', start: 'top top+=80', end: '+=1400', pin: '#sizes', anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: self => {
+          const i = Math.min(2, Math.floor(self.progress * 3));
+          if (i === last) return; last = i;
+          stageIsland.dataset.state = steps[i].dataset.state;
+          steps.forEach((s, k) => s.classList.toggle('on', k === i));
+        }
+      });
+      // the session bar fills as it comes into view
+      gsap.fromTo('#fill', {scaleX: 0}, {scaleX: .62, ease: 'power2.out', duration: 1.4, scrollTrigger: {trigger: '.bar8', start: 'top 80%'}});
+      return () => { root.classList.remove('js-pin'); steps.forEach((s) => s.classList.remove('on')); };
     });
-    // the session bar fills as it comes into view
-    gsap.fromTo('#fill', {scaleX: 0}, {scaleX: .62, ease: 'power2.out', duration: 1.4, scrollTrigger: {trigger: '.bar8', start: 'top 80%'}});
   } else {
-    document.documentElement.classList.add('no-pin');
+    staticSizes();
   }
 
   // Waitlist dialog
