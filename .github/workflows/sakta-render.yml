@@ -22,9 +22,7 @@ jobs:
         run: npm install -g playwright-core
       - name: Capture the page
         continue-on-error: true
-        run: PW_PATH="$(npm root -g)/playwright-core" node sakta-check/capture.mjs
-      - name: Run the skill's own render check
-        run: node skills/frontend-taste/scripts/render.mjs sakta-check/index.html --out shots/render --widths 1440,390 || true
+        run: PW_PATH="$(npm root -g)/playwright-core" node sakta-check/responsive.mjs
       # The pictures go back on this same temporary branch (a push made with this token starts no new run).
       - name: Save the pictures on this branch
         if: always()
