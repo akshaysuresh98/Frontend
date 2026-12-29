@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": true,
-  "takenAt": "2026-12-29T03:24:35.708Z",
+  "takenAt": "2026-12-29T03:27:38.676Z",
   "widths": {
     "390": {
       "viewport": {
@@ -113,6 +113,71 @@
           "text": "Touch and hold the island to open it. There is your task, th",
           "ratio": 3.34,
           "size": 20.576
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "movesWithReducedMotion": false,
+      "pinnedSections": 0
+    },
+    "1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6982,
+      "screens": 7.8,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        28,
+        42,
+        99,
+        108
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 22.368
         }
       ],
       "lowContrastCount": 4,
