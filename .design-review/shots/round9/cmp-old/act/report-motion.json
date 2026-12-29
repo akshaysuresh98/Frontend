@@ -1,0 +1,372 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/old.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": false,
+  "takenAt": "2026-12-29T08:36:14.583Z",
+  "widths": {
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 4793,
+      "screens": 5.7,
+      "smallestTextPx": 14,
+      "distinctFontSizes": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        28,
+        36,
+        48
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [],
+      "lowContrastCount": 0,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta: your day's list in the Dynamic Island",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 7,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 6800
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "click": ".toggle"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 800
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "a"
+          },
+          "ok": true,
+          "file": "390-motion-step-01-a.png"
+        },
+        {
+          "step": {
+            "click": "[data-tick]"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b"
+          },
+          "ok": true,
+          "file": "390-motion-step-02-b.png"
+        },
+        {
+          "step": {
+            "wait": 120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "c"
+          },
+          "ok": true,
+          "file": "390-motion-step-03-c.png"
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "d"
+          },
+          "ok": true,
+          "file": "390-motion-step-04-d.png"
+        },
+        {
+          "step": {
+            "resize": [
+              700,
+              900
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "700"
+          },
+          "ok": true,
+          "file": "390-motion-step-05-700.png"
+        },
+        {
+          "step": {
+            "resize": [
+              390,
+              844
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "390"
+          },
+          "ok": true,
+          "file": "390-motion-step-06-390.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1180,
+              800
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "1180"
+          },
+          "ok": true,
+          "file": "390-motion-step-07-1180.png"
+        }
+      ]
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 5143,
+      "screens": 5.7,
+      "smallestTextPx": 14,
+      "distinctFontSizes": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        28,
+        64,
+        103
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [],
+      "lowContrastCount": 0,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta: your day's list in the Dynamic Island",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 7,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 1,
+      "steps": [
+        {
+          "step": {
+            "wait": 6800
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "click": ".toggle"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 800
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "a"
+          },
+          "ok": true,
+          "file": "1440-motion-step-01-a.png"
+        },
+        {
+          "step": {
+            "click": "[data-tick]"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b"
+          },
+          "ok": true,
+          "file": "1440-motion-step-02-b.png"
+        },
+        {
+          "step": {
+            "wait": 120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "c"
+          },
+          "ok": true,
+          "file": "1440-motion-step-03-c.png"
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "d"
+          },
+          "ok": true,
+          "file": "1440-motion-step-04-d.png"
+        },
+        {
+          "step": {
+            "resize": [
+              700,
+              900
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "700"
+          },
+          "ok": true,
+          "file": "1440-motion-step-05-700.png"
+        },
+        {
+          "step": {
+            "resize": [
+              390,
+              844
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "390"
+          },
+          "ok": true,
+          "file": "1440-motion-step-06-390.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1180,
+              800
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "1180"
+          },
+          "ok": true,
+          "file": "1440-motion-step-07-1180.png"
+        }
+      ]
+    }
+  }
+}

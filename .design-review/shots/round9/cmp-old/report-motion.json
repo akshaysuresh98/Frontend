@@ -1,0 +1,90 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/old.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": false,
+  "takenAt": "2026-12-29T08:35:59.659Z",
+  "widths": {
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 4793,
+      "screens": 5.7,
+      "smallestTextPx": 14,
+      "distinctFontSizes": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        28,
+        36,
+        48
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [],
+      "lowContrastCount": 0,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta: your day's list in the Dynamic Island",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 7,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 5143,
+      "screens": 5.7,
+      "smallestTextPx": 14,
+      "distinctFontSizes": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        28,
+        64,
+        103
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [],
+      "lowContrastCount": 0,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta: your day's list in the Dynamic Island",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 7,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 1
+    }
+  }
+}

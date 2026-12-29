@@ -1,0 +1,142 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/index.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": false,
+  "takenAt": "2026-12-29T08:34:42.225Z",
+  "widths": {
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6025,
+      "screens": 7.1,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        46,
+        52,
+        64
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "Write the talk",
+        "Send the invoice",
+        "Finish the poster",
+        "Plan tomorrow"
+      ],
+      "textStillHiddenCount": 5,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7259,
+      "screens": 8.1,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        25,
+        28,
+        92,
+        121,
+        137
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "Write the talk",
+        "Send the invoice",
+        "Finish the poster",
+        "Plan tomorrow"
+      ],
+      "textStillHiddenCount": 5,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0
+    }
+  }
+}

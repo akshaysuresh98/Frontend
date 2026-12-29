@@ -1,0 +1,57 @@
+render: using playwright-core with installed Google Chrome
+320px: 6.4 screens tall. text at 1px; 4 low-contrast text blocks
+375px: 6.7 screens tall. text at 1px; 4 low-contrast text blocks
+414px: 6.2 screens tall. text at 1px; 4 low-contrast text blocks
+600px: 6.6 screens tall. text at 1px; 11 font sizes; 4 low-contrast text blocks
+768px: 6.5 screens tall. text at 1px; 10 font sizes; 4 low-contrast text blocks
+900px: 6.6 screens tall. text at 1.25px; 12 font sizes; 4 low-contrast text blocks
+1024px: 6.7 screens tall. text at 1.25px; 12 font sizes; 4 low-contrast text blocks
+1180px: 6.9 screens tall. text at 1.25px; 13 font sizes; 4 low-contrast text blocks
+1280px: 7.1 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+1440px: 7.4 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+1920px: 7.9 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+Screenshots and report.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+390px: 7.1 screens tall. text at 1px; 4 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+390px steps: 64 of 64 ran, 23 pictures (390-motion-step-*.png).
+1440px: 8.1 screens tall. text at 1.25px; 11 font sizes; 3 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+1440px steps: 64 of 64 ran, 23 pictures (1440-motion-step-*.png).
+Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/detail. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+320px: 6.4 screens tall. text at 1px; 4 low-contrast text blocks
+390px: 6.4 screens tall. text at 1px; 4 low-contrast text blocks
+600px: 6.6 screens tall. text at 1px; 11 font sizes; 4 low-contrast text blocks
+768px: 6.5 screens tall. text at 1px; 10 font sizes; 4 low-contrast text blocks
+1024px: 6.7 screens tall. text at 1.25px; 12 font sizes; 4 low-contrast text blocks
+1440px: 7.4 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+1920px: 7.9 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+Screenshots and report.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-new. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+390px: 7.1 screens tall. text at 1px; 4 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+1440px: 8.1 screens tall. text at 1.25px; 11 font sizes; 3 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-new. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+390px: 7.1 screens tall. text at 1px; 4 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+390px steps: 18 of 18 ran, 7 pictures (390-motion-step-*.png).
+1440px: 8.1 screens tall. text at 1.25px; 11 font sizes; 3 low-contrast text blocks; 5 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+1440px steps: 18 of 18 ran, 7 pictures (1440-motion-step-*.png).
+Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-new/act. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+320px: 5.6 screens tall. no measured problems
+390px: 5.7 screens tall. no measured problems
+600px: 5.6 screens tall. no measured problems
+768px: 4.9 screens tall. 10 font sizes
+1024px: 4 screens tall. 10 font sizes
+1440px: 4.5 screens tall. no measured problems
+1920px: 4.6 screens tall. no measured problems
+Screenshots and report.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-old. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+390px: 5.7 screens tall. no measured problems
+1440px: 5.7 screens tall. a pinned or sticky section: the full-page picture shows it as a long blank gap that is not there while scrolling, so judge it from --steps or --motion pictures
+Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-old. Now look at every screenshot before judging.
+render: using playwright-core with installed Google Chrome
+390px: 5.7 screens tall. no measured problems
+390px steps: 20 of 20 ran, 7 pictures (390-motion-step-*.png).
+1440px: 5.7 screens tall. a pinned or sticky section: the full-page picture shows it as a long blank gap that is not there while scrolling, so judge it from --steps or --motion pictures
+1440px steps: 20 of 20 ran, 7 pictures (1440-motion-step-*.png).
+Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots/round9/cmp-old/act. Now look at every screenshot before judging.
