@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": true,
-  "takenAt": "2026-12-29T03:38:32.635Z",
+  "takenAt": "2026-12-29T03:52:57.528Z",
   "widths": {
     "320": {
       "viewport": {
@@ -12,22 +12,19 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6014,
-      "screens": 6.7,
+      "pageHeight": 5786,
+      "screens": 6.4,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
-        11,
         14,
         15,
         16,
-        17,
         18,
         22,
         44,
-        48,
-        64,
-        70
+        46,
+        64
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -78,8 +75,8 @@
         "height": 812
       },
       "horizontalOverflow": false,
-      "pageHeight": 5716,
-      "screens": 7,
+      "pageHeight": 5471,
+      "screens": 6.7,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -87,12 +84,10 @@
         15,
         16,
         18,
-        20,
         22,
-        48,
+        46,
         51,
-        64,
-        81
+        64
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -143,8 +138,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 5884,
-      "screens": 6.5,
+      "pageHeight": 5563,
+      "screens": 6.2,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -153,10 +148,9 @@
         16,
         18,
         22,
-        48,
+        47,
         55,
-        64,
-        89
+        64
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -195,7 +189,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 8,
+      "scrollStops": 7,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,
@@ -207,8 +201,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6281,
-      "screens": 7,
+      "pageHeight": 5919,
+      "screens": 6.6,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -219,10 +213,9 @@
         22,
         23,
         33,
-        63,
+        61,
         64,
-        76,
-        127
+        66
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -273,8 +266,8 @@
         "height": 1024
       },
       "horizontalOverflow": false,
-      "pageHeight": 7110,
-      "screens": 6.9,
+      "pageHeight": 6607,
+      "screens": 6.5,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -285,9 +278,8 @@
         22,
         29,
         43,
-        81,
-        85,
-        161
+        73,
+        84
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -338,8 +330,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6214,
-      "screens": 6.9,
+      "pageHeight": 5927,
+      "screens": 6.6,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -351,10 +343,9 @@
         25,
         28,
         36,
-        59,
-        89,
-        95,
-        162
+        58,
+        82,
+        99
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -405,8 +396,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6366,
-      "screens": 7.1,
+      "pageHeight": 6029,
+      "screens": 6.7,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -418,10 +409,9 @@
         22,
         28,
         42,
-        68,
-        99,
-        108,
-        184
+        66,
+        91,
+        110
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -472,8 +462,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6666,
-      "screens": 7.4,
+      "pageHeight": 6254,
+      "screens": 6.9,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -486,10 +476,9 @@
         28,
         33,
         49,
-        78,
-        112,
-        124,
-        212
+        76,
+        103,
+        125
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -528,7 +517,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,
@@ -540,8 +529,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6859,
-      "screens": 7.6,
+      "pageHeight": 6398,
+      "screens": 7.1,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -554,10 +543,9 @@
         28,
         36,
         53,
-        84,
-        120,
-        134,
-        230
+        82,
+        110,
+        134
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -591,7 +579,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,
@@ -603,8 +591,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7173,
-      "screens": 8,
+      "pageHeight": 6644,
+      "screens": 7.4,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -617,10 +605,9 @@
         28,
         41,
         60,
-        95,
-        133,
-        151,
-        259
+        92,
+        121,
+        144
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -666,8 +653,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7706,
-      "screens": 8.6,
+      "pageHeight": 7144,
+      "screens": 7.9,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -680,10 +667,9 @@
         28,
         51,
         74,
-        127,
-        156,
-        184,
-        336
+        123,
+        144,
+        156
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -717,7 +703,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 10,
+      "scrollStops": 9,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,

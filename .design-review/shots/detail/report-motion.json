@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": false,
-  "takenAt": "2026-12-29T03:43:40.668Z",
+  "takenAt": "2026-12-29T03:58:04.509Z",
   "widths": {
     "390": {
       "viewport": {
@@ -12,8 +12,8 @@
         "height": 844
       },
       "horizontalOverflow": false,
-      "pageHeight": 5788,
-      "screens": 6.9,
+      "pageHeight": 6032,
+      "screens": 7.1,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -21,10 +21,9 @@
         16,
         18,
         22,
-        48,
+        46,
         52,
-        64,
-        84
+        64
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -52,14 +51,14 @@
       "lowContrastCount": 4,
       "textOverImageOrGradient": [],
       "textStillHidden": [
+        "17",
+        "Home",
+        "At five, it’s gone.",
         "Call the printer",
-        "10:00",
         "Write the talk",
         "Send the invoice",
-        "14:00",
         "Finish the poster",
-        "Plan tomorrow",
-        "17:00"
+        "Plan tomorrow"
       ],
       "textStillHiddenCount": 8,
       "allCapsTextBlocks": 0,
@@ -79,7 +78,7 @@
       "steps": [
         {
           "step": {
-            "wait": 1200
+            "wait": 1600
           },
           "ok": true
         },
@@ -156,17 +155,16 @@
         },
         {
           "step": {
-            "scroll": ".band",
-            "offset": -300
+            "press": "Tab"
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "b1-in"
+            "shot": "focus"
           },
           "ok": true,
-          "file": "390-motion-step-06-b1-in.png"
+          "file": "390-motion-step-06-focus.png"
         },
         {
           "step": {
@@ -190,50 +188,62 @@
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -260
+            "scroll": ".band",
+            "offset": 240
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-a"
-          },
-          "ok": true,
-          "file": "390-motion-step-08-gulp1-a.png"
-        },
-        {
-          "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -150
+            "wait": 200
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-b"
+            "shot": "b1-starting"
           },
           "ok": true,
-          "file": "390-motion-step-09-gulp1-b.png"
+          "file": "390-motion-step-08-b1-starting.png"
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -90
+            "scroll": ".band",
+            "offset": 330
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-c"
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-started"
           },
           "ok": true,
-          "file": "390-motion-step-10-gulp1-c.png"
+          "file": "390-motion-step-09-b1-started.png"
         },
         {
           "step": {
             "scroll": ".band:nth-of-type(3)",
-            "offset": 0
+            "offset": -130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "390-motion-step-10-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 20
           },
           "ok": true
         },
@@ -253,7 +263,7 @@
         {
           "step": {
             "scroll": ".band:nth-of-type(3)",
-            "offset": 250
+            "offset": 300
           },
           "ok": true
         },
@@ -273,7 +283,7 @@
         {
           "step": {
             "scroll": ".band:nth-of-type(4)",
-            "offset": 0
+            "offset": 20
           },
           "ok": true
         },
@@ -292,28 +302,8 @@
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(4)",
-            "offset": 220
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "wait": 300
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "b3-low"
-          },
-          "ok": true,
-          "file": "390-motion-step-14-b3-low.png"
-        },
-        {
-          "step": {
             "scroll": ".band:nth-of-type(5)",
-            "offset": 0
+            "offset": 20
           },
           "ok": true
         },
@@ -328,27 +318,7 @@
             "shot": "b4"
           },
           "ok": true,
-          "file": "390-motion-step-15-b4.png"
-        },
-        {
-          "step": {
-            "scroll": ".band:nth-of-type(5)",
-            "offset": 220
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "wait": 300
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "b4-low"
-          },
-          "ok": true,
-          "file": "390-motion-step-16-b4-low.png"
+          "file": "390-motion-step-14-b4.png"
         },
         {
           "step": {
@@ -367,7 +337,26 @@
             "shot": "b4-ticked"
           },
           "ok": true,
-          "file": "390-motion-step-17-b4-ticked.png"
+          "file": "390-motion-step-15-b4-ticked.png"
+        },
+        {
+          "step": {
+            "click": ".isle .hit"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "island-open-over-band"
+          },
+          "ok": true,
+          "file": "390-motion-step-16-island-open-over-band.png"
         },
         {
           "step": {
@@ -387,26 +376,26 @@
             "shot": "b5"
           },
           "ok": true,
-          "file": "390-motion-step-18-b5.png"
+          "file": "390-motion-step-17-b5.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": -180
+            "offset": -110
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp5"
+            "shot": "swallow-last"
           },
           "ok": true,
-          "file": "390-motion-step-19-gulp5.png"
+          "file": "390-motion-step-18-swallow-last.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": -60
+            "offset": 130
           },
           "ok": true
         },
@@ -421,18 +410,18 @@
             "shot": "night-a"
           },
           "ok": true,
-          "file": "390-motion-step-20-night-a.png"
+          "file": "390-motion-step-19-night-a.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": 0
+            "offset": 260
           },
           "ok": true
         },
         {
           "step": {
-            "wait": 300
+            "wait": 100
           },
           "ok": true
         },
@@ -441,7 +430,27 @@
             "shot": "night-b"
           },
           "ok": true,
-          "file": "390-motion-step-21-night-b.png"
+          "file": "390-motion-step-20-night-b.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 390
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-c"
+          },
+          "ok": true,
+          "file": "390-motion-step-21-night-c.png"
         },
         {
           "step": {
@@ -457,10 +466,29 @@
         },
         {
           "step": {
-            "shot": "night-c"
+            "shot": "night-end"
           },
           "ok": true,
-          "file": "390-motion-step-22-night-c.png"
+          "file": "390-motion-step-22-night-end.png"
+        },
+        {
+          "step": {
+            "click": ".night .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-cta"
+          },
+          "ok": true,
+          "file": "390-motion-step-23-night-cta.png"
         }
       ]
     },
@@ -470,8 +498,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7173,
-      "screens": 8,
+      "pageHeight": 7274,
+      "screens": 8.1,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -482,10 +510,9 @@
         22,
         25,
         28,
-        95,
-        133,
-        151,
-        259
+        92,
+        121,
+        144
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -509,15 +536,12 @@
       "textOverImageOrGradient": [],
       "textStillHidden": [
         "Call the printer",
-        "10:00",
         "Write the talk",
         "Send the invoice",
-        "14:00",
         "Finish the poster",
-        "Plan tomorrow",
-        "17:00"
+        "Plan tomorrow"
       ],
-      "textStillHiddenCount": 8,
+      "textStillHiddenCount": 5,
       "allCapsTextBlocks": 0,
       "smallTargets": [],
       "unsizedImages": 0,
@@ -535,7 +559,7 @@
       "steps": [
         {
           "step": {
-            "wait": 1200
+            "wait": 1600
           },
           "ok": true
         },
@@ -612,17 +636,16 @@
         },
         {
           "step": {
-            "scroll": ".band",
-            "offset": -300
+            "press": "Tab"
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "b1-in"
+            "shot": "focus"
           },
           "ok": true,
-          "file": "1440-motion-step-06-b1-in.png"
+          "file": "1440-motion-step-06-focus.png"
         },
         {
           "step": {
@@ -646,50 +669,62 @@
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -260
+            "scroll": ".band",
+            "offset": 240
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-a"
-          },
-          "ok": true,
-          "file": "1440-motion-step-08-gulp1-a.png"
-        },
-        {
-          "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -150
+            "wait": 200
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-b"
+            "shot": "b1-starting"
           },
           "ok": true,
-          "file": "1440-motion-step-09-gulp1-b.png"
+          "file": "1440-motion-step-08-b1-starting.png"
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(3)",
-            "offset": -90
+            "scroll": ".band",
+            "offset": 330
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp1-c"
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-started"
           },
           "ok": true,
-          "file": "1440-motion-step-10-gulp1-c.png"
+          "file": "1440-motion-step-09-b1-started.png"
         },
         {
           "step": {
             "scroll": ".band:nth-of-type(3)",
-            "offset": 0
+            "offset": -130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1440-motion-step-10-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 20
           },
           "ok": true
         },
@@ -709,7 +744,7 @@
         {
           "step": {
             "scroll": ".band:nth-of-type(3)",
-            "offset": 250
+            "offset": 300
           },
           "ok": true
         },
@@ -729,7 +764,7 @@
         {
           "step": {
             "scroll": ".band:nth-of-type(4)",
-            "offset": 0
+            "offset": 20
           },
           "ok": true
         },
@@ -748,28 +783,8 @@
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(4)",
-            "offset": 220
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "wait": 300
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "b3-low"
-          },
-          "ok": true,
-          "file": "1440-motion-step-14-b3-low.png"
-        },
-        {
-          "step": {
             "scroll": ".band:nth-of-type(5)",
-            "offset": 0
+            "offset": 20
           },
           "ok": true
         },
@@ -784,27 +799,7 @@
             "shot": "b4"
           },
           "ok": true,
-          "file": "1440-motion-step-15-b4.png"
-        },
-        {
-          "step": {
-            "scroll": ".band:nth-of-type(5)",
-            "offset": 220
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "wait": 300
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "b4-low"
-          },
-          "ok": true,
-          "file": "1440-motion-step-16-b4-low.png"
+          "file": "1440-motion-step-14-b4.png"
         },
         {
           "step": {
@@ -823,7 +818,26 @@
             "shot": "b4-ticked"
           },
           "ok": true,
-          "file": "1440-motion-step-17-b4-ticked.png"
+          "file": "1440-motion-step-15-b4-ticked.png"
+        },
+        {
+          "step": {
+            "click": ".isle .hit"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "island-open-over-band"
+          },
+          "ok": true,
+          "file": "1440-motion-step-16-island-open-over-band.png"
         },
         {
           "step": {
@@ -843,26 +857,26 @@
             "shot": "b5"
           },
           "ok": true,
-          "file": "1440-motion-step-18-b5.png"
+          "file": "1440-motion-step-17-b5.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": -180
+            "offset": -110
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "gulp5"
+            "shot": "swallow-last"
           },
           "ok": true,
-          "file": "1440-motion-step-19-gulp5.png"
+          "file": "1440-motion-step-18-swallow-last.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": -60
+            "offset": 130
           },
           "ok": true
         },
@@ -877,18 +891,18 @@
             "shot": "night-a"
           },
           "ok": true,
-          "file": "1440-motion-step-20-night-a.png"
+          "file": "1440-motion-step-19-night-a.png"
         },
         {
           "step": {
             "scroll": ".night",
-            "offset": 0
+            "offset": 260
           },
           "ok": true
         },
         {
           "step": {
-            "wait": 300
+            "wait": 100
           },
           "ok": true
         },
@@ -897,7 +911,27 @@
             "shot": "night-b"
           },
           "ok": true,
-          "file": "1440-motion-step-21-night-b.png"
+          "file": "1440-motion-step-20-night-b.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 390
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-c"
+          },
+          "ok": true,
+          "file": "1440-motion-step-21-night-c.png"
         },
         {
           "step": {
@@ -913,10 +947,29 @@
         },
         {
           "step": {
-            "shot": "night-c"
+            "shot": "night-end"
           },
           "ok": true,
-          "file": "1440-motion-step-22-night-c.png"
+          "file": "1440-motion-step-22-night-end.png"
+        },
+        {
+          "step": {
+            "click": ".night .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-cta"
+          },
+          "ok": true,
+          "file": "1440-motion-step-23-night-cta.png"
         }
       ]
     }

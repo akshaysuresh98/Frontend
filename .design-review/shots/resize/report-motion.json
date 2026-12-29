@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": false,
-  "takenAt": "2026-12-29T03:42:34.099Z",
+  "takenAt": "2026-12-29T03:56:58.653Z",
   "widths": {
     "1440": {
       "viewport": {
@@ -12,8 +12,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7173,
-      "screens": 8,
+      "pageHeight": 7274,
+      "screens": 8.1,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -24,10 +24,9 @@
         22,
         25,
         28,
-        95,
-        133,
-        151,
-        259
+        92,
+        121,
+        144
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -51,15 +50,12 @@
       "textOverImageOrGradient": [],
       "textStillHidden": [
         "Call the printer",
-        "10:00",
         "Write the talk",
         "Send the invoice",
-        "14:00",
         "Finish the poster",
-        "Plan tomorrow",
-        "17:00"
+        "Plan tomorrow"
       ],
-      "textStillHiddenCount": 8,
+      "textStillHiddenCount": 5,
       "allCapsTextBlocks": 0,
       "smallTargets": [],
       "unsizedImages": 0,
@@ -77,7 +73,7 @@
       "steps": [
         {
           "step": {
-            "wait": 2200
+            "wait": 2000
           },
           "ok": true
         },
@@ -238,48 +234,29 @@
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(5)",
-            "offset": 40
+            "scroll": ".night",
+            "offset": 200
           },
           "ok": true
         },
         {
           "step": {
-            "wait": 300
+            "wait": 200
           },
           "ok": true
         },
         {
           "step": {
-            "shot": "wide-b4"
+            "shot": "night-mid-wide"
           },
           "ok": true,
-          "file": "1440-motion-step-08-wide-b4.png"
-        },
-        {
-          "step": {
-            "click": ".isle .hit"
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "wait": 700
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "open-over-b4"
-          },
-          "ok": true,
-          "file": "1440-motion-step-09-open-over-b4.png"
+          "file": "1440-motion-step-08-night-mid-wide.png"
         },
         {
           "step": {
             "resize": [
-              600,
-              900
+              430,
+              932
             ]
           },
           "ok": true,
@@ -293,14 +270,15 @@
         },
         {
           "step": {
-            "shot": "open-over-b4-600"
+            "shot": "night-now-430"
           },
           "ok": true,
-          "file": "1440-motion-step-10-open-over-b4-600.png"
+          "file": "1440-motion-step-09-night-now-430.png"
         },
         {
           "step": {
-            "scroll": 99999
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 20
           },
           "ok": true
         },
@@ -312,33 +290,10 @@
         },
         {
           "step": {
-            "shot": "night-600"
+            "shot": "b3-430"
           },
           "ok": true,
-          "file": "1440-motion-step-11-night-600.png"
-        },
-        {
-          "step": {
-            "resize": [
-              1280,
-              720
-            ]
-          },
-          "ok": true,
-          "overflow": false
-        },
-        {
-          "step": {
-            "wait": 500
-          },
-          "ok": true
-        },
-        {
-          "step": {
-            "shot": "night-1280"
-          },
-          "ok": true,
-          "file": "1440-motion-step-12-night-1280.png"
+          "file": "1440-motion-step-10-b3-430.png"
         },
         {
           "step": {
@@ -367,7 +322,7 @@
             "shot": "short-phone"
           },
           "ok": true,
-          "file": "1440-motion-step-13-short-phone.png"
+          "file": "1440-motion-step-11-short-phone.png"
         },
         {
           "step": {
@@ -390,7 +345,7 @@
             "shot": "phone-with-bars"
           },
           "ok": true,
-          "file": "1440-motion-step-14-phone-with-bars.png"
+          "file": "1440-motion-step-12-phone-with-bars.png"
         },
         {
           "step": {
@@ -413,7 +368,26 @@
             "shot": "phone-sideways"
           },
           "ok": true,
-          "file": "1440-motion-step-15-phone-sideways.png"
+          "file": "1440-motion-step-13-phone-sideways.png"
+        },
+        {
+          "step": {
+            "click": ".hero .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "sideways-pressed"
+          },
+          "ok": true,
+          "file": "1440-motion-step-14-sideways-pressed.png"
         },
         {
           "step": {
@@ -433,7 +407,7 @@
             "shot": "sideways-b4"
           },
           "ok": true,
-          "file": "1440-motion-step-16-sideways-b4.png"
+          "file": "1440-motion-step-15-sideways-b4.png"
         },
         {
           "step": {
@@ -462,11 +436,11 @@
             "shot": "laptop-hero"
           },
           "ok": true,
-          "file": "1440-motion-step-17-laptop-hero.png"
+          "file": "1440-motion-step-16-laptop-hero.png"
         },
         {
           "step": {
-            "scroll": ".band:nth-of-type(4)",
+            "scroll": ".band",
             "offset": 0
           },
           "ok": true
@@ -479,10 +453,50 @@
         },
         {
           "step": {
-            "shot": "laptop-b3"
+            "shot": "laptop-b1"
           },
           "ok": true,
-          "file": "1440-motion-step-18-laptop-b3.png"
+          "file": "1440-motion-step-17-laptop-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 220
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "laptop-night-mid"
+          },
+          "ok": true,
+          "file": "1440-motion-step-18-laptop-night-mid.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 430
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "laptop-night-built"
+          },
+          "ok": true,
+          "file": "1440-motion-step-19-laptop-night-built.png"
         },
         {
           "step": {
@@ -498,10 +512,10 @@
         },
         {
           "step": {
-            "shot": "laptop-night"
+            "shot": "laptop-end"
           },
           "ok": true,
-          "file": "1440-motion-step-19-laptop-night.png"
+          "file": "1440-motion-step-20-laptop-end.png"
         }
       ]
     }
