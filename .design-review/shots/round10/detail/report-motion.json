@@ -1,0 +1,986 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/index.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": false,
+  "takenAt": "2026-12-29T08:45:55.081Z",
+  "widths": {
+    "390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6134,
+      "screens": 7.3,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        46,
+        52,
+        64
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "Write the talk",
+        "Send the invoice",
+        "Finish the poster",
+        "Plan tomorrow"
+      ],
+      "textStillHiddenCount": 5,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 1600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "390-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "click": ".isle .tick"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-a"
+          },
+          "ok": true,
+          "file": "390-motion-step-02-tick-a.png"
+        },
+        {
+          "step": {
+            "wait": 120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-b"
+          },
+          "ok": true,
+          "file": "390-motion-step-03-tick-b.png"
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-c"
+          },
+          "ok": true,
+          "file": "390-motion-step-04-tick-c.png"
+        },
+        {
+          "step": {
+            "click": ".hero .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "cta"
+          },
+          "ok": true,
+          "file": "390-motion-step-05-cta.png"
+        },
+        {
+          "step": {
+            "press": "Tab"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "focus"
+          },
+          "ok": true,
+          "file": "390-motion-step-06-focus.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "390-motion-step-07-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 240
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-starting"
+          },
+          "ok": true,
+          "file": "390-motion-step-08-b1-starting.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 330
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-started"
+          },
+          "ok": true,
+          "file": "390-motion-step-09-b1-started.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "390-motion-step-10-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "390-motion-step-11-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2-low"
+          },
+          "ok": true,
+          "file": "390-motion-step-12-b2-low.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "390-motion-step-13-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "390-motion-step-14-b4.png"
+        },
+        {
+          "step": {
+            "click": ".b-open .tick"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4-ticked"
+          },
+          "ok": true,
+          "file": "390-motion-step-15-b4-ticked.png"
+        },
+        {
+          "step": {
+            "click": ".isle .hit"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "island-open-over-band"
+          },
+          "ok": true,
+          "file": "390-motion-step-16-island-open-over-band.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "390-motion-step-17-b5.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": -110
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow-last"
+          },
+          "ok": true,
+          "file": "390-motion-step-18-swallow-last.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 100
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-a"
+          },
+          "ok": true,
+          "file": "390-motion-step-19-night-a.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 260
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 100
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-b"
+          },
+          "ok": true,
+          "file": "390-motion-step-20-night-b.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 390
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-c"
+          },
+          "ok": true,
+          "file": "390-motion-step-21-night-c.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-end"
+          },
+          "ok": true,
+          "file": "390-motion-step-22-night-end.png"
+        },
+        {
+          "step": {
+            "click": ".night .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-cta"
+          },
+          "ok": true,
+          "file": "390-motion-step-23-night-cta.png"
+        }
+      ]
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7491,
+      "screens": 8.3,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        25,
+        28,
+        92,
+        121,
+        137
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "Write the talk",
+        "Send the invoice",
+        "Finish the poster",
+        "Plan tomorrow"
+      ],
+      "textStillHiddenCount": 5,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 10,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 1600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1440-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "click": ".isle .tick"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-a"
+          },
+          "ok": true,
+          "file": "1440-motion-step-02-tick-a.png"
+        },
+        {
+          "step": {
+            "wait": 120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-b"
+          },
+          "ok": true,
+          "file": "1440-motion-step-03-tick-b.png"
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "tick-c"
+          },
+          "ok": true,
+          "file": "1440-motion-step-04-tick-c.png"
+        },
+        {
+          "step": {
+            "click": ".hero .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "cta"
+          },
+          "ok": true,
+          "file": "1440-motion-step-05-cta.png"
+        },
+        {
+          "step": {
+            "press": "Tab"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 900
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "focus"
+          },
+          "ok": true,
+          "file": "1440-motion-step-06-focus.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1440-motion-step-07-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 240
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-starting"
+          },
+          "ok": true,
+          "file": "1440-motion-step-08-b1-starting.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 330
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1-started"
+          },
+          "ok": true,
+          "file": "1440-motion-step-09-b1-started.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1440-motion-step-10-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1440-motion-step-11-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2-low"
+          },
+          "ok": true,
+          "file": "1440-motion-step-12-b2-low.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1440-motion-step-13-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 20
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1440-motion-step-14-b4.png"
+        },
+        {
+          "step": {
+            "click": ".b-open .tick"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4-ticked"
+          },
+          "ok": true,
+          "file": "1440-motion-step-15-b4-ticked.png"
+        },
+        {
+          "step": {
+            "click": ".isle .hit"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "island-open-over-band"
+          },
+          "ok": true,
+          "file": "1440-motion-step-16-island-open-over-band.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1440-motion-step-17-b5.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": -110
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow-last"
+          },
+          "ok": true,
+          "file": "1440-motion-step-18-swallow-last.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 130
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 100
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-a"
+          },
+          "ok": true,
+          "file": "1440-motion-step-19-night-a.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 260
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 100
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-b"
+          },
+          "ok": true,
+          "file": "1440-motion-step-20-night-b.png"
+        },
+        {
+          "step": {
+            "scroll": ".night",
+            "offset": 390
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-c"
+          },
+          "ok": true,
+          "file": "1440-motion-step-21-night-c.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-end"
+          },
+          "ok": true,
+          "file": "1440-motion-step-22-night-end.png"
+        },
+        {
+          "step": {
+            "click": ".night .cta"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-cta"
+          },
+          "ok": true,
+          "file": "1440-motion-step-23-night-cta.png"
+        }
+      ]
+    }
+  }
+}
