@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": false,
-  "takenAt": "2026-12-29T03:32:16.967Z",
+  "takenAt": "2026-12-29T03:39:23.047Z",
   "widths": {
     "320": {
       "viewport": {
@@ -12,7 +12,7 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6006,
+      "pageHeight": 6014,
       "screens": 6.7,
       "smallestTextPx": 1,
       "distinctFontSizes": [
@@ -231,7 +231,7 @@
         "height": 812
       },
       "horizontalOverflow": false,
-      "pageHeight": 5707,
+      "pageHeight": 5716,
       "screens": 7,
       "smallestTextPx": 1,
       "distinctFontSizes": [
@@ -450,7 +450,7 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 5864,
+      "pageHeight": 5884,
       "screens": 6.5,
       "smallestTextPx": 1,
       "distinctFontSizes": [
@@ -669,8 +669,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6200,
-      "screens": 6.9,
+      "pageHeight": 6281,
+      "screens": 7,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -889,7 +889,7 @@
         "height": 1024
       },
       "horizontalOverflow": false,
-      "pageHeight": 7017,
+      "pageHeight": 7110,
       "screens": 6.9,
       "smallestTextPx": 1,
       "distinctFontSizes": [
@@ -1108,8 +1108,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6840,
-      "screens": 7.6,
+      "pageHeight": 6214,
+      "screens": 6.9,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -1170,7 +1170,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "pinnedSections": 0,
@@ -1329,8 +1329,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6897,
-      "screens": 7.7,
+      "pageHeight": 6366,
+      "screens": 7.1,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -1391,7 +1391,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "pinnedSections": 0,
@@ -1550,8 +1550,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6984,
-      "screens": 7.8,
+      "pageHeight": 6666,
+      "screens": 7.4,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -1772,8 +1772,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7079,
-      "screens": 7.9,
+      "pageHeight": 6859,
+      "screens": 7.6,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -1989,8 +1989,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7253,
-      "screens": 8.1,
+      "pageHeight": 7173,
+      "screens": 8,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -2206,8 +2206,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7657,
-      "screens": 8.5,
+      "pageHeight": 7706,
+      "screens": 8.6,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,

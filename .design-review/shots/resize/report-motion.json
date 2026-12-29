@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": false,
-  "takenAt": "2026-12-29T03:35:28.011Z",
+  "takenAt": "2026-12-29T03:42:34.099Z",
   "widths": {
     "1440": {
       "viewport": {
@@ -12,8 +12,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7253,
-      "screens": 8.1,
+      "pageHeight": 7173,
+      "screens": 8,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
