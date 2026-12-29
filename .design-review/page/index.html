@@ -479,11 +479,11 @@ function frame(){
   /* night: the five bars leave the island and build the S */
   const r=moving?clamp((y+now-nightAt-vh*.02)/(vh*.6)):1, top0=hold.getBoundingClientRect().top;
   const box=r<1?mark.getBoundingClientRect():null;
-  words.forEach(e=>e.style.opacity=r<1&&vw<896?Math.max(1-clamp((r-.02)/.12),clamp((r-.62)/.25)):1);                 // on a phone the bars pass here first
+  words.forEach(e=>e.style.opacity=r<1&&vw<896?Math.max(1-clamp((r-.15)/.12),clamp((r-.5)/.18)):1);                 // on a phone the bars pass here first
   sum.forEach((li,i)=>{
     const name=li.firstElementChild.style;
     if(r>=1){li.style.transform='none'; li.style.visibility='visible'; name.opacity=1; return}
-    const p=ease(clamp((r-i*.06)/.76)), n=bars[i], u=box.width/24, [bx,by,bw]=BAR[i];
+    const p=ease(clamp(vw<896?(r-i*.05)/.6:(r-i*.06)/.76)), n=bars[i], u=box.width/24, [bx,by,bw]=BAR[i];
     li.style.visibility=r<=0?'hidden':'visible';
     li.style.transform=`translate(${mix(box.left+bx*u-n.x,0,p)}px,${mix(box.top+by*u-(top0+n.y),0,p)}px) scale(${mix(bw*u/n.w,1,p)},${mix(3.6*u/n.h,1,p)})`;
     name.opacity=clamp((p-.85)/.15);
