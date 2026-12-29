@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Landing page for Sakta, a made-up iPhone to-do list that lives in the Dynamic Island. The top edge of the page is the phone's status bar with a working island. The visitor ticks off five sample tasks and scrolls through a workday drawn as full-width flat colours. Modern Scandinavian, bold, a design test.">
 <meta name="description" content="Sakta keeps today’s list in your iPhone’s Dynamic Island. A made-up product, drawn to test a design process.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='16'/%3E%3Cg%3E%3Crect x='6' width='15' height='3.6' rx='1.8' fill='%23F9B4C4'/%3E%3Crect x='2' y='5.1' width='9' height='3.6' rx='1.8' fill='%23FFD02E'/%3E%3Crect x='6' y='10.2' width='12' height='3.6' rx='1.8' fill='%23FF6B2C'/%3E%3Crect x='13' y='15.3' width='9' height='3.6' rx='1.8' fill='%2386BEF5'/%3E%3Crect x='3' y='20.4' width='15' height='3.6' rx='1.8' fill='%232D4FE3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='16'/%3E%3Cg%3E%3Crect x='4.4' width='17.6' height='3.6' rx='1.8' fill='%23F9B4C4'/%3E%3Crect x='2' y='5.1' width='9.6' height='3.6' rx='1.8' fill='%23FFD02E'/%3E%3Crect x='3.6' y='10.2' width='16.8' height='3.6' rx='1.8' fill='%23FF6B2C'/%3E%3Crect x='12.4' y='15.3' width='9.6' height='3.6' rx='1.8' fill='%2386BEF5'/%3E%3Crect x='2' y='20.4' width='17.6' height='3.6' rx='1.8' fill='%232D4FE3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;400;600;700&display=swap">
@@ -22,7 +22,7 @@
 :root{
   --paper:#fff; --ink:#000;
   --c1:#F9B4C4; --c2:#FFD02E; --c3:#FF6B2C; --c4:#86BEF5; --c5:#2D4FE3;
-  --off:#454545;                       /* a bar of the S that is not done yet, on black */
+  --off:#616161;                       /* a bar of the S that is not done yet, on black */
   --k:1; --edge:1.25rem; --gap:1rem;
   --now:calc(48px*var(--k));           /* bottom edge of the island: this is "now" */
   --pop:cubic-bezier(.3,1.3,.45,1); --out:cubic-bezier(.22,1,.36,1);
@@ -39,16 +39,17 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
 /* The S: five bars, one per task */
 .s{display:block;overflow:visible}
-.s rect{fill:var(--off);transition:fill .25s}
-.s.l1 rect:nth-child(1){fill:var(--c1)}.s.l2 rect:nth-child(2){fill:var(--c2)}.s.l3 rect:nth-child(3){fill:var(--c3)}
-.s.l4 rect:nth-child(4){fill:var(--c4)}.s.l5 rect:nth-child(5){fill:var(--c5)}
+.s rect{fill:var(--off)}
 
 /* ---- the top edge ---- */
 .strip,.gulp,.fly,.status{position:fixed;inset:0 0 auto;pointer-events:none}
-.strip{height:var(--now);background:var(--paper);z-index:10}
+.strip{--sc:var(--paper);height:var(--now);background:var(--sc);z-index:10}
+.strip::after{content:"";position:absolute;inset:100% 0 auto;height:1.75rem;background:linear-gradient(var(--sc),transparent)}   /* words leave softly, not cut in half */
+.strip.bare::after{display:none}
+.grab{position:fixed;z-index:12;top:0;left:50%;width:calc(200px*var(--k));height:max(3.4rem,var(--now));translate:-50% 0;cursor:pointer}
 .gulp{height:100lvh;z-index:11;visibility:hidden}
 .fly{height:100lvh;z-index:11;visibility:hidden}
-.status{z-index:12;height:var(--now);padding:calc(11px*var(--k)) max(var(--edge),(100vw - 110rem)/2 + var(--edge)) 0;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:calc(16px*var(--k));font-variant-numeric:tabular-nums;transition:color .2s}
+.status{z-index:12;height:var(--now);padding:calc(11px*var(--k)) max(var(--edge),(100vw - 110rem)/2 + var(--edge)) 0;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:calc(16px*var(--k));font-variant-numeric:tabular-nums;transition:color .2s,opacity .15s}
 .status svg{height:.8em;width:auto;display:block;fill:currentColor}
 .inv{color:var(--paper)}
 
@@ -57,9 +58,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   transition:width .45s var(--pop),height .45s var(--pop),border-radius .3s var(--out)}
 .isle .s{position:absolute;left:13em;top:7em;width:23em;height:23em;transform-origin:0 0;transition:transform .45s var(--pop),opacity .15s}
 .isle .n{position:absolute;right:14em;top:0;font-size:15em;line-height:2.4667;font-weight:600;font-variant-numeric:tabular-nums;right:.95em;transition:transform .45s var(--pop),opacity .15s}
-.hit{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;border-radius:inherit}
+.hit{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;border-radius:inherit}
 .hit:focus-visible{outline:3px solid var(--c2);outline-offset:-4px;border-radius:inherit}
-.open .isle{width:min(371em,100vw - 20px);height:150em;border-radius:40em}
+.open .isle{width:min(371em,100vw - 20px);height:150em;border-radius:40em;box-shadow:0 0 0 5em var(--sc,transparent)}
 .open .isle .s{transform:translate(8em,7em) scale(1.35)}
 .open .isle .n{transform:translate(-.4em,.5em)}
 .min .isle>.s,.min .isle .n,.off .isle>.s,.off .isle .n{opacity:0}
@@ -78,21 +79,22 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .tick.dusk{color:#fff}
 
 /* When something else needs the island, Sakta is the small one beside it */
-.timer{position:absolute;inset:0;opacity:0;transition:opacity .15s;font-size:15em;line-height:2.4667;font-weight:600;font-variant-numeric:tabular-nums;color:var(--c3)}
+.timer{position:absolute;inset:0;opacity:0;transition:opacity .15s;font-size:15em;line-height:2.4667;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
 .timer svg{position:absolute;left:.85em;top:.62em;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .timer i{position:absolute;right:.95em;font-style:normal}
 .min .isle .timer{opacity:1;transition-delay:.12s}
-.dot{position:fixed;z-index:12;top:calc(11px*var(--k));left:50%;font-size:calc(1px*var(--k));width:37em;height:37em;margin-left:-18.5em;border-radius:50%;background:var(--ink);transform:translateX(81em);visibility:hidden;transition:transform .5s var(--pop),visibility 0s .5s}
+.dot{position:fixed;z-index:12;top:calc(11px*var(--k));left:50%;font-size:calc(1px*var(--k));width:37em;height:37em;margin-left:-18.5em;border-radius:50%;background:var(--ink);transform:translateX(81em);visibility:hidden;cursor:pointer;transition:transform .5s var(--pop),visibility 0s .5s}
 .dot .s{position:absolute;inset:8em;width:21em;height:21em}
 .min .dot{transform:translateX(126em);visibility:visible;transition-delay:0s}
-@media (max-width:26rem){.min~.status svg,.min .status svg{opacity:0}}
+@media (max-width:28rem){.min .status svg{opacity:0}}
+@media (max-width:32rem){.open .status{opacity:0}}
 .status svg{transition:opacity .15s}
 
 /* the narrowest phones: the clock and the battery keep clear of the island */
 @media (max-width:23rem){.status{padding-inline:.6rem;font-size:14px}.status svg{width:1.45rem;height:auto}.status svg rect:nth-of-type(-n+4){display:none}}
 
 /* ---- first screen ---- */
-.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:calc(161px*var(--k) + 1rem)}
+.hero{--p:0;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(161px*var(--k) + 1rem)}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.375rem;letter-spacing:-.02em}
 .brand .s{width:1.5rem;height:1.5rem}.brand .s rect{fill:var(--ink)}
 h1{font-weight:700;font-size:min(11.4vw + .5rem,5.2svh + 2rem);line-height:.98;letter-spacing:-.045em;margin-top:.9rem}
@@ -118,18 +120,27 @@ h1 span{display:block}
 .day .done .u::after{content:"Done"}
 
 /* ---- the day ---- */
-.band{position:relative;background:var(--next);padding:calc(var(--now) + 2.5rem) 0 calc(28svh + 2.5rem)}
+.band{position:relative;background:var(--next);padding:calc(var(--now) + 2.5rem) 0 calc(20svh + 2rem)}
 .field{position:absolute;inset:0;background:var(--c)}
 .band.w{color:#fff}
 .in{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 .in>*{grid-column:1/-1}
-.hour b{display:block;font-weight:200;font-size:clamp(4rem,10.5vw,11.5rem);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hour b{display:block;margin-left:-.07em;font-weight:200;font-size:clamp(4rem,1.1rem + 7.2vw,10rem);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .hour span{display:block;margin-top:.75rem;font-weight:600;line-height:1.3}
-h2{font-weight:700;font-size:clamp(3rem,10.5vw,11.5rem);line-height:.92;letter-spacing:-.05em;margin-top:2.25rem}
+h2{font-weight:700;font-size:clamp(2.9rem,1.1rem + 7.2vw,10rem);line-height:.94;letter-spacing:-.045em;margin:2rem 0 0 -.07em}
+h2.a{margin-left:-.02em}h2.o{margin-left:-.045em}
 .txt{max-width:34ch;font-size:clamp(1.125rem,.95rem + .7vw,1.625rem);line-height:1.42;margin-top:1.25rem;text-wrap:pretty}
 .big{container-type:inline-size;margin-top:2.75rem}
 .big .p{position:relative;background:var(--ink);color:var(--paper)}
-.b-start .p{font-size:calc(100cqw/200);width:200em;height:37em;border-radius:18.5em}
+.b-start{position:relative}
+.sheet{background:var(--paper);border-radius:calc(100cqw*.0925);padding:clamp(1.25rem,3.4cqw,2.5rem) clamp(1.5rem,5cqw,3.25rem) calc(100cqw*.185 + .5rem);font-size:clamp(1.125rem,.9rem + 1.4cqw,1.875rem);line-height:1.3}
+.sheet p{font-weight:700}
+.sheet ul{list-style:none;padding:0;margin-top:.5rem;display:grid;gap:.35em}
+.sheet li{display:flex;align-items:center;gap:.7em}
+.sheet li::before{content:"";width:2.1em;height:.62em;border-radius:1em;background:var(--c)}
+.b-start .p{position:absolute;bottom:0;font-size:calc(100cqw/200);width:200em;height:37em;border-radius:18.5em;clip-path:inset(6em 9em 6em 135em round 18.5em)}
+.b-start .p b{position:absolute;top:0;left:11.25em;width:4.667em;text-align:center;font-size:12em;line-height:3.0833;font-weight:600}
+.b-start .p>.s,.b-start .p>.n{opacity:0}
 /* the island so close up that only its rounded end fits */
 .b-fill{margin-right:min(var(--edge)*-1,(110rem - 100vw)/2 - var(--edge))}
 .b-fill .p{font-size:calc(100cqw/62);height:37em;border-radius:18.5em 0 0 18.5em}
@@ -139,55 +150,57 @@ h2{font-weight:700;font-size:clamp(3rem,10.5vw,11.5rem);line-height:.92;letter-s
 .p>.n,.was>.n{position:absolute;right:.95em;top:0;font-size:15em;line-height:2.4667;font-weight:600;font-variant-numeric:tabular-nums}
 .b-split .q{position:absolute;left:208em;top:0;width:37em;height:37em;border-radius:50%;background:var(--ink)}
 .b-split .q .s{position:absolute;inset:8em;width:21em;height:21em}
-.b-open .p{font-size:calc(100cqw/371);width:371em;height:150em;border-radius:40em}
+.b-open .p{font-size:max(1px,100cqw/371);width:100%;height:150em;border-radius:40em}
 .b-open .p>.s{left:21em;top:14em;width:31em;height:31em}
 .b-open .p>.n{right:1.4em;top:.5em}
 
-h2.huge+.txt{margin-top:clamp(1.75rem,5.5vw,5.5rem)}
-h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06em}
 
 /* ---- night: the ground is as black as the island ---- */
-.night{position:relative;background:var(--ink);color:var(--paper);min-height:100svh;padding:calc(var(--now) + 3rem) 0 3rem}
+.night{position:relative;background:var(--ink);color:var(--paper)}
+.hold{min-height:100svh;padding:calc(var(--now) + 3rem) 0 3rem}
+@media (prefers-reduced-motion:no-preference){.js .night{padding-bottom:70svh}.js .hold{position:sticky;top:0}}
 .night .in{row-gap:2.5rem}
 .night h2,.night .hour,.night .txt,.night .go{position:relative;z-index:1}
 .night .txt{margin-top:0}
 .sum{list-style:none;padding:0;display:grid;gap:clamp(.35rem,.8vw,.75rem)}
 .sum li{height:clamp(3rem,1.6rem + 6vw,7rem);border-radius:4rem;background:var(--c);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:0 clamp(1rem,2.4vw,2.5rem);font-weight:600;font-size:clamp(.875rem,.55rem + 1.15vw,1.75rem);line-height:1.1;transform-origin:0 0}
-.sum li:nth-child(1){margin-left:20%}.sum li:nth-child(2){margin-right:53%}.sum li:nth-child(3){margin-left:20%;margin-right:15%}.sum li:nth-child(4){margin-left:53%}.sum li:nth-child(5){margin-right:20%;margin-left:3%;color:#fff}
-.sum i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}
-.sum li:nth-child(even) i{display:none}
+.sum li:nth-child(1){margin-left:12%}.sum li:nth-child(2){margin-right:52%}.sum li:nth-child(3){margin-inline:8%}.sum li:nth-child(4){margin-left:52%}.sum li:nth-child(5){margin-right:12%;color:#fff}
 .night .cta{background:var(--paper);color:var(--ink)}
 @media (hover:hover){.night .cta:hover{box-shadow:0 0 0 .35rem var(--c5)}}
 .night :focus-visible{outline-color:#fff}
 .note{font-size:1rem;color:#BDBDBD;max-width:52ch}
 
+@media (min-width:36rem) and (max-width:55.99rem) and (min-height:30.01rem){h1{font-size:min(11vw,5.2svh + 3rem)}h1 span span{display:inline}}
+
 /* ---- wide ---- */
 @media (min-width:56rem){
   .hero{padding-top:calc(161px*var(--k) + 1.5rem)}
   .brand{position:absolute;top:calc(var(--now) + 1.25rem);font-size:1.75rem}.brand .s{width:1.9rem;height:1.9rem}
-  h1{font-size:min(1rem + 8.1vw,1rem + 15.5svh,11.5rem);line-height:.94;margin-top:0}
+  h1{font-size:min(1rem + 9.2vw,1rem + 14.2svh,12rem);line-height:.94;margin-top:0}
   h1 span span{display:inline}
-  .say{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin:1.75rem 0 2rem;align-items:start}
-  .say>p{grid-column:1/6;font-size:1.375rem}
-  .say>div{grid-column:7/13;display:flex;align-items:center;gap:1.25rem}
-  .said:not(:empty){margin-top:0}
+  .say{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin:1.25rem 0 1.75rem;align-items:start}
+  .say>p{grid-column:4/9;font-size:1.375rem;max-width:none}
+  .say>div{grid-column:9/13;display:grid;justify-items:end}
+  .say .said{text-align:right}
+  .cta{min-height:4rem;padding:.75rem 2.25rem;font-size:1.375rem}
   .day .wrap{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);font-size:1.25rem;padding-block:.2rem}
   .day .h{grid-column:1/4}.day .t{grid-column:4/11}.day .u{grid-column:11/13;text-align:right}
   .hour{grid-column:1/4;grid-row:1/4}
   .in>h2,.in>.txt,.in>.big{grid-column:4/13}
   h2{margin-top:0}
-  .hour b{line-height:.92}
+  .hour b{line-height:.94}
   .txt{margin-top:1.75rem}
-  .band{padding-top:calc(var(--now) + 4rem)}
+  .band{padding:calc(var(--now) + 4rem) 0 calc(26svh + 2.5rem)}
   .b-fill{grid-column:7/13!important}
-  .in>h2.huge{font-size:min(18vw,40svh,21rem)}
   .night .in{grid-template-rows:auto auto auto auto 1fr auto;row-gap:0}
   .night .hour{grid-column:1/6;grid-row:1}
-  .night .in>h2{grid-column:1/6;grid-row:2;font-size:clamp(3rem,6.6vw,8rem);margin-top:2rem}
-  .night .in>.txt{grid-column:1/6;grid-row:3;margin-top:1.5rem}.night .go{grid-column:1/6;grid-row:4;margin-top:2rem}
-  .night .note{grid-column:1/13;grid-row:6;margin-top:3rem}
+  .hold{padding:calc(var(--now) + min(4rem,6svh)) 0 min(3rem,4svh)}
+  .night .hour b{font-size:min(1.1rem + 7.2vw,18svh,10rem)}
+  .night .in>h2{grid-column:1/6;grid-row:2;font-size:min(6.4vw,14svh,8rem);margin-top:min(2rem,3svh)}
+  .night .in>.txt{grid-column:1/6;grid-row:3;margin-top:min(1.5rem,2.5svh)}.night .go{grid-column:1/6;grid-row:4;margin-top:min(2rem,3svh)}
+  .night .note{grid-column:1/13;grid-row:6;margin-top:min(3rem,4svh)}
   .sum{grid-column:6/13;grid-row:1/6;align-content:center;gap:min(1.1vw,1rem)}
-  .sum li{height:min(7.4vw,12.5svh,9rem)}
+  .sum li{height:min(7.6vw,13svh,9.5rem)}
 }
 /* a small phone with the browser's bars showing: the button stays on the first screen */
 @media (max-width:36rem) and (max-height:37rem){
@@ -197,13 +210,16 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 }
 /* phones on their side and other low windows */
 @media (min-width:36rem) and (max-height:30rem){
-  .hero{padding-top:calc(161px*var(--k) + .5rem)}
+  .hero{padding-top:calc(161px*var(--k) + .25rem)}
   .brand{position:absolute;top:calc(var(--now) + .75rem);margin:0}
-  h1 span{display:inline}
+  h1 span,h1 span span{display:inline}
   h1{font-size:min(4.6vw + .5rem,13svh + .5rem);margin-top:0}
+  .say{grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;margin:.6rem 0 1rem}
+  .say>div{display:grid;justify-items:end;grid-column:auto}.say>p{grid-column:auto;font-size:1.0625rem;max-width:44ch}.say .said{text-align:right}
 }
 @media (prefers-reduced-motion:no-preference){
-  .day .c{animation:unroll .8s var(--out) calc(.25s + var(--i)*.055s*(6 - var(--i)*.5)) both}
+  .day .c{animation:unroll .7s var(--out) calc(.2s + var(--i)*.03s*(6 - var(--i)*.5)) both}
+  .day .w .wrap{animation:show .2s .75s both}
   @keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   .open.first .isle{animation:drop .6s var(--pop) .15s both}
   @keyframes drop{from{width:200em;height:37em;border-radius:18.5em}}
@@ -213,6 +229,7 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
 }
+@media (forced-colors:active){.isle,.cta,.tick,.b-start .p,.b-fill .p,.b-split .p,.b-open .p{border:2px solid}}
 </style>
 </head>
 <body>
@@ -220,13 +237,13 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 <g id="tk"><path d="M7.2 12.6l3.2 3.2 6.6-7.2"/></g></defs></svg>
 
 <header class="top open first" id="top">
-  <div class="strip"></div><div class="gulp"></div><div class="fly"></div>
+  <div class="strip"></div><div class="grab"></div><div class="gulp"></div><div class="fly"></div>
   <div class="status" aria-hidden="true"><span id="clock">09:00</span>
     <svg viewBox="0 0 56 14" id="cell"><rect x="0" y="8.5" width="3" height="5" rx=".8"/><rect x="4.6" y="6" width="3" height="7.5" rx=".8"/><rect x="9.2" y="3.3" width="3" height="10.2" rx=".8"/><rect x="13.8" y=".5" width="3" height="13" rx=".8"/><path fill-rule="evenodd" d="M27.5 1a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V5a4 4 0 0 0-4-4zm0 1.3h20A2.7 2.7 0 0 1 50.2 5v4a2.7 2.7 0 0 1-2.7 2.7h-20A2.7 2.7 0 0 1 24.8 9V5a2.7 2.7 0 0 1 2.7-2.7z"/><rect x="26" y="3.5" width="19" height="7" rx="1.8"/><path d="M52.7 5v4a2.2 2.2 0 0 0 0-4z"/></svg></div>
-  <div class="dot" aria-hidden="true"><svg class="s live" viewBox="0 0 24 24"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg></div>
+  <div class="dot" aria-hidden="true"><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg></div>
   <div class="isle" role="group" aria-label="Sakta in the Dynamic Island, with a sample list">
     <button class="hit" type="button" aria-expanded="true" aria-controls="card"><span class="vh" id="hitname">Today’s list</span></button>
-    <svg class="s live" id="mark" viewBox="0 0 24 24" aria-hidden="true" style="pointer-events:none"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg>
+    <svg class="s live" id="mark" viewBox="0 0 24 24" aria-hidden="true" style="pointer-events:none"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg>
     <span class="n live" aria-hidden="true" style="pointer-events:none">0/5</span>
     <div class="timer" aria-hidden="true" style="pointer-events:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13V8.500M9.5 2h5"/></svg><i>4:00</i></div>
     <div class="card" id="card"><div><b class="now">Call the printer</b><span class="after">Until 10:00, then Write the talk</span></div>
@@ -238,10 +255,10 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 <main>
 <section class="hero">
   <div class="wrap">
-    <p class="brand"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg>Sakta</p>
+    <p class="brand"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg>Sakta</p>
     <h1><span>The to-do list </span><span>that stays <span>on top.</span></span></h1>
     <div class="say">
-      <p>Sakta keeps today’s list in your iPhone’s Dynamic Island. Whatever app you’re in, the next task is one touch away.</p>
+      <p>For anyone who plans the day as a short list, then loses it behind other apps. Sakta keeps it in your iPhone’s Dynamic Island.</p>
       <div><button class="cta" type="button">Join the waitlist</button><p class="said" role="status"></p></div>
     </div>
   </div>
@@ -258,17 +275,17 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 <section class="band" style="--c:var(--c1);--next:var(--c2)" data-from="9" data-to="10"><div class="field"></div>
   <div class="wrap in">
     <p class="hour"><b>09</b><span>Call the printer</span></p>
-    <h2>Start it once.</h2>
+    <h2 class="o">Start it once.</h2>
     <p class="txt">Write down today and press Start. The list moves into the Dynamic Island, and the app can stay closed.</p>
-    <div class="big b-start" aria-hidden="true"><div class="p"><svg class="s" viewBox="0 0 24 24"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg><span class="n">0/5</span></div></div>
+    <div class="big b-start" aria-hidden="true"><div class="sheet"><p>Today</p><ul><li style="--c:var(--c1)">Call the printer</li><li style="--c:var(--c2)">Write the talk</li><li style="--c:var(--c3)">Send the invoice</li><li style="--c:var(--c4)">Finish the poster</li><li style="--c:var(--c5)">Plan tomorrow</li></ul></div><div class="p"><b>Start</b><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg><span class="n live">0/5</span></div></div>
   </div></section>
 
 <section class="band" style="--c:var(--c2);--next:var(--c3)" data-from="10" data-to="13"><div class="field"></div>
   <div class="wrap in">
     <p class="hour"><b>10</b><span>Write the talk</span></p>
     <h2>Keep working.</h2>
-    <p class="txt">Mail, maps, music: the list sits above all of them. Every finished task lights one bar of the S.</p>
-    <div class="big b-fill" aria-hidden="true"><div class="p"><svg class="s l1 l2 l3" id="fill" viewBox="0 0 24 24"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg></div></div>
+    <p class="txt">Mail, maps, music: the list sits above all of them, and one bar of the S fills with every task.</p>
+    <div class="big b-fill" aria-hidden="true"><div class="p"><svg class="s live" id="fill" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg></div></div>
   </div></section>
 
 <section class="band" style="--c:var(--c3);--next:var(--c4)" data-from="13" data-to="14"><div class="field"></div>
@@ -276,7 +293,7 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
     <p class="hour"><b>13</b><span>Send the invoice</span></p>
     <h2>It makes room.</h2>
     <p class="txt">When a timer needs the island, Sakta becomes the small dot beside it. When the tea is ready, it comes back.</p>
-    <div class="big b-split" aria-hidden="true"><div class="p"><div class="was"><svg class="s l1 l2" viewBox="0 0 24 24"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg><span class="n">2/5</span></div><div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13V8.5M9.5 2h5"/></svg><i>4:00</i></div><div class="q"><svg class="s l1 l2" viewBox="0 0 24 24"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg></div></div></div>
+    <div class="big b-split" aria-hidden="true"><div class="p"><div class="was"><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg><span class="n live">2/5</span></div><div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13V8.5M9.5 2h5"/></svg><i>4:00</i></div><div class="q"><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg></div></div></div>
   </div></section>
 
 <section class="band" style="--c:var(--c4);--next:var(--c5)" data-from="14" data-to="16"><div class="field"></div>
@@ -284,32 +301,32 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
     <p class="hour"><b>14</b><span>Finish the poster</span></p>
     <h2>Hold. Tick. Done.</h2>
     <p class="txt">Touch and hold the island to open it. There is your task, the one after it, and one button. This one works too.</p>
-    <div class="big b-open"><div class="p"><svg class="s live" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" width="15" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9" height="3.6" rx="1.8"/><rect x="6" y="10.2" width="12" height="3.6" rx="1.8"/><rect x="13" y="15.3" width="9" height="3.6" rx="1.8"/><rect x="3" y="20.4" width="15" height="3.6" rx="1.8"/></svg><span class="n live" aria-hidden="true">3/5</span>
+    <div class="big b-open"><div class="p"><svg class="s live" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg><span class="n live" aria-hidden="true">3/5</span>
       <div class="card"><div><b class="now">Finish the poster</b><span class="after">Until 16:00, then Plan tomorrow</span></div><button class="tick" type="button" aria-label="Tick off Finish the poster"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tk"/></svg></button></div></div></div>
   </div></section>
 
 <section class="band w" style="--c:var(--c5);--next:var(--ink)" data-from="16" data-to="17"><div class="field"></div>
   <div class="wrap in">
     <p class="hour"><b>16</b><span>Plan tomorrow</span></p>
-    <h2 class="huge">No red badges.</h2>
-    <p class="txt">Running late? Nothing shouts, nothing counts up. <i lang="sv" style="font-style:normal;font-weight:600">Sakta</i> is Swedish for slowly.</p>
+    <h2>No red badges.</h2>
+    <p class="txt">Running late? Nothing shouts and nothing turns red. <i lang="sv" style="font-style:normal;font-weight:600">Sakta</i> is Swedish for slowly.</p>
   </div></section>
 
-<section class="night">
+<section class="night"><div class="hold">
   <div class="wrap in">
     <p class="hour"><b>17</b><span>Home</span></p>
-    <h2>At five, it’s gone.</h2>
+    <h2 class="a">At five, it’s gone.</h2>
     <ul class="sum" aria-label="The sample day, done">
-      <li style="--c:var(--c1)"><span>Call the printer</span><i>10:00</i></li>
-      <li style="--c:var(--c2)"><span>Write the talk</span><i>12:00</i></li>
-      <li style="--c:var(--c3)"><span>Send the invoice</span><i>14:00</i></li>
-      <li style="--c:var(--c4)"><span>Finish the poster</span><i>16:00</i></li>
-      <li style="--c:var(--c5)"><span>Plan tomorrow</span><i>17:00</i></li>
+      <li style="--c:var(--c1)"><span>Call the printer</span></li>
+      <li style="--c:var(--c2)"><span>Write the talk</span></li>
+      <li style="--c:var(--c3)"><span>Send the invoice</span></li>
+      <li style="--c:var(--c4)"><span>Finish the poster</span></li>
+      <li style="--c:var(--c5)"><span>Plan tomorrow</span></li>
     </ul>
     <p class="txt">A list lasts one working day, eight hours at most. Then the island is only an island again.</p>
     <div class="go"><button class="cta" type="button">Join the waitlist</button><p class="said" role="status"></p></div>
     <p class="note">Sakta is made up, and so are the tasks. This page tests a way of designing, and the waitlist button sends nothing.</p>
-  </div>
+  </div></div>
 </section>
 </main>
 
@@ -318,39 +335,47 @@ h2.huge{font-size:min(20.5vw + .25rem,17rem);line-height:.86;letter-spacing:-.06
 /* Two things drive the page: how far down the day you are, and what you have ticked.
    Everything is worked out again on every frame from where things are now, so resizing cannot leave it stuck. */
 {
+document.documentElement.classList.add('js');
 const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const TASKS=[['Call the printer','10:00'],['Write the talk','12:00'],['Send the invoice','14:00'],['Finish the poster','16:00'],['Plan tomorrow','17:00']];
 const COL=['#F9B4C4','#FFD02E','#FF6B2C','#86BEF5','#2D4FE3'], PAPER='#fff', INK='#000';
 const top_=$('#top'), strip=$('.strip'), gulp=$('.gulp'), fly=$('.fly'), status=$('.status'), clock=$('#clock'), isle=$('.isle'), hit=$('.hit'),
   mark=$('#mark'), bands=$$('.band'), fields=$$('.field'), night=$('.night'), sum=$$('.sum li'), live=$('#live'), timers=$$('.timer i'),
-  start=$('.b-start .p'), fill=$('#fill'), split=$('.b-split .q'), openBig=$('.b-open .p'), was=$('.was'), row=$$('.day li[data-t]');
-const BAR=[[6,0,15],[2,5.1,9],[6,10.2,12],[13,15.3,9],[3,20.4,15]];   // the S, in its 24 by 24 box
+  start=$('.b-start .p'), fill=$('#fill'), split=$('.b-split .q'), openBig=$('.b-open .p'), was=$('.was'), sheet=$('.sheet'), hold=$('.hold'), words=$$('.night .hour,.night h2'), row=$$('.day li[data-t]');
+const BAR=[[4.4,0,17.6],[2,5.1,9.6],[3.6,10.2,16.8],[12.4,15.3,9.6],[2,20.4,17.6]];   // the S, in its 24 by 24 box
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 /* ---- the list ---- */
 const ticked=new Set(); let passed=0, shown='';
 const isDone=i=>ticked.has(i)||i<passed;
+/* every S on the page is lit from here: finished tasks in full, the one you are on as far as you have come */
+const NS='http://www.w3.org/2000/svg', lit=$$('.s.live').map(s=>BAR.map(([x,y],i)=>{const b=document.createElementNS(NS,'rect'); b.setAttribute('x',x); b.setAttribute('y',y); b.setAttribute('height',3.6); b.setAttribute('rx',1.8); b.style.fill=COL[i]; s.append(b); return b}));
+let amounts=[]; 
+function light(z,part){
+  TASKS.forEach((_,i)=>{const v=isDone(i)?1:i===z&&part>.03?part:0; if(amounts[i]===v) return; amounts[i]=v;
+    lit.forEach(m=>m[i].setAttribute('width',v?Math.max(3.6,BAR[i][2]*v).toFixed(2):0))});
+}
 function paint(){
   const n=TASKS.filter((_,i)=>isDone(i)).length, i=TASKS.findIndex((_,j)=>!isDone(j)), key=n+':'+i+':'+[...ticked].join();
   if(key===shown) return; shown=key;
-  $$('.s.live').forEach(s=>TASKS.forEach((_,j)=>s.classList.toggle('l'+(j+1),isDone(j))));
   $$('.n.live').forEach(e=>e.textContent=n+'/5');
   row.forEach((li,j)=>li.classList.toggle('done',ticked.has(j)));
+  $('#hitname').textContent='Today’s list, '+n+' of 5 done';
   const after=TASKS.findIndex((_,j)=>j>i&&!isDone(j));
   $$('.card').forEach(c=>{
     $('.now',c).textContent=i<0?'All five done':TASKS[i][0];
-    $('.after',c).textContent=i<0?'Press to start the day again':'Until '+TASKS[i][1]+(after<0?', then home':', then '+TASKS[after][0]);
-    const b=$('.tick',c); b.setAttribute('aria-label',i<0?'Start the sample day again':'Tick off '+TASKS[i][0]);
+    $('.after',c).textContent=i<0?'Press to put them back':'Until '+TASKS[i][1]+(after<0?', then home':', then '+TASKS[after][0]);
+    const b=$('.tick',c); b.setAttribute('aria-label',i<0?'Put the ticked tasks back':'Tick off '+TASKS[i][0]);
     b.style.setProperty('--t',i<0?PAPER:COL[i]); b.classList.toggle('dusk',i===4);
     $('svg',b).innerHTML=i<0?'<path d="M17.5 9.200A6.2 6.2 0 1 0 18.2 13M17.8 5.500v4h-4"/>':'<use href="#tk"/>';
   });
 }
 function tick(){
   const i=TASKS.findIndex((_,j)=>!isDone(j));
-  if(i<0){ticked.clear(); paint(); live.textContent='The sample day starts again.'; return}
+  if(i<0){ticked.clear(); paint(); ask(); live.textContent=TASKS.filter((_,j)=>isDone(j)).length+' of 5 done.'; return}
   if(window.gsap&&!calm.matches) flyUp(i);
-  ticked.add(i); paint();
+  ticked.add(i); paint(); ask();
   if(!calm.matches) $$('.card>div').forEach(d=>d.animate([{translate:'0 14px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'}));
   live.textContent=TASKS[i][0]+' done. '+TASKS.filter((_,j)=>isDone(j)).length+' of 5.';
 }
@@ -384,7 +409,14 @@ function state(){
     hit.setAttribute('aria-expanded',s==='open');
   }
 }
-hit.addEventListener('click',()=>{const s=chosen||wanted; top_.classList.remove('first'); chosen=s==='open'?'compact':'open'; state()});
+const toggle=()=>{if(isle.inert) return; const s=chosen||wanted; top_.classList.remove('first'); chosen=s==='open'?'compact':'open'; state()};
+/* a press, or a touch held for 0.4 s as on the phone itself */
+let holding=0, held=false;
+hit.addEventListener('pointerdown',()=>{held=false; clearTimeout(holding); if((chosen||wanted)!=='open') holding=setTimeout(()=>{held=true; toggle()},400)});
+['pointerup','pointercancel','pointerleave'].forEach(n=>hit.addEventListener(n,()=>clearTimeout(holding)));
+hit.addEventListener('contextmenu',e=>e.preventDefault());
+hit.addEventListener('click',()=>{if(held){held=false; return} toggle()});
+$('.grab').addEventListener('click',toggle); $('.dot').addEventListener('click',toggle);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')&&isle.contains(document.activeElement)){chosen='compact'; state(); hit.focus({preventScroll:true})}});
 
 /* ---- the day, by scrolling ---- */
@@ -394,7 +426,7 @@ function measure(){
   vw=document.documentElement.clientWidth; vh=innerHeight; now=strip.offsetHeight; k=now/48;
   at=bands.map(b=>abs(b).y); ht=bands.map(b=>b.offsetHeight); nightAt=abs(night).y; end=document.documentElement.scrollHeight-vh;
   pos={start:abs(start),fill:abs(fill.parentNode),split:abs(split.parentNode),open:abs(openBig)};
-  bars=sum.map(abs);
+  bars=sum.map(li=>({x:abs(li).x,y:abs(li).y-abs(hold).y,w:li.offsetWidth,h:li.offsetHeight}));
 }
 let atBar=0, wasPassed=0, last='';
 function frame(){
@@ -404,19 +436,19 @@ function frame(){
   /* what is over is over */
   passed=z<0?0:Math.min(5,z);
   if(passed>wasPassed&&moving) gape();
-  wasPassed=passed; paint();
+  wasPassed=passed; paint(); light(z,z>=0&&z<5?clamp((y+now-at[z])/ht[z]):0);
 
   /* clock */
   let h=9; if(z>=0&&z<5){const b=bands[z]; h=mix(+b.dataset.from,+b.dataset.to,clamp((y+now-at[z])/ht[z]))} else if(z===5) h=17;
   const m=Math.floor(h*60+.01), c=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); if(c!==last) clock.textContent=last=c;
 
   /* the strip behind the status bar, and the colour being swallowed */
-  const colour=i=>i<0?PAPER:i>4?INK:COL[i], reach=clamp(vh*.28,130,300);
+  const colour=i=>i<0?PAPER:i>4?INK:COL[i], reach=clamp(vh*(vw<896?.2:.26),110,280);
   let under=z, t=0;
   const nextAt=z<0?at[0]:z<4?at[z+1]:nightAt, left=nextAt-y-now;              // what is left of this colour, below the island
   if(moving&&z>=0&&z<5&&left<reach){t=1-left/reach; under=z+1}
   fields.forEach((f,i)=>f.style.visibility=i===z&&t>0?'hidden':'visible');
-  strip.style.background=colour(under);
+  strip.style.setProperty('--sc',colour(under)); top_.style.setProperty('--sc',colour(under)); strip.classList.toggle('bare',t>0||z<0);
   strip.style.clipPath=z<0&&left<0?`inset(0 0 ${-left}px 0)`:'none';
   gulp.style.visibility=t>0?'visible':'hidden';
   if(t>0){
@@ -430,12 +462,14 @@ function frame(){
   const w2=z===5?'off':z===2&&t<.6?'min':y<24?'open':'compact';
   if(z!==zone){zone=z; chosen=null}
   if(w2!==wanted){if(w2!=='open') top_.classList.remove('first'); wanted=w2; if(hero&&w2==='compact') chosen=null}
-  state();
+  state(); isle.inert=z===5;
 
   /* the large island: one shape, a different verb in each part of the day */
   const into=(p,a=.98,b=.42)=>moving?clamp((vh*a-(p.y-y))/(vh*(a-b))):1;
-  const g=ease(into(pos.start)); start.style.clipPath=g<1?`inset(0 calc(${1-g}*(100% - 37em)) 0 0 round 18.5em)`:'none';
-  const f=into(pos.fill,.85,.1); [1,2,3,4,5].forEach(i=>fill.classList.toggle('l'+i,moving?f>=i*.185:i<4));
+  const g=moving?ease(into(pos.start,.44,.12)):0, g2=clamp(g*1.8), g3=clamp(g*1.8-.8);
+  start.style.clipPath=`inset(${mix(6,0,g2)}em ${mix(9,0,g2)}em ${mix(6,0,g2)}em ${mix(135,0,g2)}em round 18.5em)`;
+  sheet.style.clipPath=`inset(calc(${g3}*(100% - 100cqw*.185)) 0 0 0 round calc(100cqw*.0925))`;
+  start.children[0].style.opacity=1-clamp(g2*2); start.children[1].style.opacity=start.children[2].style.opacity=clamp(g2*2-1);
   const q=ease(into(pos.split,.95,.55)); split.style.transform=q<1?`translateX(${(q-1)*45}em)`:'none';
   split.firstElementChild.style.opacity=split.previousElementSibling.style.opacity=clamp((q-.55)/.3); was.style.opacity=clamp(1-q/.5)*(q<1);
   const o=ease(into(pos.open,1,.5)); openBig.style.clipPath=o<1?`inset(0 ${(1-o)*46/2+0}% ${(1-o)*75}% ${(1-o)*46/2}% round 40em)`:'none';
@@ -443,14 +477,16 @@ function frame(){
   const left4=clamp(1-into(pos.split,.6,-.2)), sec=moving?Math.round(240*left4):240, tm=(sec/60|0)+':'+String(sec%60).padStart(2,'0'); timers.forEach(e=>{if(e.textContent!==tm) e.textContent=tm});
 
   /* night: the five bars leave the island and build the S */
-  const from=nightAt-vh*.45, to=Math.max(from+vh*.4,end-vh*.06), r=moving?clamp((y-from)/(Math.min(to,end)-from)):1;
+  const r=moving?clamp((y+now-nightAt-vh*.02)/(vh*.6)):1, top0=hold.getBoundingClientRect().top;
   const box=r<1?mark.getBoundingClientRect():null;
+  words.forEach(e=>e.style.opacity=r<1&&vw<896?clamp((r-.62)/.25):1);                 // on a phone the bars pass here first
   sum.forEach((li,i)=>{
-    if(r>=1){li.style.transform='none'; li.style.visibility='visible'; li.firstElementChild.style.opacity=li.lastElementChild.style.opacity=1; return}
-    const p=ease(clamp((r-i*.07)/.72)), n=bars[i], u=box.width/24, [bx,by,bw]=BAR[i];
+    const name=li.firstElementChild.style;
+    if(r>=1){li.style.transform='none'; li.style.visibility='visible'; name.opacity=1; return}
+    const p=ease(clamp((r-i*.06)/.76)), n=bars[i], u=box.width/24, [bx,by,bw]=BAR[i];
     li.style.visibility=r<=0?'hidden':'visible';
-    li.style.transform=`translate(${mix(box.left+bx*u-n.x,0,p)}px,${mix(box.top+by*u-(n.y-y),0,p)}px) scale(${mix(bw*u/n.w,1,p)},${mix(3.6*u/n.h,1,p)})`;
-    li.firstElementChild.style.opacity=li.lastElementChild.style.opacity=clamp((p-.85)/.15);
+    li.style.transform=`translate(${mix(box.left+bx*u-n.x,0,p)}px,${mix(box.top+by*u-(top0+n.y),0,p)}px) scale(${mix(bw*u/n.w,1,p)},${mix(3.6*u/n.h,1,p)})`;
+    name.opacity=clamp((p-.85)/.15);
   });
 }
 let due=false; const ask=()=>{if(!due){due=true; requestAnimationFrame(()=>{due=false; frame()})}};
