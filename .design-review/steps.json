@@ -1,0 +1,8 @@
+[{"wait":1600},{"shot":"hero"},{"click":".isle .tick"},{"wait":60},{"shot":"tick-a"},{"wait":120},{"shot":"tick-b"},{"wait":900},{"shot":"tick-c"},
+{"click":".hero .cta"},{"wait":300},{"shot":"cta"},{"press":"Tab"},{"shot":"focus"},
+{"scroll":".band","offset":0},{"wait":300},{"shot":"b1"},{"scroll":".band","offset":240},{"wait":200},{"shot":"b1-starting"},{"scroll":".band","offset":330},{"wait":200},{"shot":"b1-started"},
+{"scroll":".band:nth-of-type(3)","offset":-130},{"shot":"swallow"},{"scroll":".band:nth-of-type(3)","offset":20},{"wait":300},{"shot":"b2"},{"scroll":".band:nth-of-type(3)","offset":300},{"wait":300},{"shot":"b2-low"},
+{"scroll":".band:nth-of-type(4)","offset":20},{"wait":600},{"shot":"b3"},
+{"scroll":".band:nth-of-type(5)","offset":20},{"wait":600},{"shot":"b4"},{"click":".b-open .tick"},{"wait":700},{"shot":"b4-ticked"},{"click":".isle .hit"},{"wait":700},{"shot":"island-open-over-band"},
+{"scroll":".band:nth-of-type(6)","offset":0},{"wait":300},{"shot":"b5"},{"scroll":".night","offset":-110},{"shot":"swallow-last"},
+{"scroll":".night","offset":130},{"wait":100},{"shot":"night-a"},{"scroll":".night","offset":260},{"wait":100},{"shot":"night-b"},{"scroll":".night","offset":390},{"wait":200},{"shot":"night-c"},{"scroll":99999},{"wait":500},{"shot":"night-end"},{"click":".night .cta"},{"wait":400},{"shot":"night-cta"}]
