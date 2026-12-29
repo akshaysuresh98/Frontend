@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .status svg{transition:opacity .15s}
 
 /* the narrowest phones: the clock and the battery keep clear of the island */
-@media (max-width:23rem){.status{padding-inline:.6rem;font-size:14px}.status svg{width:1.45rem;height:auto}.status svg rect:nth-of-type(-n+4){display:none}}
+@media (max-width:23rem){.card b{font-size:19em}.status{padding-inline:.6rem;font-size:14px}.status svg{width:1.45rem;height:auto}.status svg rect:nth-of-type(-n+4){display:none}}
 
 /* ---- first screen ---- */
 .hero{--p:0;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(161px*var(--k) + 1rem)}
@@ -313,7 +313,7 @@ h2.a{margin-left:-.02em}h2.o{margin-left:-.045em}
     <p class="hour"><b>16</b><span>Plan tomorrow</span></p>
     <h2>No red badges.</h2>
     <p class="txt">Running late? Nothing shouts and nothing turns red. <i lang="sv" style="font-style:normal;font-weight:600">Sakta</i> is Swedish for slowly.</p>
-    <div class="big b-late" aria-hidden="true"><div class="p"><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg><span class="n">12 min over</span></div></div>
+    <div class="big b-late" aria-hidden="true"><div class="p"><svg class="s live" viewBox="0 0 24 24"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg><span class="n">12 min late</span></div></div>
   </div></section>
 
 <section class="night"><div class="hold">
@@ -463,7 +463,7 @@ function frame(){
   status.classList.toggle('inv',under>=4);
 
   /* what the island is showing */
-  const w2=z===5?'off':z===2&&t<.6?'min':y<24?'open':'compact';
+  const w2=z===5?'off':z===2&&t<.6?'min':y<(vh<480?6:24)?'open':'compact';
   if(z!==zone){zone=z; chosen=null}
   if(w2!==wanted){if(w2!=='open') top_.classList.remove('first'); wanted=w2; if(hero&&w2==='compact') chosen=null}
   state(); isle.inert=z===5;
