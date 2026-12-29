@@ -4,7 +4,7 @@
   "browser": "installed Google Chrome",
   "scheme": "light",
   "reducedMotion": true,
-  "takenAt": "2026-12-29T03:27:38.676Z",
+  "takenAt": "2026-12-29T03:29:17.359Z",
   "widths": {
     "390": {
       "viewport": {
@@ -12,8 +12,8 @@
         "height": 844
       },
       "horizontalOverflow": false,
-      "pageHeight": 6237,
-      "screens": 7.4,
+      "pageHeight": 5775,
+      "screens": 6.8,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -25,7 +25,8 @@
         22,
         48,
         52,
-        64
+        64,
+        84
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -64,7 +65,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,
@@ -76,8 +77,8 @@
         "height": 1024
       },
       "horizontalOverflow": false,
-      "pageHeight": 7523,
-      "screens": 7.3,
+      "pageHeight": 7017,
+      "screens": 6.9,
       "smallestTextPx": 1,
       "distinctFontSizes": [
         1,
@@ -90,7 +91,8 @@
         29,
         43,
         81,
-        85
+        85,
+        161
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -129,7 +131,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 9,
+      "scrollStops": 8,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,
@@ -141,8 +143,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 6982,
-      "screens": 7.8,
+      "pageHeight": 6897,
+      "screens": 7.7,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -154,8 +156,10 @@
         22,
         28,
         42,
+        68,
         99,
-        108
+        108,
+        184
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -206,8 +210,8 @@
         "height": 900
       },
       "horizontalOverflow": false,
-      "pageHeight": 7558,
-      "screens": 8.4,
+      "pageHeight": 7253,
+      "screens": 8.1,
       "smallestTextPx": 1.25,
       "distinctFontSizes": [
         1,
@@ -221,8 +225,10 @@
         28,
         41,
         60,
+        95,
         133,
-        151
+        151,
+        259
       ],
       "fontsNotLoaded": [],
       "lowContrastText": [
@@ -256,7 +262,7 @@
       "title": "Sakta, a to-do list on top",
       "firstHeadingInFirstScreen": true,
       "firstActionInFirstScreen": true,
-      "scrollStops": 10,
+      "scrollStops": 9,
       "consoleErrors": [],
       "failedRequests": [],
       "movesWithReducedMotion": false,

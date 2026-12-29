@@ -1,12 +1,12 @@
 render: using playwright-core with installed Google Chrome
-390px: 7.4 screens tall. text at 1px; 10 font sizes; 4 low-contrast text blocks
-768px: 7.3 screens tall. text at 1px; 11 font sizes; 4 low-contrast text blocks
-1024px: 7.8 screens tall. text at 1.25px; 11 font sizes; 4 low-contrast text blocks
-1440px: 8.4 screens tall. text at 1.25px; 13 font sizes; 3 low-contrast text blocks
+390px: 6.8 screens tall. text at 1px; 11 font sizes; 4 low-contrast text blocks
+768px: 6.9 screens tall. text at 1px; 12 font sizes; 4 low-contrast text blocks
+1024px: 7.7 screens tall. text at 1.25px; 13 font sizes; 4 low-contrast text blocks
+1440px: 8.1 screens tall. text at 1.25px; 15 font sizes; 3 low-contrast text blocks
 Screenshots and report.json in /home/runner/work/Frontend/Frontend/.design-review/shots. Now look at every screenshot before judging.
 render: using playwright-core with installed Google Chrome
-390px: 7.4 screens tall. text at 1px; 4 low-contrast text blocks; 8 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+390px: 6.8 screens tall. text at 1px; 4 low-contrast text blocks; 8 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
 390px steps: 58 of 58 ran, 22 pictures (390-motion-step-*.png).
-1440px: 8.4 screens tall. text at 1.25px; 10 font sizes; 3 low-contrast text blocks; 8 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
+1440px: 8.1 screens tall. text at 1.25px; 12 font sizes; 3 low-contrast text blocks; 8 text blocks still invisible after scrolling (a reveal that never ran, or a closed panel): "Call the printer"
 1440px steps: 58 of 58 ran, 22 pictures (1440-motion-step-*.png).
 Screenshots and report-motion.json in /home/runner/work/Frontend/Frontend/.design-review/shots. Now look at every screenshot before judging.
