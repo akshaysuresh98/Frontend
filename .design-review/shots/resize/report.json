@@ -1,0 +1,504 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/index.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": true,
+  "takenAt": "2026-12-29T03:36:03.329Z",
+  "widths": {
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7253,
+      "screens": 8.1,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        24,
+        25,
+        28,
+        41,
+        60,
+        95,
+        133,
+        151,
+        259
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [],
+      "textStillHiddenCount": 0,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "movesWithReducedMotion": false,
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "resize": [
+              390,
+              844
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "open-wide-to-phone"
+          },
+          "ok": true,
+          "file": "1440-step-01-open-wide-to-phone.png"
+        },
+        {
+          "step": {
+            "resize": [
+              820,
+              1180
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "open-phone-to-tablet"
+          },
+          "ok": true,
+          "file": "1440-step-02-open-phone-to-tablet.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1440,
+              900
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "open-back-to-wide"
+          },
+          "ok": true,
+          "file": "1440-step-03-open-back-to-wide.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -110
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "mid-swallow-wide"
+          },
+          "ok": true,
+          "file": "1440-step-04-mid-swallow-wide.png"
+        },
+        {
+          "step": {
+            "resize": [
+              390,
+              844
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "mid-swallow-now-phone"
+          },
+          "ok": true,
+          "file": "1440-step-05-mid-swallow-now-phone.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": -100
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "phone-next-swallow"
+          },
+          "ok": true,
+          "file": "1440-step-06-phone-next-swallow.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1440,
+              900
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "back-to-wide"
+          },
+          "ok": true,
+          "file": "1440-step-07-back-to-wide.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 300
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "wide-b4"
+          },
+          "ok": true,
+          "file": "1440-step-08-wide-b4.png"
+        },
+        {
+          "step": {
+            "click": ".isle .hit"
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "open-over-b4"
+          },
+          "ok": true,
+          "file": "1440-step-09-open-over-b4.png"
+        },
+        {
+          "step": {
+            "resize": [
+              600,
+              900
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "open-over-b4-600"
+          },
+          "ok": true,
+          "file": "1440-step-10-open-over-b4-600.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-600"
+          },
+          "ok": true,
+          "file": "1440-step-11-night-600.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1280,
+              720
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night-1280"
+          },
+          "ok": true,
+          "file": "1440-step-12-night-1280.png"
+        },
+        {
+          "step": {
+            "resize": [
+              375,
+              553
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "scroll": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 700
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "short-phone"
+          },
+          "ok": true,
+          "file": "1440-step-13-short-phone.png"
+        },
+        {
+          "step": {
+            "resize": [
+              390,
+              664
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "phone-with-bars"
+          },
+          "ok": true,
+          "file": "1440-step-14-phone-with-bars.png"
+        },
+        {
+          "step": {
+            "resize": [
+              844,
+              390
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "phone-sideways"
+          },
+          "ok": true,
+          "file": "1440-step-15-phone-sideways.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "sideways-b4"
+          },
+          "ok": true,
+          "file": "1440-step-16-sideways-b4.png"
+        },
+        {
+          "step": {
+            "resize": [
+              1366,
+              650
+            ]
+          },
+          "ok": true,
+          "overflow": false
+        },
+        {
+          "step": {
+            "scroll": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "laptop-hero"
+          },
+          "ok": true,
+          "file": "1440-step-17-laptop-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "laptop-b3"
+          },
+          "ok": true,
+          "file": "1440-step-18-laptop-b3.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "laptop-night"
+          },
+          "ok": true,
+          "file": "1440-step-19-laptop-night.png"
+        }
+      ]
+    }
+  }
+}

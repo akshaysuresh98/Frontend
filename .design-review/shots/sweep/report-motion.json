@@ -1,0 +1,2421 @@
+{
+  "url": "file:///home/runner/work/Frontend/Frontend/.design-review/page/index.html",
+  "library": "playwright-core",
+  "browser": "installed Google Chrome",
+  "scheme": "light",
+  "reducedMotion": false,
+  "takenAt": "2026-12-29T03:32:16.967Z",
+  "widths": {
+    "320": {
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6006,
+      "screens": 6.7,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        44,
+        48,
+        64,
+        70
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "320-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "320-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "320-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "320-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "320-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "320-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "320-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "320-motion-step-08-night.png"
+        }
+      ]
+    },
+    "375": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 5707,
+      "screens": 7,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        48,
+        51,
+        64,
+        81
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "375-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "375-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "375-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "375-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "375-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "375-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "375-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "375-motion-step-08-night.png"
+        }
+      ]
+    },
+    "414": {
+      "viewport": {
+        "width": 414,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 5864,
+      "screens": 6.5,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        48,
+        55,
+        64,
+        89
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 18.098
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "414-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "414-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "414-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "414-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "414-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "414-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "414-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "414-motion-step-08-night.png"
+        }
+      ]
+    },
+    "600": {
+      "viewport": {
+        "width": 600,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6200,
+      "screens": 6.9,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        19,
+        22,
+        63,
+        64,
+        76,
+        127
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 19.4
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "600-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "600-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "600-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "600-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "600-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "600-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "600-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "600-motion-step-08-night.png"
+        }
+      ]
+    },
+    "768": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7017,
+      "screens": 6.9,
+      "smallestTextPx": 1,
+      "distinctFontSizes": [
+        1,
+        15,
+        16,
+        18,
+        21,
+        22,
+        81,
+        85,
+        161
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 18
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 20.576
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 8,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "768-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "768-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "768-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "768-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "768-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "768-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "768-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "768-motion-step-08-night.png"
+        }
+      ]
+    },
+    "900": {
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6840,
+      "screens": 7.6,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        28,
+        59,
+        89,
+        95,
+        162
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 21.5
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "900-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "900-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "900-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "900-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "900-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "900-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "900-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "900-motion-step-08-night.png"
+        }
+      ]
+    },
+    "1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6897,
+      "screens": 7.7,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        28,
+        68,
+        99,
+        108,
+        184
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 22.368
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1024-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1024-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1024-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1024-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1024-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1024-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1024-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "1024-motion-step-08-night.png"
+        }
+      ]
+    },
+    "1180": {
+      "viewport": {
+        "width": 1180,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 6984,
+      "screens": 7.8,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        28,
+        78,
+        112,
+        124,
+        212
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        },
+        {
+          "text": "Touch and hold the island to open it. There is your task, th",
+          "ratio": 3.34,
+          "size": 23.46
+        }
+      ],
+      "lowContrastCount": 4,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1180-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1180-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1180-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1180-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1180-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1180-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1180-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "1180-motion-step-08-night.png"
+        }
+      ]
+    },
+    "1280": {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7079,
+      "screens": 7.9,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        24,
+        28,
+        84,
+        120,
+        134,
+        230
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1280-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1280-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1280-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1280-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1280-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1280-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1280-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "1280-motion-step-08-night.png"
+        }
+      ]
+    },
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7253,
+      "screens": 8.1,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        25,
+        28,
+        95,
+        133,
+        151,
+        259
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 9,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1440-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1440-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1440-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1440-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1440-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1440-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1440-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "1440-motion-step-08-night.png"
+        }
+      ]
+    },
+    "1920": {
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "pageHeight": 7657,
+      "screens": 8.5,
+      "smallestTextPx": 1.25,
+      "distinctFontSizes": [
+        1,
+        16,
+        18,
+        19,
+        20,
+        22,
+        26,
+        28,
+        127,
+        156,
+        184,
+        336
+      ],
+      "fontsNotLoaded": [],
+      "lowContrastText": [
+        {
+          "text": "16",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Plan tomorrow",
+          "ratio": 1,
+          "size": 20
+        },
+        {
+          "text": "Finish the poster",
+          "ratio": 3.34,
+          "size": 18
+        }
+      ],
+      "lowContrastCount": 3,
+      "textOverImageOrGradient": [],
+      "textStillHidden": [
+        "Call the printer",
+        "10:00",
+        "Write the talk",
+        "Send the invoice",
+        "14:00",
+        "Finish the poster",
+        "Plan tomorrow",
+        "17:00"
+      ],
+      "textStillHiddenCount": 8,
+      "allCapsTextBlocks": 0,
+      "smallTargets": [],
+      "unsizedImages": 0,
+      "brokenImages": [],
+      "imagesNotLoaded": 0,
+      "canvases": 0,
+      "webgl2": true,
+      "title": "Sakta, a to-do list on top",
+      "firstHeadingInFirstScreen": true,
+      "firstActionInFirstScreen": true,
+      "scrollStops": 10,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "pinnedSections": 0,
+      "steps": [
+        {
+          "step": {
+            "wait": 2200
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "hero"
+          },
+          "ok": true,
+          "file": "1920-motion-step-01-hero.png"
+        },
+        {
+          "step": {
+            "scroll": ".band",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b1"
+          },
+          "ok": true,
+          "file": "1920-motion-step-02-b1.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": -120
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "swallow"
+          },
+          "ok": true,
+          "file": "1920-motion-step-03-swallow.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(3)",
+            "offset": 40
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b2"
+          },
+          "ok": true,
+          "file": "1920-motion-step-04-b2.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(4)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b3"
+          },
+          "ok": true,
+          "file": "1920-motion-step-05-b3.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(5)",
+            "offset": 60
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 500
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b4"
+          },
+          "ok": true,
+          "file": "1920-motion-step-06-b4.png"
+        },
+        {
+          "step": {
+            "scroll": ".band:nth-of-type(6)",
+            "offset": 0
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 400
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "b5"
+          },
+          "ok": true,
+          "file": "1920-motion-step-07-b5.png"
+        },
+        {
+          "step": {
+            "scroll": 99999
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "wait": 600
+          },
+          "ok": true
+        },
+        {
+          "step": {
+            "shot": "night"
+          },
+          "ok": true,
+          "file": "1920-motion-step-08-night.png"
+        }
+      ]
+    }
+  }
+}
