@@ -158,7 +158,7 @@ h2.a{margin-left:-.02em}h2.o{margin-left:-.045em}
 /* ---- night: the ground is as black as the island ---- */
 .night{position:relative;background:var(--ink);color:var(--paper)}
 .hold{min-height:100svh;padding:calc(var(--now) + 3rem) 0 3rem}
-@media (prefers-reduced-motion:no-preference){.js .night{padding-bottom:70svh}.js .hold{position:sticky;top:0}}
+@media (prefers-reduced-motion:no-preference){.js .night::after{content:"";display:block;height:70svh}.js .hold{position:sticky;top:0}}
 .night .in{row-gap:2.5rem}
 .night h2,.night .hour,.night .txt,.night .go{position:relative;z-index:1}
 .night .txt{margin-top:0}
@@ -436,7 +436,7 @@ function frame(){
   /* what is over is over */
   passed=z<0?0:Math.min(5,z);
   if(passed>wasPassed&&moving) gape();
-  wasPassed=passed; paint(); light(z,z>=0&&z<5?clamp((y+now-at[z])/ht[z]):0);
+  wasPassed=passed; paint(); light(z,z>=0&&z<5?Math.min(.88,clamp((y+now-at[z])/ht[z])*1.9):0);   // full only when it is done
 
   /* clock */
   let h=9; if(z>=0&&z<5){const b=bands[z]; h=mix(+b.dataset.from,+b.dataset.to,clamp((y+now-at[z])/ht[z]))} else if(z===5) h=17;
@@ -466,7 +466,7 @@ function frame(){
 
   /* the large island: one shape, a different verb in each part of the day */
   const into=(p,a=.98,b=.42)=>moving?clamp((vh*a-(p.y-y))/(vh*(a-b))):1;
-  const g=moving?ease(into(pos.start,.44,.12)):0, g2=clamp(g*1.8), g3=clamp(g*1.8-.8);
+  const g=moving?ease(into(pos.start,.74,.3)):0, g2=clamp(g*1.8), g3=clamp(g*1.8-.8);
   start.style.clipPath=`inset(${mix(6,0,g2)}em ${mix(9,0,g2)}em ${mix(6,0,g2)}em ${mix(135,0,g2)}em round 18.5em)`;
   sheet.style.clipPath=`inset(calc(${g3}*(100% - 100cqw*.185)) 0 0 0 round calc(100cqw*.0925))`;
   start.children[0].style.opacity=1-clamp(g2*2); start.children[1].style.opacity=start.children[2].style.opacity=clamp(g2*2-1);
