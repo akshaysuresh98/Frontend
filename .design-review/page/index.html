@@ -176,7 +176,7 @@ h2.a{margin-left:-.02em}h2.o{margin-left:-.045em}
 @media (min-width:56rem){
   .hero{padding-top:calc(161px*var(--k) + 1.5rem)}
   .brand{position:absolute;top:calc(var(--now) + 1.25rem);font-size:1.75rem}.brand .s{width:1.9rem;height:1.9rem}
-  h1{font-size:min(1rem + 9.2vw,1rem + 14.2svh,12rem);line-height:.94;margin-top:0}
+  h1{font-size:min(1rem + 8.7vw,1rem + 13.4svh,12rem);line-height:.94;margin-top:0}
   h1 span span{display:inline}
   .say{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin:1.25rem 0 1.75rem;align-items:start}
   .say>p{grid-column:4/9;font-size:1.375rem;max-width:none}
@@ -258,7 +258,7 @@ h2.a{margin-left:-.02em}h2.o{margin-left:-.045em}
     <p class="brand"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" width="17.6" height="3.6" rx="1.8"/><rect x="2" y="5.1" width="9.6" height="3.6" rx="1.8"/><rect x="3.6" y="10.2" width="16.8" height="3.6" rx="1.8"/><rect x="12.4" y="15.3" width="9.6" height="3.6" rx="1.8"/><rect x="2" y="20.4" width="17.6" height="3.6" rx="1.8"/></svg>Sakta</p>
     <h1><span>The to-do list </span><span>that stays <span>on top.</span></span></h1>
     <div class="say">
-      <p>For anyone who plans the day as a short list, then loses it behind other apps. Sakta keeps it in your iPhone’s Dynamic Island.</p>
+      <p>For anyone who plans the day as a short list. Sakta keeps it in your iPhone’s Dynamic Island.</p>
       <div><button class="cta" type="button">Join the waitlist</button><p class="said" role="status"></p></div>
     </div>
   </div>
@@ -479,7 +479,7 @@ function frame(){
   /* night: the five bars leave the island and build the S */
   const r=moving?clamp((y+now-nightAt-vh*.02)/(vh*.6)):1, top0=hold.getBoundingClientRect().top;
   const box=r<1?mark.getBoundingClientRect():null;
-  words.forEach(e=>e.style.opacity=r<1&&vw<896?clamp((r-.62)/.25):1);                 // on a phone the bars pass here first
+  words.forEach(e=>e.style.opacity=r<1&&vw<896?Math.max(1-clamp((r-.02)/.12),clamp((r-.62)/.25)):1);                 // on a phone the bars pass here first
   sum.forEach((li,i)=>{
     const name=li.firstElementChild.style;
     if(r>=1){li.style.transform='none'; li.style.visibility='visible'; name.opacity=1; return}

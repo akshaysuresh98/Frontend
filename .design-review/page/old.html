@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakta: your day's list in the Dynamic Island</title>
+<meta name="claude:search" content="Landing page for Sakta, a made-up iPhone to-do list that lives in the Dynamic Island as a Live Activity. Modern Scandinavian look on a visible 12-column grid, true black island, signal yellow accent, Familjen Grotesk type. The island on the page can be expanded and ticked; a pinned section morphs it between compact, expanded and minimal. Test page for the Frontend Taste design skill; all tasks are sample data.">
+<meta name="description" content="Sakta, a made-up to-do list that lives in the iPhone's Dynamic Island. Test page; all tasks are sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* design-reason: numbered-markers: the numbers are clock hours on the day strip and the phone's status-bar time, a real timeline. */
+/* design-reason: radius-values: besides 8 px controls and full pills, the radii are the phone's own corners and the island's, which must stay concentric with Apple's shapes. */
+:root{
+  color-scheme:light;
+  --snow:#f2f3f0; --white:#fff; --black:#000; --stone:#5b605c; --line:#d5d8d3; --line-strong:#b9bdb7;
+  --yellow:#ffd23f; --ring-bg:#3a3a3a; --island-text:#fff; --island-muted:#b8b8b8;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-io:cubic-bezier(0.77,0,0.175,1); --ease-island:cubic-bezier(0.32,0.72,0,1);
+  --r:8px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--snow);color:var(--black);font:400 1.125rem/1.55 "Familjen Grotesk",Arial,Helvetica,sans-serif;overflow-x:clip}
+::selection{background:var(--yellow);color:var(--black)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px;box-shadow:0 0 0 6px var(--yellow);border-radius:var(--r)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(100% - 2rem,1240px);margin-inline:auto}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.guides{position:relative}
+.guides::before{content:"";position:absolute;inset:0;pointer-events:none;width:min(100% - 2rem,1240px);margin-inline:auto;
+  background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc((100% + 24px)/12));opacity:.7}
+.muted{color:var(--stone)}
+.sample{font-size:.875rem;color:var(--stone)}
+
+/* top */
+.notice{font-size:.875rem;color:var(--stone);text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--line);background:var(--white)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--snow) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:2rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.55rem;min-height:44px;font-weight:700;font-size:1.375rem;letter-spacing:-.02em;text-decoration:none}
+nav{margin-inline-start:auto;display:flex;gap:1.75rem}
+nav a{text-decoration:none;color:var(--stone);white-space:nowrap;padding:.75rem 0}
+nav a:hover{color:var(--black)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.35rem;border-radius:999px;border:1px solid var(--black);font:500 1rem/1 "Familjen Grotesk",Arial,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--black);color:var(--white)}
+.btn.main:hover{background:var(--stone);border-color:var(--stone)}
+.btn.ghost{background:transparent;color:var(--black)}
+.btn.ghost:hover{background:var(--white)}
+
+/* hero */
+.hero{padding-block:clamp(3rem,2rem + 4vw,5.5rem) 0}
+.hero .grid12{align-items:center;row-gap:2.5rem}
+.hero-copy{grid-column:1 / span 6;position:relative;z-index:1}
+.hero h1{font-size:clamp(3rem,1.6rem + 5.4vw,6.5rem);line-height:.95;letter-spacing:-.035em}
+.hero .sub{font-size:clamp(1.125rem,1rem + .4vw,1.375rem);color:var(--stone);max-width:36ch;margin-top:1.5rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-device{grid-column:7 / span 6;position:relative;z-index:1}
+
+/* phone top slice */
+.phone{position:relative;width:min(100%,560px);margin-inline:auto;aspect-ratio:393/250;border-radius:62px 62px 0 0;background:var(--black);padding:12px 12px 0;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.screen{position:relative;height:100%;border-radius:50px 50px 0 0;background:var(--white);overflow:hidden;container-type:inline-size}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#eceee9 0 1px,transparent 1px calc(100%/6));pointer-events:none}
+.status{position:absolute;top:calc(16 * 100cqw / 393);left:calc(30 * 100cqw / 393);right:calc(26 * 100cqw / 393);display:flex;justify-content:space-between;font-weight:700;font-size:calc(16 * 100cqw / 393);z-index:1}
+.status .icons{display:flex;gap:5px;align-items:center}
+.status .icons i{display:block;width:calc(17*100cqw/393);height:calc(10*100cqw/393);border-radius:2px;background:var(--black)}
+.status .icons i:first-child{width:calc(14*100cqw/393);border-radius:2px;background:linear-gradient(90deg,var(--black) 0 20%,transparent 20% 30%,var(--black) 30% 50%,transparent 50% 60%,var(--black) 60% 80%,transparent 80% 85%,var(--black) 85%)}
+.status .icons i:last-child{width:calc(24*100cqw/393)}
+.hint{text-align:center;font-size:.875rem;color:var(--stone);margin-top:.5rem;position:relative}
+
+/* the island */
+.island-host{--u:calc(100cqw / 393);position:absolute;inset:0;z-index:2}
+.island{position:absolute;left:50%;top:calc(11 * var(--u));translate:-50% 0;background:#000;color:var(--island-text);
+  width:calc(126 * var(--u));height:calc(37 * var(--u));border-radius:calc(19 * var(--u));
+  transition:width 520ms var(--ease-island),height 520ms var(--ease-island),border-radius 520ms var(--ease-island);
+  box-shadow:0 0 0 1px rgba(255,210,63,.0)}
+.island[data-state=compact]{width:calc(236 * var(--u))}
+.island[data-state=expanded]{width:calc(371 * var(--u));height:calc(150 * var(--u));border-radius:calc(46 * var(--u));box-shadow:0 0 0 1px rgba(255,210,63,.35)}
+.island[data-state=minimal]{width:calc(126 * var(--u))}
+.bubble{position:absolute;top:calc(11 * var(--u));left:calc(50% + 72 * var(--u));width:calc(37 * var(--u));height:calc(37 * var(--u));border-radius:50%;background:#000;
+  opacity:0;scale:.6;transition:opacity 200ms ease,scale 420ms var(--ease-island)}
+.island[data-state=minimal] + .bubble{opacity:1;scale:1}
+.bubble .ring{position:absolute;inset:18%;width:64%;height:64%}
+.l-other{display:flex;align-items:center;justify-content:space-between;padding:0 calc(12 * var(--u));color:#ff9f0a;font-weight:700;font-variant-numeric:tabular-nums;font-size:max(calc(15 * var(--u)),14px)}
+.l-other svg{width:calc(16 * var(--u));height:calc(16 * var(--u))}
+.island[data-state=minimal] .l-other{opacity:1;transition:opacity 240ms ease 220ms}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 120ms ease;pointer-events:none}
+.island[data-state=compact] .l-compact,.island[data-state=expanded] .l-expanded{opacity:1;transition:opacity 240ms ease 220ms}
+.island[data-state=expanded] .tick{pointer-events:auto}
+.toggle{position:absolute;left:0;right:0;top:50%;translate:0 -50%;height:max(100%,44px);border:0;background:transparent;border-radius:inherit;cursor:pointer;color:inherit;z-index:1}
+.toggle:focus-visible{outline-offset:2px}
+.ring{display:block}
+.ring circle{fill:none;stroke-width:3.2}
+.ring .bg{stroke:var(--ring-bg)}
+.ring .fg{stroke:var(--yellow);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 600ms var(--ease-out)}
+.l-compact{display:flex;align-items:center;justify-content:space-between;padding:0 calc(11 * var(--u))}
+.l-compact .ring{width:calc(22 * var(--u));height:calc(22 * var(--u))}
+.count{font-weight:700;font-variant-numeric:tabular-nums;font-size:max(calc(15 * var(--u)),14px);color:var(--yellow);display:inline-block}
+.l-expanded{padding:calc(16 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u));display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:calc(12 * var(--u))}
+.l-expanded .top{display:flex;align-items:center;gap:calc(8*var(--u));font-size:max(calc(13 * var(--u)),14px);font-weight:500;color:var(--island-muted);grid-column:1/-1}
+.l-expanded .top .ring{width:calc(18 * var(--u));height:calc(18 * var(--u))}
+.l-expanded .top .count{font-size:max(calc(13 * var(--u)),14px)}
+.task-wrap{position:relative;overflow:hidden;align-self:center;min-height:calc(48 * var(--u))}
+.task{font-weight:500;font-size:calc(22 * var(--u));line-height:1.12;letter-spacing:-.01em;color:var(--white);display:block}
+.task.out{position:absolute;inset:0;animation:taskOut 180ms var(--ease-out) forwards}
+.task.in{animation:taskIn 360ms var(--ease-out) both}
+@keyframes taskOut{to{opacity:0;transform:translateY(-40%)}}
+@keyframes taskIn{from{opacity:0;transform:translateY(45%)}to{opacity:1;transform:none}}
+.meta{grid-column:1;font-size:max(calc(13 * var(--u)),14px);color:var(--island-muted);font-weight:500}
+.tick{grid-column:2;grid-row:2 / span 2;align-self:center;width:calc(52 * var(--u));height:calc(52 * var(--u));min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--yellow);background:transparent;color:#000;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;
+  transition:background-color 150ms var(--ease-out),transform 160ms var(--ease-out)}
+.tick:active{transform:scale(.94)}
+.tick svg{width:46%;height:46%}
+.tick path{fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 150ms var(--ease-out)}
+.tick.done{background:var(--yellow)}
+.tick.done path{stroke-dashoffset:0;transition:stroke-dashoffset 350ms var(--ease-out) 90ms}
+.tick:disabled{opacity:.35;cursor:default}
+.pop{animation:pop 420ms cubic-bezier(0.34,1.36,0.64,1)}
+@keyframes pop{0%{transform:scale(.7);opacity:.2}100%{transform:none;opacity:1}}
+
+/* day strip */
+.day{margin-top:clamp(2.5rem,1.5rem + 3vw,4rem);padding-block:2rem 3.5rem;border-top:1px solid var(--line-strong)}
+.hours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:.875rem;color:var(--stone);font-variant-numeric:tabular-nums}
+.hours span{padding:.25rem .5rem;border-left:1px solid var(--line-strong)}
+.blocks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(64px,auto);gap:8px 0;margin-top:.75rem}
+.block{margin-inline:4px;border:1px solid var(--black);border-radius:var(--r);padding:.6rem .75rem;font-size:1rem;font-weight:500;line-height:1.25;background:var(--white);display:flex;align-items:flex-start;gap:.5rem;
+  transition:background-color 300ms var(--ease-out),border-color 300ms ease,opacity 300ms ease}
+.block .chk{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--black);margin-top:.12rem;display:grid;place-items:center}
+.block .chk svg{width:11px;height:11px}
+.block .chk path{fill:none;stroke:var(--black);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 350ms var(--ease-out) 100ms}
+.block.done{background:var(--yellow);border-color:var(--yellow)}
+.block.done .chk{background:var(--black)}
+.block.done .chk path{stroke:var(--yellow);stroke-dashoffset:0}
+.block.next{box-shadow:0 0 0 3px var(--yellow),0 0 0 4px var(--black)}
+.day-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1rem}
+
+/* sizes (pinned) */
+section{border-top:1px solid var(--line-strong)}
+.sec{padding-block:clamp(4rem,3rem + 4vw,7rem)}
+.sec h2{font-size:clamp(2.25rem,1.5rem + 2.8vw,4rem);line-height:1;letter-spacing:-.03em;max-width:16ch}
+.lead{font-size:1.25rem;color:var(--stone);max-width:46ch;margin-top:1.25rem}
+.sizes .grid12{align-items:start}
+.sizes-copy{grid-column:1 / span 5}
+.steps{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.steps li{padding:1.25rem 0;border-bottom:1px solid var(--line-strong);transition:opacity 300ms ease}
+.steps h3{font-size:1.75rem;line-height:1.1;margin-bottom:.35rem;display:flex;align-items:baseline;gap:.75rem}
+.steps h3 small{font-size:.875rem;font-weight:500;color:var(--stone);letter-spacing:0;font-variant-numeric:tabular-nums}
+.steps p{color:var(--stone);font-size:1.125rem;max-width:40ch}
+.js-pin .steps li{opacity:.35}
+.js-pin .steps li.on{opacity:1}
+.sizes-stage{grid-column:7 / span 6;position:relative}
+.stage-screen{position:relative;aspect-ratio:393/250;border-radius:40px;background:var(--black);padding:10px}
+.stage-screen .screen{border-radius:32px}
+.static-sizes{display:none}
+
+/* session */
+.session .grid12{row-gap:2.5rem}
+.session-copy{grid-column:1 / span 6}
+.session-bar{grid-column:1 / -1}
+.bar8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--black);border-radius:999px;overflow:hidden;height:56px;position:relative;background:var(--white)}
+.bar8 span{border-left:1px solid var(--line-strong)}
+.bar8 span:first-child{border-left:0}
+.bar8 .fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--yellow);transform-origin:left;transform:scaleX(.62)}
+.bar8 .end{position:absolute;right:16px;top:50%;translate:0 -50%;font-weight:500;font-size:1rem}
+.bar-legend{display:flex;justify-content:space-between;font-size:.875rem;color:var(--stone);margin-top:.6rem;font-variant-numeric:tabular-nums}
+.session-notes{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.session-notes p{font-size:1.125rem}
+.session-notes h3{font-size:1.375rem;margin-bottom:.4rem}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:3rem}
+.fact{border-top:2px solid var(--black);padding-top:1rem}
+.fact h3{font-size:1.375rem;line-height:1.15;margin-bottom:.5rem}
+.fact p{color:var(--stone);font-size:1rem}
+
+/* close */
+.close{background:var(--black);color:var(--white);border-top:0}
+.close .sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;row-gap:2rem}
+.close h2{grid-column:1 / span 8;color:var(--white);max-width:14ch}
+.close .side{grid-column:9 / span 4}
+.close p{color:#c9ccc8;margin-bottom:1.5rem}
+.close .btn.main{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.close .btn.main:hover{background:#ffe07a}
+.close :focus-visible{outline-color:var(--yellow);box-shadow:0 0 0 6px #000}
+.orbit{grid-column:1 / -1;height:1px;background:#333}
+footer{background:var(--black);color:#9fa39e;font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block:1.5rem 2rem;border-top:1px solid #333}
+
+dialog{border:0;border-radius:24px;padding:1.75rem;max-width:min(440px,92vw);background:var(--white);color:var(--black)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{font-size:1.75rem;margin-bottom:.5rem}
+dialog p{color:var(--stone);margin-bottom:1.5rem}
+
+/* mark */
+.mark{display:block}
+
+@media (max-width:960px){
+  .hero-copy,.hero-device,.sizes-copy,.sizes-stage,.session-copy{grid-column:1 / -1}
+  .hero-device{max-width:560px;margin-inline:auto;width:100%}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .session-notes{grid-template-columns:1fr}
+  .close h2,.close .side{grid-column:1 / -1}
+  nav a:not(.keep){display:none}
+  /* one-hour blocks are too narrow for a task's words below 961 px: show the list as cards, three to a row */
+  .hours{display:none}
+  .blocks{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .block{grid-column:auto / span 2 !important;grid-row:auto !important}
+}
+@media (max-width:640px){
+  .grid12{column-gap:12px}
+  nav{display:none}
+  .bar .btn{margin-inline-start:auto}
+  .blocks{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .facts{grid-template-columns:1fr}
+  .bar8 .end{font-size:.875rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important;transition-delay:0ms!important}
+}
+.no-pin .static-sizes{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.5rem}
+.no-pin .sizes-stage .stage-screen.live{display:none}
+.static-sizes .stage-screen{aspect-ratio:393/200}
+</style>
+</head>
+<body>
+<p class="notice">Sakta is a made-up product, built to test a design skill. The tasks on this page are sample data.</p>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Sakta, top of page">
+      <svg class="mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="9" rx="4.5" fill="#000"/>
+        <rect x="9" y="17" width="18" height="9" rx="4.5" fill="#000"/>
+        <circle cx="25" cy="8.5" r="3" fill="#ffd23f" stroke="#000" stroke-width="1.2"/>
+      </svg>
+      Sakta
+    </a>
+    <nav aria-label="Main">
+      <a href="#sizes">Three sizes</a>
+      <a href="#session">The day</a>
+      <a href="#join" class="keep">Waitlist</a>
+    </nav>
+    <button class="btn main" type="button" data-open>Join the waitlist</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero guides">
+    <div class="wrap grid12">
+      <div class="hero-copy">
+        <h1>Your day's list, in the Dynamic Island.</h1>
+        <p class="sub">Start today's list in the morning. Sakta keeps the next task and your progress at the top of your iPhone, and you tick tasks off without opening the app.</p>
+        <div class="actions">
+          <button class="btn main" type="button" data-open>Join the waitlist</button>
+          <a class="btn ghost" href="#sizes">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-device">
+        <div class="phone" aria-label="An iPhone screen with Sakta in the Dynamic Island, using sample tasks">
+          <div class="screen">
+            <div class="status" aria-hidden="true"><span>09:41</span><span class="icons"><i></i><i></i></span></div>
+            <div class="island-host" id="hero-host"></div>
+          </div>
+        </div>
+        <p class="hint" id="hint">Tap the island to open the list. Tick the next task.</p>
+      </div>
+    </div>
+
+    <div class="wrap day" aria-labelledby="day-title">
+      <h2 id="day-title" class="sample" style="font-size:.875rem;font-weight:500;letter-spacing:0;margin-bottom:.75rem">Sample day: five tasks, one session from 09:00 to 17:00</h2>
+      <div class="hours" aria-hidden="true"><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div>
+      <ol class="blocks" id="blocks" role="list"></ol>
+      <noscript><p class="sample">The sample list: send the March invoice (done), review the homepage copy, call the printer about proofs, draft the workshop outline, pick up the keys before 5.</p></noscript>
+      <div class="day-foot"><span class="sample" id="day-status" aria-live="polite"></span><button class="btn ghost" type="button" id="reset" hidden>Start the sample day again</button></div>
+    </div>
+  </div>
+
+  <section id="sizes" class="sizes">
+    <div class="wrap sec grid12">
+      <div class="sizes-copy">
+        <h2>One list, three sizes.</h2>
+        <p class="lead">The island changes shape with what you are doing. Sakta keeps the same two things in every size: how far through the day you are, and what is next.</p>
+        <ol class="steps" id="steps">
+          <li data-state="compact"><h3>Compact <small>2 of 5</small></h3><p>Your progress on one side of the camera, the count on the other. Always there, never in the way.</p></li>
+          <li data-state="expanded"><h3>Expanded <small>Touch and hold</small></h3><p>The next task in full, with one button to tick it. The next one slides up.</p></li>
+          <li data-state="minimal"><h3>Minimal <small>Beside another activity</small></h3><p>When a timer or a ride is running too, Sakta shrinks to its ring beside it. The timer here is sample data.</p></li>
+        </ol>
+      </div>
+      <div class="sizes-stage" id="stage">
+        <div class="stage-screen live"><div class="screen"><div class="island-host" id="stage-host"></div></div></div>
+        <div class="static-sizes" aria-hidden="true">
+          <div class="stage-screen"><div class="screen"><div class="island-host" data-static="compact"></div></div></div>
+          <div class="stage-screen"><div class="screen"><div class="island-host" data-static="expanded"></div></div></div>
+          <div class="stage-screen"><div class="screen"><div class="island-host" data-static="minimal"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="session" class="session guides">
+    <div class="wrap sec grid12">
+      <div class="session-copy">
+        <h2>It ends when your day does.</h2>
+        <p class="lead">A Live Activity can stay for up to eight hours, so Sakta treats a list as one working session. When you stop, or the eight hours run out, the island clears.</p>
+      </div>
+      <div class="session-bar">
+        <div class="bar8" role="img" aria-label="A sample session from 09:00 to 17:00, about five hours in">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <i class="fill" id="fill" aria-hidden="true"></i>
+          <b class="end">Ends 17:00</b>
+        </div>
+        <div class="bar-legend"><span>09:00</span><span>13:00</span><span>17:00</span></div>
+      </div>
+      <div class="session-notes">
+        <div><h3>What's left carries over</h3><p>Unticked tasks wait at the top of tomorrow's list, so nothing drops quietly.</p></div>
+        <div><h3>Stop any time</h3><p>End the session from the island or the app. Nothing keeps running in the background.</p></div>
+        <div><h3>One list a day</h3><p>Sakta is for the day in front of you. Projects and someday lists belong somewhere else.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sec">
+      <h2>Small on purpose.</h2>
+      <div class="facts">
+        <div class="fact"><h3>On the Lock Screen too</h3><p>The same list shows on the Lock Screen, with the same tick button.</p></div>
+        <div class="fact"><h3>Short tasks read best</h3><p>The island has room for about thirty characters. Sakta asks you to keep tasks that short.</p></div>
+        <div class="fact"><h3>Stays on your phone</h3><p>Lists are kept on the device. There is no account to make.</p></div>
+        <div class="fact"><h3>No pings</h3><p>Sakta never alerts you. The island is the reminder.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="join">
+    <div class="wrap sec">
+      <h2>Five things. One island. Then go home.</h2>
+      <div class="side">
+        <p>Sakta isn't out yet. Join the waitlist to hear when the first version is ready to try.</p>
+        <button class="btn main" type="button" data-open>Join the waitlist</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Sakta is a made-up product. This page tests the Frontend Taste design skill.</span><span>All tasks shown are sample data. iPhone and Dynamic Island are Apple's.</span></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">Thanks for looking</h2>
+  <p>Sakta is a made-up product on a test page, so there is no waitlist and nothing was sent.</p>
+  <button class="btn main" type="button" id="dlg-close">Close</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+{
+  // Sample data only.
+  const TASKS = [
+    {t:'Send the March invoice', col:1, span:1},
+    {t:'Review the homepage copy', col:2, span:2},
+    {t:'Call the printer about proofs', col:4, span:2},
+    {t:'Draft the workshop outline', col:6, span:2},
+    {t:'Pick up the keys before 5', col:8, span:1}
+  ];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let done = 1;   // the sample day starts with one task done
+  const N = TASKS.length, R = 8, C = 2 * Math.PI * R;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ring = (cls='') => `<svg class="ring ${cls}" viewBox="0 0 20 20" aria-hidden="true"><circle class="bg" cx="10" cy="10" r="${R}"/><circle class="fg" cx="10" cy="10" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`;
+  const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.9 9 9.8 3.2"/></svg>';
+
+  function islandMarkup(interactive){
+    return `
+      <div class="island" data-state="pill">
+        <div class="layer l-compact">${ring()}<span class="count" data-count></span></div>
+        <div class="layer l-other" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#ff9f0a" stroke-width="2.6" stroke-dasharray="33 44" transform="rotate(-90 10 10)"/></svg><span>12:40</span></div>
+        <div class="layer l-expanded">
+          <div class="top">${ring()}<span><span class="count" data-count></span> done</span></div>
+          <div class="task-wrap"><span class="task" data-task></span></div>
+          <div class="meta" data-meta></div>
+          ${interactive ? `<button class="tick" type="button" data-tick aria-label="Tick off the next task">${check}</button>` : `<span class="tick" aria-hidden="true">${check}</span>`}
+        </div>
+        ${interactive ? '<button class="toggle" type="button" aria-expanded="false" aria-controls="hero-host" aria-label="Open today\'s list"></button>' : ''}
+      </div>
+      <div class="bubble" aria-hidden="true">${ring()}</div>`;
+  }
+  const islands = [];
+  function mount(host, interactive){
+    host.innerHTML = islandMarkup(interactive);
+    const el = host.querySelector('.island');
+    islands.push(el);
+    return el;
+  }
+  function paint(){
+    const next = TASKS[done];
+    islands.forEach(el => {
+      el.querySelectorAll('[data-count]').forEach(n => n.textContent = `${done}/${N}`);
+      el.parentNode.querySelectorAll('.fg').forEach(c => c.setAttribute('stroke-dashoffset', String(C * (1 - done / N))));
+      const task = el.querySelector('[data-task]');
+      if (task && !task.dataset.lock) task.textContent = next ? next.t : 'All five done.';
+      const meta = el.querySelector('[data-meta]');
+      if (meta) meta.textContent = next ? `${N - done} left, the list ends at 17:00` : 'The list ends at 17:00';
+    });
+    blocks.forEach((b, i) => { b.classList.toggle('done', i < done); b.classList.toggle('next', i === done); b.querySelector('.state').textContent = i < done ? 'done' : i === done ? 'next' : 'to do'; });
+    dayStatus.textContent = done < N ? `${done} of ${N} done. Next: ${TASKS[done].t}.` : 'All five done for today.';
+    resetBtn.hidden = done < N;
+    const t = hero.querySelector('[data-tick]'); if (t) t.disabled = done >= N;
+  }
+
+  // Day strip
+  const blocksEl = document.getElementById('blocks');
+  blocksEl.innerHTML = TASKS.map(x => `<li class="block" style="grid-column:${x.col} / span ${x.span}"><span class="chk" aria-hidden="true">${check}</span><span>${esc(x.t)}<span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, <span class="state"></span></span></span></li>`).join('');
+  const blocks = [...blocksEl.children];
+  const dayStatus = document.getElementById('day-status');
+  const resetBtn = document.getElementById('reset');
+
+  // Hero island (interactive)
+  const hero = mount(document.getElementById('hero-host'), true);
+  const toggle = hero.querySelector('.toggle');
+  const setState = (el, s) => { el.dataset.state = s; if (el === hero) { const open = s === 'expanded'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? "Close today's list" : "Open today's list"); } };
+  toggle.addEventListener('click', () => { stopDemo(); setState(hero, hero.dataset.state === 'expanded' ? 'compact' : 'expanded'); });
+
+  function tick(){
+    if (done >= N) return;
+    const btn = hero.querySelector('[data-tick]');
+    btn.classList.add('done');
+    const task = hero.querySelector('[data-task]');
+    const old = task.cloneNode(true); old.classList.add('out'); old.removeAttribute('data-task'); task.parentNode.appendChild(old);
+    setTimeout(() => old.remove(), 220);
+    done += 1;
+    task.dataset.lock = '';
+    task.textContent = TASKS[done] ? TASKS[done].t : 'All five done.';
+    task.classList.remove('in'); void task.offsetWidth; task.classList.add('in');
+    delete task.dataset.lock;
+    paint();
+    islands.forEach(el => el.querySelectorAll('[data-count]').forEach(n => { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }));
+    setTimeout(() => btn.classList.remove('done'), 700);
+  }
+  hero.querySelector('[data-tick]').addEventListener('click', () => { stopDemo(); tick(); });
+  resetBtn.addEventListener('click', () => { done = 0; paint(); setState(hero, 'expanded'); hero.querySelector('[data-tick]').focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hero.dataset.state === 'expanded') { setState(hero, 'compact'); toggle.focus(); } });
+
+  // Static islands (no motion / no pin)
+  document.querySelectorAll('[data-static]').forEach(h => { const el = mount(h, false); el.dataset.state = h.dataset.static; });
+
+  // Stage island (pinned section)
+  const stageIsland = mount(document.getElementById('stage-host'), false);
+  paint();
+
+  // Hero demo: grow from the bare island, open, tick once, close. Runs once; stops on any touch.
+  let timers = [];
+  function stopDemo(){ timers.forEach(clearTimeout); timers = []; }
+  if (reduce) { setState(hero, 'expanded'); }
+  else {
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    at(500, () => setState(hero, 'compact'));
+    at(2200, () => setState(hero, 'expanded'));
+    at(3700, () => tick());
+    at(5600, () => setState(hero, 'compact'));
+  }
+
+  // Pinned "three sizes" section with GSAP ScrollTrigger; static fallback otherwise.
+  const stepsEl = document.getElementById('steps');
+  const steps = [...stepsEl.children];
+  // Set up for the window as it is now, and again whenever it crosses 961 px or the motion setting changes:
+  // a pin set up once for a wide window breaks when the window narrows, and the other way round.
+  const root = document.documentElement;
+  const staticSizes = () => { root.classList.remove('js-pin'); root.classList.add('no-pin'); };
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add({ pin: '(min-width: 961px) and (prefers-reduced-motion: no-preference)', still: '(max-width: 960px), (prefers-reduced-motion: reduce)' }, (ctx) => {
+      if (!ctx.conditions.pin) { staticSizes(); gsap.set('#fill', { scaleX: .62 }); return; }
+      root.classList.remove('no-pin'); root.classList.add('js-pin');
+      stageIsland.dataset.state = 'compact';
+      steps.forEach((s, k) => s.classList.toggle('on', k === 0));
+      let last = -1;
+      ScrollTrigger.create({
+        trigger: '#sizes', start: 'top top+=80', end: '+=1400', pin: '#sizes', anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: self => {
+          const i = Math.min(2, Math.floor(self.progress * 3));
+          if (i === last) return; last = i;
+          stageIsland.dataset.state = steps[i].dataset.state;
+          steps.forEach((s, k) => s.classList.toggle('on', k === i));
+        }
+      });
+      // the session bar fills as it comes into view
+      gsap.fromTo('#fill', {scaleX: 0}, {scaleX: .62, ease: 'power2.out', duration: 1.4, scrollTrigger: {trigger: '.bar8', start: 'top 80%'}});
+      return () => { root.classList.remove('js-pin'); steps.forEach((s) => s.classList.remove('on')); };
+    });
+  } else {
+    staticSizes();
+  }
+
+  // Waitlist dialog
+  const dlg = document.getElementById('dlg');
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '')));
+  document.getElementById('dlg-close').addEventListener('click', () => dlg.close());
+}
+</script>
+</body>
+</html>
